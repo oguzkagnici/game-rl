@@ -1,0 +1,605 @@
+<title>Splendor Duel Sparring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a felt table on the left (card pyramid above, token board below with the privileges, royal
+   cards and bag beside it) and a rail on the right that reads top to bottom like the table:
+   opponent, coach line with the actions, you, set-up, move record.  The felt keeps its own colours in
+   both themes, like a physical table; the page around it follows the viewer's theme. */
+:root {
+  --ground: #f2eee6; --surface: #fbf9f5; --ink: #1e2030; --muted: #676a7b; --line: #dad4c6; --accent: #b8860b;
+  --w: #f3efe4; --u: #2f6fd6; --g: #2c9a58; --k: #2b2d38; --r: #d1483a; --p: #e7a9cf; --au: #e9a50b;
+  --felt: #1f3b36; --felt-2: #17302c; --felt-line: rgba(255,255,255,.14);
+  --display: "Fraunces", Georgia, serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #14151b; --surface: #1d1f29; --ink: #ecebe6; --muted: #9d9faf; --line: #353850; --accent: #e9b949; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #14151b; --surface: #1d1f29; --ink: #ecebe6; --muted: #9d9faf; --line: #353850; --accent: #e9b949; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1120px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 2.1rem; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 60ch; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.15rem; margin: 0 0 8px; text-wrap: balance; }
+.label { font-size: .68rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.table { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 20px; align-items: start; }
+.felt { background: radial-gradient(120% 90% at 50% 0%, var(--felt), var(--felt-2)); border-radius: 18px; padding: 14px; color: #f4f1e8;
+  box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 18px 34px -20px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.felt .label { color: rgba(244,241,232,.72); }
+.pyramid { display: flex; flex-direction: column; gap: 8px; }
+.prow { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.lower { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 14px; align-items: start; }
+.board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; padding: 8px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--felt-line); aspect-ratio: 1; }
+.cell { border-radius: 50%; border: 1.5px dashed var(--felt-line); background: none; padding: 0; aspect-ratio: 1; display: grid; place-items: center; min-width: 0; }
+.side { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.side > div { display: flex; flex-direction: column; gap: 5px; }
+.rowwrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-height: 26px; }
+#caption { margin: 0; padding: 8px 12px; min-height: 2.6em; background: rgba(0,0,0,.3); border-radius: 10px; font-weight: 500; font-size: .92rem; text-align: center; }
+
+/* tokens */
+.gem { --c: var(--w); width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; font: 700 .72rem var(--mono); color: rgba(0,0,0,.62);
+  background: radial-gradient(circle at 34% 28%, rgba(255,255,255,.75), var(--c) 46%, color-mix(in srgb, var(--c) 68%, #000) 100%);
+  box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.22); }
+.gem.t1, .gem.t2, .gem.t3, .gem.t4 { color: rgba(255,255,255,.9); }
+.t0 { --c: var(--w); } .t1 { --c: var(--u); } .t2 { --c: var(--g); } .t3 { --c: var(--k); } .t4 { --c: var(--r); } .t5 { --c: var(--p); } .t6 { --c: var(--au); }
+.gem.t3 { box-shadow: 0 2px 0 rgba(0,0,0,.35), inset 0 0 0 2px rgba(255,255,255,.34); }
+button.cell { cursor: default; }
+button.cell.can { cursor: pointer; }
+button.cell.can:hover .gem { filter: brightness(1.12); }
+.cell.sel .gem { outline: 3px solid #fff; outline-offset: 2px; }
+.cell.target .gem { outline: 3px solid var(--au); outline-offset: 2px; animation: pulse 1.1s ease-in-out infinite; }
+.cell.last { border-color: rgba(255,255,255,.55); border-style: solid; }
+@keyframes pulse { 50% { outline-color: #fff3c4; } }
+@media (prefers-reduced-motion: reduce) { .cell.target .gem, .card.target { animation: none; } }
+.chip { display: inline-flex; align-items: center; gap: 4px; font: 500 .8rem var(--mono); }
+.chip .gem { width: 20px; height: 20px; font-size: .6rem; box-shadow: 0 1px 0 rgba(0,0,0,.35), inset 0 0 0 1.5px rgba(255,255,255,.25); flex: none; }
+.chip.zero { opacity: .32; }
+.scroll { width: 16px; height: 22px; border-radius: 3px; background: linear-gradient(#f6e6b8, #d9bd78); box-shadow: 0 1px 0 rgba(0,0,0,.4), inset 0 3px 0 #b9975a, inset 0 -3px 0 #b9975a; display: inline-block; }
+
+/* cards */
+.card { --c: #8d8f9b; position: relative; aspect-ratio: 5 / 7; border-radius: 9px; border: 0; padding: 0; background: #f7f4ec; color: #1e2030; font-family: var(--body);
+  display: flex; flex-direction: column; overflow: hidden; text-align: left; box-shadow: 0 2px 0 rgba(0,0,0,.4); min-width: 0; cursor: default; }
+.card .top { background: linear-gradient(color-mix(in srgb, var(--c) 82%, #fff), var(--c)); display: flex; justify-content: space-between; align-items: center; padding: 3px 5px; min-height: 30%; color: #fff; }
+.card.c0 { --c: #c9c2ae; } .card.c0 .top, .card.c6 .top { color: #1e2030; }
+.card.c1 { --c: var(--u); } .card.c2 { --c: var(--g); } .card.c3 { --c: var(--k); } .card.c4 { --c: var(--r); } .card.c6 { --c: #b9bbc6; }
+.card.c5 .top { background: linear-gradient(90deg, #c9c2ae, var(--u), var(--g), var(--k), var(--r)); }
+.card .pts { font: 800 1.25rem var(--display); line-height: 1; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.card.c0 .pts, .card.c6 .pts { text-shadow: none; }
+.card .bonus { display: flex; gap: 2px; }
+.card .bonus i { width: 13px; height: 13px; border-radius: 50%; display: block; background: var(--c); box-shadow: inset 0 0 0 2px rgba(255,255,255,.75); }
+.card.c5 .bonus i { background: conic-gradient(#c9c2ae, var(--u), var(--g), var(--k), var(--r), #c9c2ae); }
+.card .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 2px 5px; font-size: .66rem; line-height: 1.15; font-weight: 600; min-height: 0; overflow: hidden; }
+.card .mid .cr { color: #9a6b00; font-size: .8rem; letter-spacing: 1px; }
+.card .cost { display: flex; flex-wrap: wrap; gap: 2px; padding: 3px 4px 4px; }
+.card .cost b { --c: var(--w); width: 17px; height: 17px; border-radius: 50%; display: grid; place-items: center; font: 600 .66rem var(--mono); background: var(--c); color: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,.25); }
+.card .cost b.t0, .card .cost b.t5 { color: #1e2030; }
+.card .cost b.paid { opacity: .3; }
+.card.can { cursor: pointer; }
+.card.can:hover { transform: translateY(-2px); }
+.card.buyable { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 2.5px #7ee0a1; }
+.card.sel { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 3px #fff; }
+.card.target { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 3px var(--au); animation: glow 1.1s ease-in-out infinite; }
+@keyframes glow { 50% { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 3px #fff3c4; } }
+.card.newly::after { content: "new"; position: absolute; right: 3px; bottom: 3px; font: 600 .55rem var(--mono); background: #1e2030; color: #fff; border-radius: 6px; padding: 0 4px; }
+.card.back, .deck { background: repeating-linear-gradient(45deg, #2c5650, #2c5650 6px, #25493f 6px, #25493f 12px); color: #f4f1e8; align-items: center; justify-content: center; gap: 2px; font: 600 .68rem var(--body); text-align: center; }
+.deck { aspect-ratio: 5 / 7; border-radius: 9px; border: 1px solid var(--felt-line); display: flex; flex-direction: column; padding: 0; box-shadow: 0 2px 0 rgba(0,0,0,.4); min-width: 0; cursor: default; }
+.deck b, .card.back b { font: 800 1.1rem var(--display); }
+.deck.can { cursor: pointer; }
+.deck.target { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 3px var(--au); }
+.slot { aspect-ratio: 5 / 7; border-radius: 9px; border: 1.5px dashed var(--felt-line); }
+.royal { border-radius: 8px; border: 0; background: linear-gradient(#fbf3d9, #ecd9a0); color: #3b2c00; padding: 4px 8px; font: 600 .74rem var(--body); display: flex; flex-direction: column; line-height: 1.2; text-align: left; box-shadow: 0 2px 0 rgba(0,0,0,.4); cursor: default; }
+.royal b { font: 800 1rem var(--display); }
+.royal.target { box-shadow: 0 2px 0 rgba(0,0,0,.4), 0 0 0 3px var(--au); cursor: pointer; }
+
+/* rail */
+.rail { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.seat { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; }
+.seat .who { font: 600 1.05rem var(--display); }
+.seat .turnpill { font: 600 .66rem var(--body); letter-spacing: .06em; text-transform: uppercase; background: var(--au); color: #2a1c00; border-radius: 20px; padding: 1px 8px; visibility: hidden; }
+.seat.turn .turnpill { visibility: visible; }
+.goals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.goal { border: 1px solid var(--line); border-radius: 9px; padding: 4px 8px; display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.goal b { font: 800 1.15rem var(--display); }
+.goal b small { font: 500 .72rem var(--mono); color: var(--muted); }
+.goal span { font-size: .68rem; color: var(--muted); }
+.goal.near { border-color: var(--accent); }
+.cols { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.col { --c: var(--w); border-radius: 8px; border: 1px solid var(--line); padding: 3px 4px; display: flex; flex-direction: column; align-items: center; line-height: 1.15; font: 500 .7rem var(--mono); border-top: 5px solid var(--c); }
+.col b { font: 800 1rem var(--display); }
+.col.t0 { border-top-color: #c9c2ae; }
+.hand { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.hand .card { box-shadow: 0 1px 0 rgba(0,0,0,.3), 0 0 0 1px var(--line); }
+.hand .card.buyable { box-shadow: 0 0 0 2.5px #2c9a58; }
+.hand .card.sel { box-shadow: 0 0 0 3px var(--ink); }
+.coach #status { font: 600 1.02rem var(--display); margin: 0; text-wrap: balance; }
+.coach #note { margin: 0; color: var(--muted); font-size: .88rem; min-height: 1.4em; }
+.coach #note.warn { color: var(--r); }
+.bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .12s linear; }
+.row { display: flex; flex-wrap: wrap; gap: 7px; }
+.btn { font: 600 .86rem var(--body); border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); padding: 7px 11px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover:not(:disabled) { border-color: var(--ink); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.primary { background: var(--ink); color: var(--ground); border-color: var(--ink); }
+.btn.on { outline: 2px solid var(--accent); }
+.btn .gem { width: 16px; height: 16px; font-size: 0; }
+.fields { display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; align-items: center; }
+.fields label { font-size: .84rem; color: var(--muted); }
+select { font: 500 .88rem var(--body); padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); min-width: 0; width: 100%; }
+#log { margin: 0; padding: 0; list-style: none; max-height: 250px; overflow-y: auto; font-size: .84rem; display: flex; flex-direction: column; gap: 3px; }
+#log li { display: grid; grid-template-columns: 54px 1fr; gap: 6px; }
+#log li b { font-weight: 600; }
+#log li.you b { color: var(--u); } #log li.model b { color: var(--r); }
+details.how { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 16px; }
+details.how summary { font: 600 1.02rem var(--display); cursor: pointer; }
+.steps { margin: 8px 0 2px; padding-left: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 28px; }
+.steps li { font-size: .9rem; }
+.below { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.below p { margin: 0 0 8px; color: var(--muted); font-size: .9rem; }
+.below p strong { color: var(--ink); }
+footer { color: var(--muted); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 900px) {
+  .table { grid-template-columns: minmax(0, 1fr); }
+  .rail { display: contents; }
+  .table > .felt { order: 2; } #p-model { order: 1; } #p-coach { order: 3; } #p-you { order: 4; } #p-setup { order: 5; } #p-log { order: 6; }
+  .steps, .below { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 1.7rem; }
+  .felt { padding: 9px; }
+  .prow { gap: 4px; }
+  .lower { grid-template-columns: minmax(0, 1fr); }
+  .card .pts { font-size: 1rem; }
+  .card .top { padding: 2px 3px; }
+  .card .mid { font-size: .54rem; padding: 1px 3px; }
+  .card .mid .cr { font-size: .64rem; letter-spacing: 0; }
+  .card .cost { gap: 1px; padding: 2px; }
+  .card .cost b { width: 13px; height: 13px; font-size: .56rem; }
+  .card .bonus i { width: 10px; height: 10px; }
+  .deck, .card.back { font-size: .56rem; }
+  .hand .card .mid { font-size: .62rem; } .hand .card .cost b { width: 16px; height: 16px; font-size: .64rem; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <h1>Splendor Duel Sparring</h1>
+    <p>Play a self-taught network at Splendor Duel. Unofficial fan-made test page with its own drawings, not the game's artwork.</p>
+  </header>
+
+  <details class="how" id="how" open>
+    <summary>How to play, in six lines</summary>
+    <ol class="steps">
+      <li><strong>Each turn do one thing:</strong> take tokens, take a gold and reserve a card, or buy a card.</li>
+      <li><strong>Tokens:</strong> click 1 to 3 tokens that lie next to each other in a straight line, then “Take”. Gold cannot be taken this way.</li>
+      <li><strong>Gold:</strong> click a gold token, then the card (or deck) to reserve. Gold pays for anything. You hold at most 3 reserved cards.</li>
+      <li><strong>Buy:</strong> click a card with a green edge. Cards you own make later cards of that colour cheaper.</li>
+      <li><strong>Before that, if you like:</strong> spend a privilege to take any one token, or refill the board (your opponent then gets a privilege).</li>
+      <li><strong>Win</strong> with 20 points, 10 crowns, or 10 points on cards of one colour.</li>
+    </ol>
+  </details>
+
+  <div class="table">
+    <div class="felt">
+      <div class="pyramid" id="pyramid"></div>
+      <p id="caption" aria-live="polite"></p>
+      <div class="lower">
+        <div class="board" id="board" role="group" aria-label="Token board"></div>
+        <div class="side">
+          <div><span class="label">Privileges on the table</span><div class="rowwrap" id="table-priv"></div></div>
+          <div><span class="label">Royal cards (3rd and 6th crown)</span><div class="rowwrap" id="royals"></div></div>
+          <div><span class="label">Bag</span><div class="rowwrap" id="bag"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail">
+      <div class="panel" id="p-model">
+        <div class="seat" id="seat-model"><span class="who">Model</span><span class="turnpill">thinking</span></div>
+        <div class="goals" id="goals-model"></div>
+        <div class="cols" id="cols-model"></div>
+        <div class="rowwrap" id="tok-model"></div>
+        <div class="hand" id="hand-model"></div>
+      </div>
+
+      <div class="panel coach" id="p-coach">
+        <p id="status">Loading the network…</p>
+        <p id="note"></p>
+        <div class="bar"><i id="progress"></i></div>
+        <div class="row" id="actions"></div>
+      </div>
+
+      <div class="panel" id="p-you">
+        <div class="seat" id="seat-you"><span class="who">You</span><span class="turnpill">your turn</span></div>
+        <div class="goals" id="goals-you"></div>
+        <div class="cols" id="cols-you"></div>
+        <div class="rowwrap" id="tok-you"></div>
+        <div class="hand" id="hand-you"></div>
+      </div>
+
+      <div class="panel" id="p-setup">
+        <div class="fields">
+          <label for="first">First move</label><select id="first"><option value="you">You</option><option value="model">Model</option><option value="random">Random</option></select>
+          <label for="level">Model thinks</label><select id="level">
+            <option value="2x60">Quick (2 deals × 60)</option><option value="2x200" selected>Normal (2 deals × 200)</option><option value="4x500">Long (4 deals × 500)</option></select>
+        </div>
+        <button class="btn primary" id="new-game">New game</button>
+      </div>
+
+      <div class="panel" id="p-log">
+        <span class="label">Moves</span>
+        <ol id="log"></ol>
+      </div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div>
+      <h2>Reading a card</h2>
+      <p><strong>Top left</strong> its points. <strong>Top right</strong> the bonus it gives: one or two gems of its colour, each making later cards cheaper by one of that colour. A rainbow bonus is a wild card that joins a colour you already own.</p>
+      <p><strong>Middle</strong> crowns (♛) and its one-time effect: play again, take a token of its colour from the board, take a privilege, or take a token from the opponent.</p>
+      <p><strong>Bottom</strong> the cost. Faded circles are already covered by your bonuses. Letters on tokens: W white, U blue, G green, K black, R red, P pearl, ★ gold.</p>
+    </div>
+    <div>
+      <h2>About the model</h2>
+      <p id="about"></p>
+      <p>It does not see the order of the decks or a card you reserved from the top of a deck. Before each search those are shuffled, several times, and it picks the move that does best across the shuffles.</p>
+      <p>Simplifications: payment is automatic (your own tokens first, gold only for what is missing), and a game stops as a draw after 200 turns.</p>
+    </div>
+  </div>
+  <footer>Unofficial. Splendor Duel is a game by Marc André and Bruno Cathala, published by Space Cowboys. None of the game's artwork or card text is used here; card numbers follow the published game.</footer>
+</div>
+
+<script>
+/*__ENGINE__*/
+</script>
+<script>
+/*__DATA__*/
+(function () {
+"use strict";
+const D = window.SD_DATA, $ = (id) => document.getElementById(id);
+SD.setCards(D.cards, D.royals);
+const CARD = SD.cards(), ROY = SD.royals();
+const COL = ["white", "blue", "green", "black", "red", "pearl", "gold"], LET = ["W", "U", "G", "K", "R", "P", "★"];
+const ABIL = [[1, "play again"], [2, "+1 token of its colour"], [4, "+1 privilege"], [8, "take 1 from opponent"]];
+const ROYAL_TEXT = ["take 1 token from the opponent", "play again", "take a privilege", "no effect"];
+const cellName = (c) => "ABCDE"[c % 5] + (Math.floor(c / 5) + 1);
+
+let evaluate = null, S = null, human = 0, token = 0, busy = false, pick = [], selCard = -1, privMode = false;
+let slots = [[], [], []], fresh = new Set(), lastCells = new Set(), lastValue = null, warn = "", caption = "", ended = "";
+const rand32 = () => (Math.random() * 4294967296) >>> 0;
+const who = (p) => (p === human ? "You" : "Model");
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+const gem = (t, parent) => el("span", "gem t" + t, parent, LET[t]);
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+
+function cardName(c) {
+  const k = CARD[c], col = k.colour < 5 ? COL[k.colour] : k.colour === 5 ? "wild" : "colourless";
+  return `the level-${k.level} ${col} card` + (k.points ? ` (${plural(k.points, "point")})` : "");
+}
+function cardEl(c, parent, opts = {}) {
+  const k = CARD[c], b = el("button", `card c${k.colour}`, parent);
+  b.type = "button";
+  const top = el("div", "top", b);
+  el("span", "pts", top, k.points ? String(k.points) : "");
+  const bonus = el("span", "bonus", top);
+  for (let i = 0; i < k.bonus; i++) el("i", "", bonus);
+  const mid = el("div", "mid", b);
+  if (k.crowns) el("span", "cr", mid, "♛".repeat(k.crowns));
+  if (k.colour === 5) el("span", "", mid, "joins a colour");
+  for (const [bit, txt] of ABIL) if (k.ability & bit) el("span", "", mid, txt);
+  const cost = el("div", "cost", b);
+  let label = `${cardName(c)}, costs`;
+  for (let t = 0; t < 6; t++) {
+    if (!k.cost[t]) continue;
+    const left = opts.viewer === undefined ? k.cost[t] : Math.max(0, k.cost[t] - (t < 5 ? S.bonus[opts.viewer * 5 + t] : 0));
+    const x = el("b", "t" + t + (left === 0 ? " paid" : ""), cost, String(left === 0 ? k.cost[t] : left));
+    x.style.setProperty("--c", `var(--${["w", "u", "g", "k", "r", "p"][t]})`);
+    label += ` ${k.cost[t]} ${COL[t]}`;
+  }
+  b.setAttribute("aria-label", label);
+  return b;
+}
+
+// ------------------------------------------------------------------ actions --
+function describe(s, a) {
+  const me = s.turn;
+  if (a < SD.A_PRIV) return `took ${SD.LINE[a].map((c) => COL[s.board[c] - 1]).join(", ")}`;
+  if (a < SD.A_REPL) return `spent a privilege for a ${COL[s.board[a - SD.A_PRIV] - 1]} token`;
+  if (a === SD.A_REPL) return SD.canReplenish(s) ? "refilled the board" : "could do nothing and passed";
+  if (a < SD.A_RES) return "took a gold";
+  if (a < SD.A_RESDECK) return `reserved ${cardName(a - SD.A_RES)}`;
+  if (a < SD.A_BUY) return `reserved the top card of deck ${a - SD.A_RESDECK + 1}, face down`;
+  if (a < SD.A_WILD) return `bought ${cardName(a - SD.A_BUY)}` + (s.loc[a - SD.A_BUY] !== SD.L_PYR ? " from the reserve" : "");
+  if (a < SD.A_TAKE) return `put the wild card with ${COL[a - SD.A_WILD]}`;
+  if (a < SD.A_STEAL) return `took a ${COL[s.takeCol]} token with the card's effect`;
+  if (a < SD.A_DISC) return `took a ${COL[a - SD.A_STEAL]} token from ${me === human ? "the model" : "you"}`;
+  if (a < SD.A_ROYAL) return `put a ${COL[a - SD.A_DISC]} token back in the bag`;
+  return `took a royal card (${plural(ROY[a - SD.A_ROYAL].points, "point")}, ${ROYAL_TEXT[a - SD.A_ROYAL]})`;
+}
+function log(p, text) {
+  const li = el("li", p === human ? "you" : "model", $("log"));
+  el("b", "", li, who(p)); el("span", "", li, text);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function syncSlots() {
+  fresh = new Set();
+  for (let l = 0; l < 3; l++) {
+    const n = [5, 4, 3][l], here = [];
+    for (let c = 0; c < SD.NC; c++) if (S.loc[c] === SD.L_PYR && CARD[c].level === l + 1) here.push(c);
+    const cur = slots[l];
+    for (let i = 0; i < n; i++) if (cur[i] !== undefined && cur[i] >= 0 && !here.includes(cur[i])) cur[i] = -1;
+    for (const c of here) if (!cur.includes(c)) { let i = cur.indexOf(-1); if (i < 0) i = cur.length; cur[i] = c; if (S.nturn > 0 || S.phase !== SD.MAIN) fresh.add(c); }
+    while (cur.length < n) cur.push(-1);
+  }
+}
+function act(a) {
+  const me = S.turn, before = SD.clone(S), text = describe(S, a);
+  SD.applyAction(S, a);
+  const extra = [];
+  lastCells = new Set();
+  for (let c = 0; c < 25; c++) if (before.board[c] !== S.board[c]) lastCells.add(c);
+  if (before.priv[1 - me] < S.priv[1 - me] && a < SD.A_PRIV) extra.push(`${who(1 - me)} ${1 - me === human ? "get" : "gets"} a privilege for that`);
+  if (a === SD.A_REPL && before.priv[1 - me] < S.priv[1 - me]) extra.push(`${who(1 - me)} ${1 - me === human ? "get" : "gets"} a privilege`);
+  if (a >= SD.A_BUY && a < SD.A_WILD) {
+    const k = CARD[a - SD.A_BUY];
+    if (k.ability & 4) extra.push("and takes a privilege");
+    if (k.ability & 1) extra.push("and plays again");
+  }
+  log(me, text + (extra.length ? "; " + extra.join("; ") : "") + ".");
+  caption = `${who(me)} ${text}.`;
+  syncSlots();
+  for (const c of [...fresh]) if (before.loc[c] === SD.L_PYR) fresh.delete(c);
+  if (S.winner >= 0) {
+    const w = S.winner;
+    if (w === 2) ended = "Draw: the 200-turn limit was reached.";
+    else {
+      const why = S.pts[w] >= 20 ? "20 points" : S.crowns[w] >= 10 ? "10 crowns" : "10 points in one colour";
+      ended = `${who(w)} ${w === human ? "win" : "wins"} with ${why}.`;
+    }
+    caption = ended;
+    log(w === 2 ? me : w, ended);
+  }
+  pick = []; selCard = -1; privMode = false; warn = "";
+}
+
+// ------------------------------------------------------------------- render --
+function seat(p, id) {
+  const mine = p === human;
+  $("seat-" + id).classList.toggle("turn", S.winner < 0 && S.turn === p);
+  const goals = $("goals-" + id); goals.replaceChildren();
+  let best = 0; for (let k = 0; k < 5; k++) best = Math.max(best, S.colpts[p * 5 + k]);
+  for (const [v, n, txt] of [[S.pts[p], 20, "points"], [S.crowns[p], 10, "crowns"], [best, 10, "best colour"]]) {
+    const g = el("div", "goal" + (v >= n * 0.7 ? " near" : ""), goals);
+    const b = el("b", "", g, String(v)); el("small", "", b, "/" + n); el("span", "", g, txt);
+  }
+  const cols = $("cols-" + id); cols.replaceChildren();
+  for (let k = 0; k < 5; k++) {
+    const c = el("div", "col t" + k, cols);
+    c.style.setProperty("--c", `var(--${["w", "u", "g", "k", "r"][k]})`);
+    c.title = `${COL[k]}: ${plural(S.bonus[p * 5 + k], "bonus")}, ${plural(S.colpts[p * 5 + k], "point")}`;
+    el("b", "", c, String(S.bonus[p * 5 + k])); el("span", "", c, S.colpts[p * 5 + k] + " pt");
+  }
+  const tok = $("tok-" + id); tok.replaceChildren();
+  let n = 0;
+  for (let t = 0; t < 7; t++) { const v = S.tok[p * 7 + t]; n += v; const c = el("span", "chip" + (v ? "" : " zero"), tok); gem(t, c); el("span", "", c, String(v)); }
+  el("span", "label", tok, `${n}/10 tokens`);
+  for (let i = 0; i < S.priv[p]; i++) { const s = el("span", "scroll", tok); s.title = "privilege"; }
+  const hand = $("hand-" + id); hand.replaceChildren();
+  for (let c = 0; c < SD.NC; c++) {
+    if (S.loc[c] !== SD.L_RES0 + p) continue;
+    if (!mine && S.hid[c]) { const b = el("div", "card back", hand); el("b", "", b, "?"); el("span", "", b, "level " + CARD[c].level); continue; }
+    const b = cardEl(c, hand, { viewer: p });
+    if (mine) cardHandlers(b, c);
+  }
+  if (!hand.children.length) el("span", "label", hand, "no reserved cards").style.gridColumn = "1 / -1";
+}
+function cardHandlers(b, c) {
+  const myTurn = !busy && S.winner < 0 && S.turn === human, legal = myTurn ? SD.legalActions(S) : [];
+  const buy = legal.includes(SD.A_BUY + c), res = legal.includes(SD.A_RES + c);
+  if (buy) b.classList.add("buyable");
+  if (res) b.classList.add("target");
+  if (c === selCard) b.classList.add("sel");
+  if (fresh.has(c)) b.classList.add("newly");
+  if (myTurn && (S.phase === SD.MAIN || res)) b.classList.add("can");
+  b.addEventListener("click", () => {
+    if (!myTurn) return;
+    if (res) return humanAct(SD.A_RES + c);
+    if (S.phase !== SD.MAIN) return;
+    selCard = selCard === c ? -1 : c; pick = []; privMode = false; warn = "";
+    render();
+  });
+}
+function whyNotBuy(c) {
+  const k = CARD[c];
+  if (k.colour === 5 && [0, 1, 2, 3, 4].every((t) => !S.bonus[human * 5 + t])) return "A wild card needs a card of yours to join, and you own none yet.";
+  const miss = [];
+  for (let t = 0; t < 6; t++) {
+    const need = k.cost[t] - (t < 5 ? S.bonus[human * 5 + t] : 0) - S.tok[human * 7 + t];
+    if (need > 0) miss.push(`${need} ${COL[t]}`);
+  }
+  const gold = S.tok[human * 7 + 6];
+  return `You are short of ${miss.join(", ")}` + (gold ? `, and your ${plural(gold, "gold")} do not cover that.` : ".");
+}
+function render() {
+  const myTurn = !busy && S.winner < 0 && S.turn === human, legal = myTurn ? SD.legalActions(S) : [], ph = S.phase;
+  // pyramid
+  const pyr = $("pyramid"); pyr.replaceChildren();
+  for (let l = 2; l >= 0; l--) {
+    const row = el("div", "prow", pyr), d = el("button", "deck", row);
+    d.type = "button";
+    el("span", "", d, "level " + (l + 1)); el("b", "", d, String(S.nd[l])); el("span", "", d, "in deck");
+    if (legal.includes(SD.A_RESDECK + l)) { d.classList.add("target", "can"); d.addEventListener("click", () => humanAct(SD.A_RESDECK + l)); }
+    for (const c of slots[l]) {
+      if (c < 0) { el("div", "slot", row); continue; }
+      cardHandlers(cardEl(c, row, { viewer: human }), c);
+    }
+  }
+  // board
+  const board = $("board"); board.replaceChildren();
+  const lineOk = (cells) => SD.LINE.findIndex((l, i) => l.length === cells.length && cells.every((c) => l.includes(c)) && legal.includes(i));
+  const extendable = (cells) => SD.LINE.some((l, i) => legal.includes(i) && cells.every((c) => l.includes(c)));
+  for (let c = 0; c < 25; c++) {
+    const v = S.board[c], b = el("button", "cell", board);
+    b.type = "button";
+    b.setAttribute("aria-label", `${cellName(c)}: ${v ? COL[v - 1] : "empty"}`);
+    if (lastCells.has(c)) b.classList.add("last");
+    if (!v) continue;
+    gem(v - 1, b);
+    if (!myTurn) continue;
+    let a = -1;
+    if (ph === SD.TAKE) a = SD.A_TAKE + c;
+    else if (ph === SD.MAIN && privMode) a = SD.A_PRIV + c;
+    else if (ph === SD.MAIN && v === 7) a = SD.A_GOLD + c;
+    if (a >= 0) {
+      if (!legal.includes(a)) continue;
+      b.classList.add("can"); if (ph === SD.TAKE || privMode) b.classList.add("target");
+      b.addEventListener("click", () => humanAct(a));
+    } else if (ph === SD.MAIN && legal.includes(c)) {
+      b.classList.add("can"); if (pick.includes(c)) b.classList.add("sel");
+      b.addEventListener("click", () => {
+        selCard = -1; warn = "";
+        if (pick.includes(c)) pick = pick.filter((x) => x !== c);
+        else { const next = [...pick, c]; pick = next.length <= 3 && extendable(next) ? next : [c]; }
+        render();
+      });
+    }
+  }
+  // table side
+  const tp = $("table-priv"); tp.replaceChildren();
+  for (let i = 0; i < S.tablePriv; i++) el("span", "scroll", tp);
+  if (!S.tablePriv) el("span", "label", tp, "none");
+  const ry = $("royals"); ry.replaceChildren();
+  for (let r = 0; r < 4; r++) {
+    if (!((S.royals >> r) & 1)) continue;
+    const b = el("button", "royal", ry); b.type = "button";
+    el("b", "", b, ROY[r].points + " pt"); el("span", "", b, ROYAL_TEXT[r]);
+    if (legal.includes(SD.A_ROYAL + r)) { b.classList.add("target"); b.addEventListener("click", () => humanAct(SD.A_ROYAL + r)); }
+  }
+  if (!S.royals) el("span", "label", ry, "all taken");
+  const bag = $("bag"); bag.replaceChildren();
+  for (let t = 0; t < 7; t++) { const c = el("span", "chip" + (S.bag[t] ? "" : " zero"), bag); gem(t, c); el("span", "", c, String(S.bag[t])); }
+  seat(1 - human, "model"); seat(human, "you");
+
+  // coach
+  const acts = $("actions"); acts.replaceChildren();
+  const button = (text, on, cls = "") => { const b = el("button", "btn " + cls, acts, text); b.type = "button"; b.addEventListener("click", on); return b; };
+  let status = "", note = "";
+  if (S.winner >= 0) { status = ended; note = "Press New game to play again."; }
+  else if (busy || S.turn !== human) { status = "The model is thinking…"; note = lastValue === null ? "" : `It rates its own chances at ${Math.round(50 + 50 * lastValue)}%.`; }
+  else if (ph === SD.MAIN) {
+    const forced = legal.length === 1 && legal[0] === SD.A_REPL;
+    status = forced ? "Nothing else is possible" : "Your turn: take tokens, take a gold, or buy a card";
+    if (pick.length) {
+      const a = lineOk(pick);
+      note = a >= 0 ? `Selected: ${pick.map((c) => COL[S.board[c] - 1]).join(", ")}.` : "These tokens are not next to each other in one line yet.";
+      const cnt = {}; for (const c of pick) cnt[S.board[c]] = (cnt[S.board[c]] || 0) + 1;
+      if (a >= 0 && (cnt[6] >= 2 || Object.values(cnt).includes(3))) note += " Three alike or two pearls gives the model a privilege.";
+      button(`Take ${plural(pick.length, "token")}`, () => humanAct(a), "primary").disabled = a < 0;
+      button("Clear", () => { pick = []; render(); });
+    } else if (selCard >= 0) {
+      const can = legal.includes(SD.A_BUY + selCard);
+      note = can ? `Buy ${cardName(selCard)}?` : whyNotBuy(selCard) + " To reserve it, click a gold token first.";
+      button("Buy this card", () => humanAct(SD.A_BUY + selCard), "primary").disabled = !can;
+    } else if (privMode) note = "Click the token you want for your privilege.";
+    else note = forced ? (SD.canReplenish(S) ? "You must refill the board." : "You have to pass.") : "Click tokens in a line, a gold token, or a card.";
+    if (!pick.length && selCard < 0) {
+      if (legal.some((a) => a >= SD.A_PRIV && a < SD.A_REPL)) button(privMode ? "Cancel privilege" : `Use a privilege (${S.priv[human]})`, () => { privMode = !privMode; render(); }, privMode ? "on" : "");
+      if (legal.includes(SD.A_REPL)) button(SD.canReplenish(S) ? "Refill the board" : "Pass", () => humanAct(SD.A_REPL), forced ? "primary" : "");
+    }
+  } else if (ph === SD.RESERVE) { status = "Reserve a card"; note = "Click a glowing card, or a deck to take its top card unseen."; }
+  else if (ph === SD.WILD) {
+    status = "Which colour does the wild card join?";
+    for (const a of legal) { const b = button(COL[a - SD.A_WILD], () => humanAct(a)); gem(a - SD.A_WILD, b); b.prepend(b.lastChild); }
+  } else if (ph === SD.TAKE) { status = `Card effect: take a ${COL[S.takeCol]} token`; note = "Click one of the glowing tokens."; }
+  else if (ph === SD.STEAL) {
+    status = "Card effect: take a token from the model";
+    for (const a of legal) { const b = button(COL[a - SD.A_STEAL], () => humanAct(a)); gem(a - SD.A_STEAL, b); b.prepend(b.lastChild); }
+  } else if (ph === SD.ROYAL) { status = "Take a royal card"; note = "Click one of the glowing royal cards."; }
+  else if (ph === SD.DISCARD) {
+    const n = S.tok.slice(human * 7, human * 7 + 7).reduce((x, y) => x + y, 0);
+    status = `Too many tokens: put ${n - 10} back`; note = "You may keep 10 at the end of your turn.";
+    for (const a of legal) { const b = button(COL[a - SD.A_DISC], () => humanAct(a)); gem(a - SD.A_DISC, b); b.prepend(b.lastChild); }
+  }
+  $("status").textContent = status;
+  $("note").textContent = warn || note; $("note").classList.toggle("warn", !!warn);
+  $("caption").textContent = caption;
+}
+
+function humanAct(a) {
+  if (busy || S.winner >= 0 || S.turn !== human || !SD.legalActions(S).includes(a)) return;
+  act(a);
+  render();
+  if (S.winner < 0 && S.turn !== human) modelTurn();
+}
+
+async function modelTurn() {
+  const my = ++token, sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  busy = true; render();
+  const [deals, sims] = $("level").value.split("x").map(Number), pace = window.SD_FAST ? 0 : 1;
+  while (S.winner < 0 && S.turn !== human && my === token) {
+    const legal = SD.legalActions(S);
+    let a = legal[0];
+    await sleep(450 * pace);
+    if (my !== token) return;
+    if (legal.length > 1) {
+      const search = SD.makeSearch(S, evaluate, sims, deals, rand32);
+      for (;;) {
+        const t0 = performance.now(); let done = false;
+        while (!done && performance.now() - t0 < 30) done = search.step(8);
+        $("progress").style.width = `${Math.round(100 * search.simsDone / search.total)}%`;
+        if (done) break;
+        await sleep(0);
+        if (my !== token) return;
+      }
+      a = search.best(); lastValue = search.value();
+    }
+    act(a);
+    $("progress").style.width = "0";
+    busy = S.winner < 0 && S.turn !== human;
+    render();
+    if (busy) await sleep(700 * pace);
+  }
+  busy = false; render();
+}
+
+function newGame() {
+  token++; busy = false; pick = []; selCard = -1; privMode = false; lastValue = null; warn = ""; ended = ""; lastCells = new Set();
+  human = 0;
+  const f = $("first").value, first = f === "you" ? 0 : f === "model" ? 1 : (rand32() & 1);
+  S = SD.newGame(first, rand32());
+  slots = [[], [], []]; syncSlots(); fresh = new Set();
+  $("log").replaceChildren();
+  caption = first === human ? "You start; the model gets a privilege for going second." : "The model starts; you get a privilege for going second.";
+  log(first, first === human ? "start; the model gets a privilege." : "starts; you get a privilege.");
+  $("progress").style.width = "0";
+  render();
+  if (S.turn !== human) modelTurn();
+}
+
+$("about").textContent = D.about;
+$("new-game").addEventListener("click", newGame);
+try { if (localStorage.getItem("sd-how") === "closed") $("how").open = false; } catch (e) {}
+$("how").addEventListener("toggle", () => { try { localStorage.setItem("sd-how", $("how").open ? "open" : "closed"); } catch (e) {} });
+
+(async function start() {
+  try {
+    const spec = window.SD_WEIGHTS || await (await fetch("weights.json")).json();
+    evaluate = SD.loadNet(spec);
+    window.SD_PAGE = { state: () => S, legal: () => SD.legalActions(S), human: () => human, busy: () => busy, render };
+    newGame();
+  } catch (e) {
+    $("status").textContent = "Could not load the network.";
+    $("note").textContent = String(e);
+  }
+})();
+})();
+</script>

@@ -3,3 +3,5 @@ __pycache__/
 replay.npz
 *.tmp.npz
 node_modules/
+splendor-duel/runs/*/iter*.pt
+splendor-duel/web/dist/
