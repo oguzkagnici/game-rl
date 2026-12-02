@@ -21,3 +21,4 @@
 {"iter": 21, "hours": 0.227, "positions": 422200, "games": 137, "avg_turns": 100.9, "draws": 0.0, "first_winrate": 0.504, "avg_actions": 148.7, "p_loss": 2.4465, "v_loss": 0.1327, "selfplay_s": 15, "train_s": 3, "vs_greedy": 0.18, "policy_vs_greedy": 0.055, "eval_s": 33}
 {"iter": 22, "hours": 0.242, "positions": 442249, "games": 135, "avg_turns": 99.1, "draws": 0.007, "first_winrate": 0.526, "avg_actions": 150.3, "p_loss": 2.4477, "v_loss": 0.1361, "selfplay_s": 16, "train_s": 4}
 {"iter": 23, "hours": 0.248, "positions": 462325, "games": 144, "avg_turns": 95.3, "draws": 0.0, "first_winrate": 0.514, "avg_actions": 141.3, "p_loss": 2.4547, "v_loss": 0.1395, "selfplay_s": 20, "train_s": 3}
+resumed at iteration 23, 400000 positions in replay
