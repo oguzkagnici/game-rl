@@ -4,8 +4,8 @@ A rules engine for the two-player card game *Hubworld: Aidalon* (Earthborne Game
 self-play bot. Unlike the other games in this repository the two sides are not symmetric: each player
 brings their own 37-card deck.
 
-**Status: engine only.** The four starter decks (88 different cards) are implemented and tested.
-Network, search, training and a page to play against the bot come next.
+**Status: training.** The four starter decks (88 different cards) are implemented and tested, and a
+network is learning them by self-play. Results and a page to play against the bot come next.
 
 ## Layout
 
@@ -16,14 +16,30 @@ Network, search, training and a page to play against the bot come next.
 | `hub/effects.h` | The abilities of the 88 cards |
 | `hub/cards_gen.h` | Card numbers generated from `data/cards.json` by `hub/gen_cards.py` |
 | `hub/native.cpp` | C interface, a consistency check and a random-game fuzzer |
+| `hub/search.h` | What a player sees (network inputs), re-dealing hidden cards, tree search |
 | `hub/engine.py` | Python wrapper (builds `libhub.so` on first use) |
+| `hub/model.py` | Policy/value network |
+| `hub/arena.py` | Matches between players (network, search without a network, random) |
+| `train.py` | Self-play training |
 | `tests/test_engine.py` | 34 rule and card checks |
 
 The core uses no standard library, so the same code also compiles to WebAssembly for a browser page.
 
 ```bash
 python tests/test_engine.py
+python train.py --hours 6        # resumes from runs/main
 ```
+
+## How the bot works
+
+- **Hidden cards.** A player does not see the rival's Council, Network, Archives or face-down grid cards, nor
+  the order of their own Network. Before each search those cards are dealt again at random (a face-down grid
+  card is never a moment), the search runs on that deal, and the results of several deals are added up.
+- **Network.** A position is a list of about 150 active inputs out of 5,276 (what is asked, legal choices,
+  both grids card by card, counts per card for each pile, the rival's unseen cards as one pool). The first
+  layer sums one table row per input; a residual MLP gives a policy over 241 choices and a value.
+- **Training.** Each self-play game draws both decks and the first player at random, so one network plays
+  every deck against every deck.
 
 ## How the game is run
 
