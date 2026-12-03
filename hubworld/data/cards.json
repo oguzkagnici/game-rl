@@ -1,0 +1,4774 @@
+{
+"meta": {
+"cards_version": "17cb2d0a4b34ec06",
+"set_name": "Prime Collective",
+"total": 164
+},
+"cards": [
+{
+"id": "prc-001",
+"num": "001",
+"name": "Abnus Orzo",
+"subtitle": "Tireless Investigator",
+"type": "Seeker",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's Archives, exhaust this card and archive the top card of your Network: Archive a random card from that player's Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-002",
+"num": "002",
+"name": "Vesheve",
+"subtitle": "Cryptographic Unraveler",
+"type": "Seeker",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "[instant] Exhaust this card and archive an unforged card from your grid: Shuffle a card from your Archives into your Network (of your choice).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-003",
+"num": "003",
+"name": "Chairman Bo Pax",
+"subtitle": "Heir to Pax Industries",
+"type": "Seeker",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "[action] If you have more unexhausted cards in your front row than your rival, exhaust this card: They gain 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-004",
+"num": "004",
+"name": "Captain Tal",
+"subtitle": "Head of Security",
+"type": "Seeker",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a Network, exhaust this card: Archive the top card of that Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-005",
+"num": "005",
+"name": "Goldie Xin",
+"subtitle": "Junk Collector",
+"type": "Seeker",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[action] If you have fewer [heat] than your rival, exhaust this card: Gain 2 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-006",
+"num": "006",
+"name": "Curator Eido",
+"subtitle": "Wandering Loomscribe",
+"type": "Seeker",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Paragon"
+],
+"cipher": "",
+"text": "[instant] Exhaust this card and archive a card from your Council: Shift an unforged card in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-007",
+"num": "007",
+"name": "Marwa",
+"subtitle": "Queen of Thieves",
+"type": "Seeker",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Paragon"
+],
+"cipher": "",
+"text": "[reaction] As you pass a player's forged card, if you have fewer [shard] than them, exhaust this card: Steal 1 [shard] from them.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-008",
+"num": "008",
+"name": "Jayko & Ace",
+"subtitle": "Boisterous Troublemakers",
+"type": "Seeker",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 5,
+"shard_limit": 10,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a district, exhaust this card and gain 1 [heat]: Gain 2 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-009",
+"num": "009",
+"name": "Coroner Goodman",
+"subtitle": "Slab Sleuth",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[reaction] As a player engages one of your agents, obstacles, or sources, exhaust this card and scrap a card from your Archives: The engaged card gets +3 [presence] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-010",
+"num": "010",
+"name": "Counselor Vreenax",
+"subtitle": "Planetary Exchequer",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 4,
+"barrier": 4,
+"presence": 1,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "Engaging player scraps cards worth 2 shard cost or more from their Council.",
+"text": "Cipher: Engaging player scraps cards worth 2 shard cost or more from their Council.\nWhile this card is forged: Each card in your rival's grid gets +1 shard cost (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-011",
+"num": "011",
+"name": "Doctor Twilight",
+"subtitle": "Dream Surgeon",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 4,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "[instant] Exhaust this card and archive a card from your Council: Gain 2 [shard] and draw a card.\n[discover]: Add a card from your Scrap to your Archives (of your choice).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-012",
+"num": "012",
+"name": "Nosmara",
+"subtitle": "Undercover Agent",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 2,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Paragon"
+],
+"cipher": "",
+"text": "[instant] During an opponent's delve, exhaust this card and scrap a card from your Archives: Redirect their delve to approach a grid slot or district adjacent to the left or right of their current position.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-013",
+"num": "013",
+"name": "Sergeant Cole",
+"subtitle": "Precinct 204, 3rd Level",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "Engaging player exhausts a card in their Archives path.",
+"text": "Cipher: Engaging player exhausts a card in their Archives path.\n[reaction] As you complete a breach on a player's Archives, exhaust this card: Archive the bottom 2 cards of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-014",
+"num": "014",
+"name": "Vulu-Malu",
+"subtitle": "Two Minds in One",
+"type": "Agent",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "[reaction] Once Per Round — After you resolve a [discover] ability, exhaust this card: Resolve that ability again.\n[discover]: Search your Network for a card and add it to your Council. (Shuffle.)",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-015",
+"num": "015",
+"name": "Frost",
+"subtitle": "Pax Lictor",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 2,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[reaction] As you engage a card in a grid, exhaust this card: That card gets -2 [presence] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-016",
+"num": "016",
+"name": "Gargala Larga",
+"subtitle": "Imperator of Growth",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 3,
+"presence": 1,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "Engaging player exhausts their seeker.",
+"text": "Cipher: Engaging player exhausts their seeker.\n[instant] Exhaust this card: Unexhaust your seeker.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-017",
+"num": "017",
+"name": "Prime Treasurer Geel",
+"subtitle": "Munificent Financier",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Paragon"
+],
+"cipher": "",
+"text": "While this card is forged: Each other agent and obstacle in your grid gets +1 [barrier].\n[discover] If this card is in your grid: Gain 4 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "discover",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-018",
+"num": "018",
+"name": "Renovator Warlan",
+"subtitle": "ReDev Mogul",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 4,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[reaction] After a card leaves your grid, exhaust this card and choose a player: Archive the top card and bottom card of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-019",
+"num": "019",
+"name": "Ulin Marr",
+"subtitle": "Eccentric Architect",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 2,
+"barrier": 4,
+"presence": 1,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "Engaging player exhausts a card in their front row.",
+"text": "Cipher: Engaging player exhausts a card in their front row.\n[action] Exhaust this card: Stage up to 2 cards.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-020",
+"num": "020",
+"name": "Zeb Zed Zarlo",
+"subtitle": "Editor-in-Chief",
+"type": "Agent",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[instant] If you are approaching a player's Network, exhaust this card: They gain 1 [heat].\n[discover] Exhaust a card in your front row: Engaging player gains 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-021",
+"num": "021",
+"name": "Auntie Ruth",
+"subtitle": "Proprietor of the Hidden Tea House",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Paragon"
+],
+"cipher": "Engaging player spends [action].",
+"text": "Cipher: Engaging player spends [action].\n[instant] Exhaust this card and choose a player: They draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-022",
+"num": "022",
+"name": "Big Varna Gorvis",
+"subtitle": "Friends in Every District",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Paragon"
+],
+"cipher": "",
+"text": "[action] If you have more cards in your Council than your rival, exhaust this card: Gain 3 [shard].\n[discover] If you have more cards in your Council than engaging player: Archive a random card from their Council and the top card of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-023",
+"num": "023",
+"name": "Boss Bresloo",
+"subtitle": "The Dealmaker",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 4,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged, choose a player: Unforge a card with 3 shard cost or less in their grid.\n[discover] If this card is in your grid: Unforge and exhaust a card in engaging player's grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-024",
+"num": "024",
+"name": "Guildmaster Yanos",
+"subtitle": "Affable Gaffer",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 4,
+"presence": 1,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Paragon"
+],
+"cipher": "Engaging player exhausts a card in their Council path.",
+"text": "Cipher: Engaging player exhausts a card in their Council path.\nWhile this card is forged: Each other card in your grid gets -1 shard cost (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-025",
+"num": "025",
+"name": "Recruiter Nilero",
+"subtitle": "Effusive Inducer",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 4,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "[reaction] As you begin discovering cards from a Council, exhaust this card: Discover +2 cards.\n[discover] Choose a player: They draw 2 cards.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-026",
+"num": "026",
+"name": "Rory & Bug",
+"subtitle": "Quick-footed Couriers",
+"type": "Agent",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 3,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[instant] Exhaust this card and archive a card from your Council: Shift this card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-027",
+"num": "027",
+"name": "\"Baz\" Illisk",
+"subtitle": "Dragon's Hoard Pitboss",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Enforcer"
+],
+"cipher": "",
+"text": "While this card is forged: Each other card in your grid gets +1 [presence] (forged or unforged).\n[discover] If this card is in your grid: Add a card from engaging player's grid to their Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "discover",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-028",
+"num": "028",
+"name": "Rix Rewind",
+"subtitle": "Hypnotic Operator",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 3,
+"barrier": 3,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[reaction] Once Per Round — After you play a moment, exhaust this card: Shuffle that moment into your Network.\n[discover]: Shuffle a moment from your Scrap into your Network (of your choice).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-029",
+"num": "029",
+"name": "Kryzar the Rat",
+"subtitle": "Navigator of the Cortex Maze",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 4,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "",
+"text": "Rush 4.\n[instant] During your delve, exhaust this card and archive a card from your Council: Redirect your delve to approach a grid slot or district adjacent to your current position.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": 4
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-030",
+"num": "030",
+"name": "Linza Ree",
+"subtitle": "First-Class Filch",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 3,
+"barrier": 4,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Renegade"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's district, exhaust this card: Steal 1 [shard] from them.\n[discover]: Steal 1 [shard] from engaging player.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-031",
+"num": "031",
+"name": "Maestro",
+"subtitle": "Starlight Engineer",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 3,
+"barrier": 4,
+"presence": 1,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Visionary"
+],
+"cipher": "Engaging player steals 1 [heat] from you.",
+"text": "Cipher: Engaging player steals 1 [heat] from you.\n[instant] If you are approaching a district, exhaust this card: Stage a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-032",
+"num": "032",
+"name": "Vapor X",
+"subtitle": "Holomancer for Hire",
+"type": "Agent",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 2,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Renegade"
+],
+"cipher": "Engaging player swaps a card in their front row with a card in their back row.",
+"text": "Cipher: Engaging player swaps a card in their front row with a card in their back row.\n[instant] Exhaust this card and spend 1 [shard]: Swap 2 other cards in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 1,
+"pip_source": 1,
+"access_icons": 0
+},
+{
+"id": "prc-033",
+"num": "033",
+"name": "Barbican Gate",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront]: Engaging player may exhaust a forged card in their grid. If they do not, gain 2 [shard].\n[discover]: Gain 1 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-034",
+"num": "034",
+"name": "Silent Interrogator",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Contraption"
+],
+"cipher": "",
+"text": "[discover]: Archive the bottom 2 cards of engaging player's Network. If this card is in your grid, archive the bottom 4 cards instead.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "discover",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-035",
+"num": "035",
+"name": "Detour Field",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "Engaging player exhausts a card in their Archives path.",
+"text": "Cipher: Engaging player exhausts a card in their Archives path.\n[confront] Archive the top card of your Network: This card gets +3 [barrier] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-036",
+"num": "036",
+"name": "Vulgrine Prowlers",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[discover] If this card is discovered from a district, spend 1 [shard]: Stage this card forged. (Do not pay its shard cost.)",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "discover",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-037",
+"num": "037",
+"name": "Echopomp Embracer",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[confront]: Shuffle a card from your Archives into your Network. Draw a card.\n[discover]: Resolve this card's [confront] ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-038",
+"num": "038",
+"name": "Eye Enforcers",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 4,
+"barrier": 3,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[confront] Spend 1 [shard]: Archive a random card from engaging player's Council.\n[discover] If this card is in your grid, spend 1 [shard]: Archive 2 random cards from engaging player's Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-039",
+"num": "039",
+"name": "Echothread Analyst",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 2,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[confront] If you have 3 or more cards in your Archives: Gain 2 [shard].\n[discover] Archive the top card of your Network: Gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-040",
+"num": "040",
+"name": "SRS Recursive Services",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player shows you 3 cards of the same type in their Council.",
+"text": "Cipher: Engaging player shows you 3 cards of the same type in their Council.\n[reaction] As a player passes this card, exhaust it: Redirect their delve to approach a grid slot adjacent to this card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-041",
+"num": "041",
+"name": "Compliance Officer",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 5,
+"barrier": 2,
+"presence": 6,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[confront]: Engaging player divides their Council into 2 piles. Choose a pile and look at each card in it, then archive 1 of those cards. Return both piles to engaging player's Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-042",
+"num": "042",
+"name": "Hox Doppelganger",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 4,
+"barrier": 3,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged during an opponent's delve: Redirect their delve to approach this grid slot.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-043",
+"num": "043",
+"name": "The Twilight Lounge",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 1,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront]: Discover a card from engaging player's Council.\n[discover] If this card is in your grid: Discover 2 cards from engaging player's Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-044",
+"num": "044",
+"name": "First Bank of Aidalon",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Cache 2.\n[confront] Remove 1 [shard] from here: Gain 2 [shard].",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-045",
+"num": "045",
+"name": "Rent-a-Sentry",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Contraption"
+],
+"cipher": "",
+"text": "Cache 2.\n[confront] Remove 1 [shard] from here: Engaging player may exhaust a forged obstacle in their grid. If they do not, end the delve.",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-046",
+"num": "046",
+"name": "Transit Station",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 1,
+"presence": 1,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "While this card is in your front row: It gets +4 [presence].\nWhile this card is in your middle row: It gets +2 [barrier].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-047",
+"num": "047",
+"name": "Ttakjaw Hive",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 2,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Location"
+],
+"cipher": "",
+"text": "Cache 2.\n[confront] Remove 1 [shard] from here: Archive the top card of engaging player's Network.",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-048",
+"num": "048",
+"name": "Commuter Shuttle",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 1,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Cache 1.\n[confront] Remove 1 [shard] from here: Draw a card. You may stage a card.",
+"keywords": {
+"cache": 1,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-049",
+"num": "049",
+"name": "Rookery Muscle",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 3,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] After a player's delve ends while engaging this card: Archive the top 2 cards of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-050",
+"num": "050",
+"name": "Safety Squad Booth",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Refund 1.\nWhile this card is forged: Each adjacent agent and obstacle gets +1 [barrier].",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-051",
+"num": "051",
+"name": "Vexing Vendor",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 4,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Rush 5.\n[confront]: Engaging player may exhaust a card in their Network path. If they do not, end the delve.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": 5
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-052",
+"num": "052",
+"name": "3Z News Crew",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 4,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[confront]: Engaging player may exhaust a forged source in their grid. If they do not, they gain 1 [heat].\n[discover]: Exhaust a forged source in engaging player's grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-053",
+"num": "053",
+"name": "Probabilities Exchange",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player archives the top 3 cards of their Network.",
+"text": "Cipher: Engaging player archives the top 3 cards of their Network.\n[confront]: Engaging player shuffles a card from their grid into their Network (of their choice).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-054",
+"num": "054",
+"name": "The Rookery",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Old Aidalon",
+"cost": 4,
+"barrier": 3,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront] If this card is in the middle of your Council path: Stage a card forged. (Do not pay its shard cost.)\n[discover] If this card is in your grid: Search your Network for a card and add it to your Council. (Shuffle.)",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-055",
+"num": "055",
+"name": "Flooding Thoroughfare",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged during a delve: This card gets +2 [barrier] until the delve ends.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-056",
+"num": "056",
+"name": "Prized Gulk",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 1,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[confront]: Gain 1 [shard].\n[discover]: Gain 1 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-057",
+"num": "057",
+"name": "Waterway Ferry",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged: Shift it.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-058",
+"num": "058",
+"name": "Wirecrawler",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[confront]: Engaging player shuffles a random card from their Council into their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-059",
+"num": "059",
+"name": "Babbling Loomkeeper",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 4,
+"barrier": 1,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Contraption"
+],
+"cipher": "",
+"text": "[confront]: Engaging player may archive 2 random cards from their Council. If they do not, they draw 4 cards.\n[discover] If this card is in your grid, choose a player: They draw 4 cards.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-060",
+"num": "060",
+"name": "Canal Network",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 2,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront] Choose a player: Shift an unforged card in their grid.\n[discover] If this card is in your grid, choose a player: Shift a card in their grid (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-061",
+"num": "061",
+"name": "Salvage Rats",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 4,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Rush 5.\n[confront] If this card is adjacent to 1 or more unforged cards: Gain 2 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": 5
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-062",
+"num": "062",
+"name": "Waterfront Soakhouse",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 1,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Refund 1.\n[confront] Exhaust an unforged card in your grid: Lose 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-063",
+"num": "063",
+"name": "Canalevator",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 1,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player spends [action].",
+"text": "Cipher: Engaging player spends [action].\n[confront]: Engaging player may spend [action]. If they do not, gain [action].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-064",
+"num": "064",
+"name": "Emperor Drejj",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 5,
+"barrier": 2,
+"presence": 6,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[reaction] After you forge a card: Shift this card.\n[discover] Archive a card from your Council: Shift a forged card in engaging player's grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-065",
+"num": "065",
+"name": "508 Dockyard",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "Omniworks",
+"cost": 4,
+"barrier": 3,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront]: Shuffle an obstacle or source from your Scrap into your Network. Draw a card.\n[discover] Scrap this card: Add another card from your Scrap to your Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-066",
+"num": "066",
+"name": "Hired Lookout",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Refund 1.\n[confront]: Engaging player may exhaust a card in their back row. If they do not, they gain 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-067",
+"num": "067",
+"name": "Yowling Tezu",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 1,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[confront] Gain 1 [heat]: Engaging player gains 1 [heat].\n[discover] If this card is in your grid, gain 1 [heat]: Engaging player gains 2 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-068",
+"num": "068",
+"name": "Big Rok Bouncer",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "Engaging player gains 1 [heat].",
+"text": "Cipher: Engaging player gains 1 [heat].\n[confront]: Engaging player may exhaust forged cards worth 4 [presence] or more in their grid. If they do not, end the delve.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-069",
+"num": "069",
+"name": "Improvised Catwalk",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 2,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront]: Look at the top card of engaging player's Network. If that card is a moment, you may archive it.\n[discover]: Resolve this card's [confront] ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-070",
+"num": "070",
+"name": "Orobo Pickpocket",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[discover]: Steal 1 [shard] from engaging player.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "discover",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-071",
+"num": "071",
+"name": "Wary Locals",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 3,
+"barrier": 2,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[confront] If you have fewer [shard] than engaging player: They gain 1 [heat].\n[discover]: Resolve this card's [confront] ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-072",
+"num": "072",
+"name": "Street Parade",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 4,
+"barrier": 3,
+"presence": 5,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Rush 4.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": 4
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-073",
+"num": "073",
+"name": "Silkline Skycab",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 1,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "[confront]: Swap 2 other cards in your grid.\n[discover] If this card is in your grid: Swap 2 cards in engaging player's grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-074",
+"num": "074",
+"name": "Auxiliary Cortex Inlet",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 5,
+"barrier": 2,
+"presence": 7,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront]: Gain [action].\n[discover] If this card is in your grid: Gain [action][action].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-075",
+"num": "075",
+"name": "Orobo Plaza",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 1,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[confront] If you have 2 [heat] or more: Steal 1 [shard] from engaging player.\n[discover]: Resolve this card's [confront] ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-076",
+"num": "076",
+"name": "The Honeycomb",
+"subtitle": "",
+"type": "Obstacle",
+"affiliation": "The Remnants",
+"cost": 4,
+"barrier": 3,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player exhausts forged cards worth 4 [presence] or more in their grid.",
+"text": "Cipher: Engaging player exhausts forged cards worth 4 [presence] or more in their grid.\n[confront]: Swap 2 cards in engaging player's grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "confront",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-077",
+"num": "077",
+"name": "Shutterbug",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[instant] Exhaust and scrap this card: Shuffle a card from your Archives into your Network (of your choice).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-078",
+"num": "078",
+"name": "Capricious Informant",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "While this card is forged: Each agent and obstacle in your rival's front row gets -1 [barrier] (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-079",
+"num": "079",
+"name": "Inkoid Redactors",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "While this card is forged: As an additional cost for an opponent to scrap or secure a card from your Archives, they must spend 1 [shard] and archive the bottom card of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-080",
+"num": "080",
+"name": "Presidio Commons",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player scraps a card from their Archives.",
+"text": "Cipher: Engaging player scraps a card from their Archives.\n[instant] Exhaust this card: Draw 2 cards. Archive a card from your Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-081",
+"num": "081",
+"name": "Oculon Observer",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] As you begin discovering cards from an Archives, exhaust this card: Discover +1 card. Draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-082",
+"num": "082",
+"name": "Private Exobridge",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption",
+"Location"
+],
+"cipher": "",
+"text": "[action] Exhaust this card and archive a card from your Council: Gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-083",
+"num": "083",
+"name": "Echothread Registry",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Refund 1.\n[reaction] As you complete a breach on a district, exhaust this card: Add a card from your Scrap to your Archives (of your choice).",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-084",
+"num": "084",
+"name": "Containment Funnel",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "Engaging player archives a card from their Council.",
+"text": "Cipher: Engaging player archives a card from their Council.\n[instant] If a player is approaching an adjacent card, exhaust this card: Redirect their delve to approach this card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-085",
+"num": "085",
+"name": "Revoker Squad",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption",
+"Persona"
+],
+"cipher": "",
+"text": "Refund 1.\n[instant] If you are approaching a card, exhaust this card and scrap 2 cards from your Archives: Avoid that card.",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-086",
+"num": "086",
+"name": "Terminus Dispatcher",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[instant] During a delve, exhaust and archive this card: End the delve.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-087",
+"num": "087",
+"name": "The Prime Assembly",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Collective",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player scraps cards worth 3 shard cost or more from their Council.",
+"text": "Cipher: Engaging player scraps cards worth 3 shard cost or more from their Council.\n[instant] Exhaust this card: Look at the top card of your Network, then either draw that card, stage it, or return it to the top of your Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-088",
+"num": "088",
+"name": "Exclusive CryoSpa",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Cache 2.\n[instant] Exhaust this card and remove 1 [shard] from here: Unexhaust your seeker.",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-089",
+"num": "089",
+"name": "Shardwinner",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "While this card is in your Council path: It gets +[shard] collection icon.\nWhile this card is in your Network path: It gets +3 [presence].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-090",
+"num": "090",
+"name": "Crispy Crawler",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "Cache 2.\n[reaction] As the round begins, remove 1 [shard] from here: Gain 1 [shard].",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-091",
+"num": "091",
+"name": "Bubblemap Kiosk",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Refund 1.\n[reaction] As you begin discovering cards from a Network, exhaust this card: Discover from the bottom of that Network instead (starting with the bottom card and moving upward).",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-092",
+"num": "092",
+"name": "Disagreeable Inspector",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Refund 1.\n[reaction] As you confront a card, exhaust this card: That card gets -2 [barrier] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-093",
+"num": "093",
+"name": "Vitametric Scanner",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Cache 2.\n[reaction] As a player confronts an obstacle, exhaust this card and remove 1 [shard] from here: That obstacle gets +2 [barrier] for this engagement.",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-094",
+"num": "094",
+"name": "Creative Accountant",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "Engaging player exhausts a card in their Network path.",
+"text": "Cipher: Engaging player exhausts a card in their Network path.\n[reaction] After a card leaves your grid, exhaust this card: Gain 2 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-095",
+"num": "095",
+"name": "Ttakjaw Scavenger",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "Cache 2.\n[instant] If you are approaching a player's district, exhaust this card and remove 1 [shard] from here: Archive the top card of their Network.",
+"keywords": {
+"cache": 2,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-096",
+"num": "096",
+"name": "Flustering Muckraker",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Refund 1.\n[instant] If you are approaching a player's Network, exhaust this card: They gain 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-097",
+"num": "097",
+"name": "Celestial Ball",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 3,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "While this card is forged: Each adjacent obstacle gains \"[confront]: Engaging player may exhaust a card in their front row. If they do not, end the delve.\"",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-098",
+"num": "098",
+"name": "Pax Observatory",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Old Aidalon",
+"cost": 5,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player scraps a card from their grid.",
+"text": "Cipher: Engaging player scraps a card from their grid.\n[reaction] After you reset [action] during the refresh phase: Gain [action].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-099",
+"num": "099",
+"name": "Hoarder's Array",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "While this card is forged: Your seeker gets +1 council limit.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-100",
+"num": "100",
+"name": "Cargo Assessor",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged, choose a player: Look at the top card of their Network, then add that card to their Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-101",
+"num": "101",
+"name": "Canalside Bazaar",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "While you have fewer [heat] than your rival: This card gets +4 [presence].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-102",
+"num": "102",
+"name": "Telemail Cluster",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged: Stage a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-103",
+"num": "103",
+"name": "Lost Byway",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged: Lose 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-104",
+"num": "104",
+"name": "Mender Mycologists",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "Engaging player exhausts an unforged card in their grid.",
+"text": "Cipher: Engaging player exhausts an unforged card in their grid.\n[action] Exhaust this card and an unforged card in your grid: Gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-105",
+"num": "105",
+"name": "Guild Liaison",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] As you begin discovering cards from a Council, exhaust this card: Discover +1 card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-106",
+"num": "106",
+"name": "Sweeping Scavenger",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Contraption"
+],
+"cipher": "Engaging player unforges the card with the highest shard cost in their grid.",
+"text": "Cipher: Engaging player unforges the card with the highest shard cost in their grid.\n[reaction] After this card shifts or swaps: Unexhaust it.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-107",
+"num": "107",
+"name": "Job Board",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Refund 1.\nWhile this card is forged: Each adjacent card gets -1 shard cost (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-108",
+"num": "108",
+"name": "Tunnel Runners",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being",
+"Persona"
+],
+"cipher": "",
+"text": "[instant] Exhaust this card: Shift it.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-109",
+"num": "109",
+"name": "Old Freighter's Folly",
+"subtitle": "",
+"type": "Source",
+"affiliation": "Omniworks",
+"cost": 3,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "[instant] If you are approaching a player's Council, exhaust this card and archive a card from your Council: Transfer 1 [heat] to them (from you).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-110",
+"num": "110",
+"name": "Stray Olo",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Being"
+],
+"cipher": "",
+"text": "[instant] Exhaust and archive this card: Unexhaust a forged source in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-111",
+"num": "111",
+"name": "Dragon's Hoard",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "While this card is forged: Each adjacent card gets +1 [presence] (forged or unforged).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-112",
+"num": "112",
+"name": "Secluded Noodle Bar",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "Engaging player adds a card from their grid to their Council.",
+"text": "Cipher: Engaging player adds a card from their grid to their Council.\n[action] If you have 3 or fewer cards in your Council, exhaust this card: Gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-113",
+"num": "113",
+"name": "Silkline Junction",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "[reaction] After this card is forged: Swap it with another card in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-114",
+"num": "114",
+"name": "Data Pin Ripper",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Refund 1.\n[reaction] As you complete a breach on a player's Network, exhaust this card: Steal 1 [shard] from them.",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-115",
+"num": "115",
+"name": "Honeycomb Hooligans",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] As a [confront] ability resolves, exhaust this card: Cancel that ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-116",
+"num": "116",
+"name": "Marauder's Market",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Location"
+],
+"cipher": "",
+"text": "While this card is in your back row: It gets +[shard] collection icon.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "constant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-117",
+"num": "117",
+"name": "Daring Aeroboarder",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 4,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption",
+"Persona"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a district, exhaust this card: Gain [action].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-118",
+"num": "118",
+"name": "Wall Wizards",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Persona"
+],
+"cipher": "",
+"text": "Rush 2.\n[reaction] As you complete a breach on a district, if you have 2 [heat] or more, exhaust this card: Gain 2 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": 2
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-119",
+"num": "119",
+"name": "Capsule-Man Vendo",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 3,
+"barrier": 0,
+"presence": 2,
+"collect_draw": 1,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "Engaging player exhausts forged cards worth 4 [presence] or more in their grid.",
+"text": "Cipher: Engaging player exhausts forged cards worth 4 [presence] or more in their grid.\n[instant] If a player is approaching an adjacent forged card, exhaust this card: Steal 1 [shard] from them.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-120",
+"num": "120",
+"name": "The Starlight Special",
+"subtitle": "",
+"type": "Source",
+"affiliation": "The Remnants",
+"cost": 2,
+"barrier": 0,
+"presence": 3,
+"collect_draw": 0,
+"collect_shard": 1,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contraption"
+],
+"cipher": "",
+"text": "Refund 1.\n[instant] During your delve, exhaust this card and gain 1 [heat]: Redirect your delve to approach a grid slot or district adjacent to your current position.",
+"keywords": {
+"cache": 0,
+"refund": 1,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-121",
+"num": "121",
+"name": "Assigning a Specialist",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a district: Search your Network for an agent, show it to an opponent, and add it to your Council. (Shuffle.)",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-122",
+"num": "122",
+"name": "Likely a Trap",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] After you stage an unforged card, choose an opponent: They may discover that card. If they do not, gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-123",
+"num": "123",
+"name": "All According to Plan",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As a player discovers a card in your grid: Archive the bottom 2 cards of their Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-124",
+"num": "124",
+"name": "Eyes in the Sky",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Event"
+],
+"cipher": "",
+"text": "[reaction] As you confront a card in a player's grid: They may spend 3 [shard]. If they do not, avoid that card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-125",
+"num": "125",
+"name": "Export Policy 61-A",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[action] Scrap a card from your Archives: Gain 4 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-126",
+"num": "126",
+"name": "Thorough Investigation",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's Archives: Discover a card from their Council.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-127",
+"num": "127",
+"name": "Double Trouble",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] After you resolve a [discover] ability: Resolve that ability again.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-128",
+"num": "128",
+"name": "Trading Secrets",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[instant] Archive the top 2 cards of your Network: Gain 2 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-129",
+"num": "129",
+"name": "Proper Procedures",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 2,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[reaction] As a player passes a grid slot: Redirect their delve to approach that grid slot.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-130",
+"num": "130",
+"name": "Public Appearance",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Event"
+],
+"cipher": "",
+"text": "[action] Show an opponent an agent in your Council or Archives: Gain 4 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-131",
+"num": "131",
+"name": "Confiscation Code 339",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Collective",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[reaction] As you pass a card, scrap a card from your Archives: Archive the passed card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-132",
+"num": "132",
+"name": "Buyout",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you engage a card in a grid: That card gets -2 [presence] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-133",
+"num": "133",
+"name": "Increased Security",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[reaction] As a player confronts an obstacle in your grid: That obstacle gets +3 [barrier] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-134",
+"num": "134",
+"name": "Above the Noise",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[instant] Archive a card from your grid: Lose 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-135",
+"num": "135",
+"name": "Bold New Flavor",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Event"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a Network: Gain 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-136",
+"num": "136",
+"name": "Closed-Door Meeting",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a Network: Archive the top 2 cards of that Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-137",
+"num": "137",
+"name": "Satisfaction Guaranteed",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[action] Exhaust a card in your front row: Gain 4 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-138",
+"num": "138",
+"name": "Rapid Growth",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[action]: Stage up to 3 cards.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-139",
+"num": "139",
+"name": "VIP Treatment",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[instant] Archive a card from your grid and choose a player: Exhaust a card in their grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-140",
+"num": "140",
+"name": "Mass Production",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant] Exhaust 3 cards in your grid: Gain 3 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-141",
+"num": "141",
+"name": "Upwardly Mobile",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[action]: Search your Network for a source, show it to an opponent, and stage it. (Shuffle.)",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-142",
+"num": "142",
+"name": "Forced Liquidation",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Old Aidalon",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you approach a forged card, exhaust forged cards worth 6 [barrier] or more in your grid: Archive the approached card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-143",
+"num": "143",
+"name": "Cooling Off",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[action] Choose a player: They lose 1 [heat] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-144",
+"num": "144",
+"name": "Recalibrate",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant] Unforge a card in your grid: Draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-145",
+"num": "145",
+"name": "Prefab Construction",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[instant]: Forge a card in your grid for -3 shard cost.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-146",
+"num": "146",
+"name": "Threading Through",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant]: Shift a card in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-147",
+"num": "147",
+"name": "Calling in Favors",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[action][action]: Gain 4 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action2",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-148",
+"num": "148",
+"name": "Infiltrate",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you begin discovering cards from a Council: Discover +2 cards.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-149",
+"num": "149",
+"name": "Furloughed",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Event"
+],
+"cipher": "",
+"text": "[instant] During a delve, remove 1 [heat] from an opponent: They lose 3 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-150",
+"num": "150",
+"name": "Rummaging for Parts",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant]: Draw 2 cards. Shuffle 2 cards from your Council into your Network.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-151",
+"num": "151",
+"name": "Time and a Half",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[action] If you have at least 2 fewer [heat] than your rival: Gain 5 [shard].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-152",
+"num": "152",
+"name": "Routine Maintenance",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's district, exhaust an unforged card in your grid: Unforge a card with 4 shard cost or less in their grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-153",
+"num": "153",
+"name": "Passing the Buck",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "Omniworks",
+"cost": 2,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[instant] If you are approaching a player's district, exhaust a card in your Council path: Transfer 1 [heat] to them (from you).",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+},
+{
+"id": "prc-154",
+"num": "154",
+"name": "Anonymous Tip",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's district: They gain 1 [heat].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-155",
+"num": "155",
+"name": "Unwavering Loyalty",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Contract"
+],
+"cipher": "",
+"text": "[reaction] As a player engages a card in your grid: That card gets +3 [presence] for this engagement.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 1
+},
+{
+"id": "prc-156",
+"num": "156",
+"name": "Dodge",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[reaction] As a [confront] or [discover] ability resolves: Cancel that ability.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-157",
+"num": "157",
+"name": "Fun Run",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a district: Gain [action].",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 2
+},
+{
+"id": "prc-158",
+"num": "158",
+"name": "Fade into the Crowd",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant]: Swap 2 cards in your grid.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-159",
+"num": "159",
+"name": "Finders Keepers",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[action] Gain 1 [heat]: Gain 4 [shard] and draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "action",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 3
+},
+{
+"id": "prc-160",
+"num": "160",
+"name": "Bump & Lift",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[instant] If a player is approaching a card in your grid and you have fewer [shard] than them: Steal 1 [shard] from them.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-161",
+"num": "161",
+"name": "Mazed",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Event"
+],
+"cipher": "",
+"text": "[reaction] As you discover a moment from a Council or Network: Archive that moment. Draw a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 4
+},
+{
+"id": "prc-162",
+"num": "162",
+"name": "Crosswalk",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Skill"
+],
+"cipher": "",
+"text": "[instant] During your delve, exhaust your seeker: Redirect your delve to approach a grid slot or district adjacent to your current position.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-163",
+"num": "163",
+"name": "Smooth Handoff",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 1,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Favor"
+],
+"cipher": "",
+"text": "[instant] Add a card from your grid to your Council: Stage a card.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "instant",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 5
+},
+{
+"id": "prc-164",
+"num": "164",
+"name": "Smash & Grab",
+"subtitle": "",
+"type": "Moment",
+"affiliation": "The Remnants",
+"cost": 0,
+"barrier": 0,
+"presence": 0,
+"collect_draw": 0,
+"collect_shard": 0,
+"draw_limit": 0,
+"shard_limit": 0,
+"traits": [
+"Scheme"
+],
+"cipher": "",
+"text": "[reaction] As you complete a breach on a player's Council: Steal 2 [shard] from them.",
+"keywords": {
+"cache": 0,
+"refund": 0,
+"rush": null
+},
+"timing": "reaction",
+"max_copies": 2,
+"pip_source": 0,
+"access_icons": 6
+}
+]
+}
