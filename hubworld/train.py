@@ -23,8 +23,9 @@ from hub.engine import DECKS, NA, XK, Pool, heuristic_evaluator
 class SelfPlay:
     """Keeps `n` games going and yields finished training positions.
 
-    Playout-cap randomisation: most choices get a cheap search, a random quarter get a full search with
-    exploration noise and only those are policy targets.  (The engine itself plays forced choices.)
+    Playout-cap randomisation: most choices get a cheap search, about one in twelve gets a full search with
+    exploration noise and only those are policy targets.  Few positions are kept per game: a game has
+    hundreds of near-identical positions, and a network shown them all memorises games instead of judging positions.  (The engine itself plays forced choices.)
     """
 
     def __init__(self, n, cfg, seed):
@@ -178,19 +179,19 @@ def main():
     ap.add_argument("--hours", type=float, default=6.0)
     ap.add_argument("--games", type=int, default=192, help="parallel self-play games")
     ap.add_argument("--iter-positions", type=int, default=16000)
-    ap.add_argument("--keep-fast", type=float, default=0.25, help="share of cheaply searched positions kept for the value target")
+    ap.add_argument("--keep-fast", type=float, default=0.03, help="share of cheaply searched positions kept for the value target")
     ap.add_argument("--full-sims", type=int, default=64, help="simulations per deal in a full search")
     ap.add_argument("--full-deals", type=int, default=2)
-    ap.add_argument("--fast-sims", type=int, default=20)
+    ap.add_argument("--fast-sims", type=int, default=10)
     ap.add_argument("--fast-deals", type=int, default=1)
-    ap.add_argument("--p-full", type=float, default=0.25)
+    ap.add_argument("--p-full", type=float, default=0.08)
     ap.add_argument("--noise-eps", type=float, default=0.25)
     ap.add_argument("--noise-alpha", type=float, default=0.5)
-    ap.add_argument("--temp-choices", type=int, default=60)
+    ap.add_argument("--temp-choices", type=int, default=100)
     ap.add_argument("--q-mix", type=float, default=0.3)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=1e-3)
-    ap.add_argument("--reuse", type=float, default=3.0, help="times each position is trained on")
+    ap.add_argument("--reuse", type=float, default=2.0, help="times each position is trained on")
     ap.add_argument("--capacity", type=int, default=500000)
     ap.add_argument("--dim", type=int, default=384)
     ap.add_argument("--blocks", type=int, default=4)
