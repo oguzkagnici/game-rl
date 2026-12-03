@@ -85,8 +85,9 @@ class SelfPlay:
                 pi = visits / visits.sum()
                 p = pi if self.count[i] < self.cfg.temp_choices else pi ** 4
                 a = int(self.rng.choice(NA, p=p / p.sum()))
-                idx, val = pool.features(i)
-                self.traj[i].append((idx, val, pi, pool.info(i)["player"], q, self.full[i]))
+                if self.full[i] or self.rng.random() < self.cfg.keep_fast:      # consecutive positions are near copies
+                    idx, val = pool.features(i)
+                    self.traj[i].append((idx, val, pi, pool.info(i)["player"], q, self.full[i]))
                 self._step(i, a)
                 self._begin(i)
         return self.out
@@ -138,6 +139,19 @@ class Replay:
         self.size, self.ptr, self.total = n, n % self.cap, int(d["total"])
 
 
+def fresh_loss(net, samples, cfg):
+    """Losses on positions the network has not trained on yet."""
+    idx = torch.from_numpy(np.stack([s[0] for s in samples]).astype(np.int64))
+    val = torch.from_numpy(np.stack([s[1] for s in samples]))
+    pi = torch.from_numpy(np.stack([s[2] for s in samples]))
+    z = torch.tensor([s[3] for s in samples], dtype=torch.float32)
+    full = torch.tensor([s[5] for s in samples])
+    with torch.inference_mode():
+        logits, v = net(idx, val)
+        ce = -(pi * F.log_softmax(logits, dim=1)).sum(1)
+    return float(ce[full].mean()), float(F.mse_loss(v, z))
+
+
 def train_steps(net, opt, replay, steps, cfg, rng):
     net.train()
     pl = vl = 0.0
@@ -163,7 +177,8 @@ def main():
     ap.add_argument("--run", default="runs/main")
     ap.add_argument("--hours", type=float, default=6.0)
     ap.add_argument("--games", type=int, default=192, help="parallel self-play games")
-    ap.add_argument("--iter-positions", type=int, default=24000)
+    ap.add_argument("--iter-positions", type=int, default=16000)
+    ap.add_argument("--keep-fast", type=float, default=0.25, help="share of cheaply searched positions kept for the value target")
     ap.add_argument("--full-sims", type=int, default=64, help="simulations per deal in a full search")
     ap.add_argument("--full-deals", type=int, default=2)
     ap.add_argument("--fast-sims", type=int, default=20)
@@ -179,7 +194,7 @@ def main():
     ap.add_argument("--capacity", type=int, default=500000)
     ap.add_argument("--dim", type=int, default=384)
     ap.add_argument("--blocks", type=int, default=4)
-    ap.add_argument("--eval-every", type=int, default=4)
+    ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--eval-games", type=int, default=64)
     ap.add_argument("--eval-sims", type=int, default=60)
     ap.add_argument("--eval-deals", type=int, default=2)
@@ -210,6 +225,7 @@ def main():
     while time.time() < deadline:
         t0 = time.time()
         samples = sp.play(evaluator, cfg.iter_positions)
+        fp, fv = fresh_loss(net, samples, cfg)
         replay.add(samples)
         t1 = time.time()
         steps = int(len(samples) * cfg.reuse / cfg.batch)
@@ -222,7 +238,7 @@ def main():
         rec = {"iter": it, "hours": round(elapsed / 3600, 3), "positions": replay.total, "games": s["games"],
                "avg_rounds": round(s["rounds"] / g, 1), "draws": round(s["draws"] / g, 3),
                "first_winrate": round(s["first_wins"] / g, 3), "avg_choices": round(s["choices"] / g, 1),
-               "deck_score": s["deck_score"], "p_loss": round(p_loss, 4), "v_loss": round(v_loss, 4),
+               "deck_score": s["deck_score"], "p_loss": round(p_loss, 4), "v_loss": round(v_loss, 4), "fresh_p": round(fp, 4), "fresh_v": round(fv, 4),
                "selfplay_s": round(t1 - t0), "train_s": round(t2 - t1)}
         if it % cfg.eval_every == 0 or it == 1:
             me = {"kind": "mcts", "evaluator": evaluator, "sims": cfg.eval_sims, "deals": cfg.eval_deals}
