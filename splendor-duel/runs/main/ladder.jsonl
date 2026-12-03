@@ -1,0 +1,4 @@
+{"a": 287, "b": 60, "a_search": "2,60", "b_search": "2,60", "games": 128, "a_wins": 119, "b_wins": 2, "draws": 7, "a_score": 0.957, "turns": 74.7, "seconds": 97}
+{"a": 287, "b": 120, "a_search": "2,60", "b_search": "2,60", "games": 128, "a_wins": 109, "b_wins": 15, "draws": 4, "a_score": 0.867, "turns": 65.7, "seconds": 71}
+{"a": 287, "b": 200, "a_search": "2,60", "b_search": "2,60", "games": 128, "a_wins": 88, "b_wins": 39, "draws": 1, "a_score": 0.691, "turns": 63.5, "seconds": 58}
+{"a": 287, "b": 250, "a_search": "2,60", "b_search": "2,60", "games": 128, "a_wins": 77, "b_wins": 51, "draws": 0, "a_score": 0.602, "turns": 62.1, "seconds": 32}
