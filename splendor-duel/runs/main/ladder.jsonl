@@ -10,3 +10,4 @@
 {"a": 642, "b": 600, "a_search": "2,60", "b_search": "2,60", "games": 256, "a_wins": 140, "b_wins": 116, "draws": 0, "a_score": 0.547, "turns": 62.4, "seconds": 74}
 {"a": 642, "b": 642, "a_search": "2,200", "b_search": "2,60", "games": 128, "a_wins": 86, "b_wins": 42, "draws": 0, "a_score": 0.672, "turns": 61.8, "seconds": 105}
 {"a": 642, "b": 642, "a_search": "4,500", "b_search": "2,60", "games": 128, "a_wins": 97, "b_wins": 31, "draws": 0, "a_score": 0.758, "turns": 61.7, "seconds": 438}
+{"a": 642, "b": 642, "a_search": "8,30", "b_search": "2,120", "games": 128, "a_wins": 47, "b_wins": 81, "draws": 0, "a_score": 0.367, "turns": 61.9, "seconds": 100}
