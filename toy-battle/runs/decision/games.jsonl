@@ -1,0 +1,2 @@
+{"model": "clef", "mode": "image", "vs": "model 4x40", "games": 16, "wins": 0, "losses": 16, "draws": 0, "calls": 132, "failed_calls": 0, "input_tokens": 251207, "seconds_per_call": 22.4}
+{"model": "clef", "mode": "image", "vs": "scripted", "games": 24, "wins": 2, "losses": 22, "draws": 0, "calls": 327, "failed_calls": 19, "input_tokens": 660062, "seconds_per_call": 23.8}

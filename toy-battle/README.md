@@ -209,3 +209,34 @@ Warm-started on the current model's replay buffer, then its own self-play.
 
 At equal training time
 the larger network is level with the smaller one, not ahead.
+
+## A hosted decision model as a player (Clef)
+
+"Decision models" (Jev, Clef, Laya; the SystemOne interface) take a state and a multiple-choice question
+and return a probability per option in one pass. `toybattle/decision.py` sends one the rules, the position
+and the legal moves; `decision_test.py` measures it. The model tested is Cloudflare's Clef through a hosted
+endpoint. It has never been trained on Toy Battle. Raw results: `runs/decision/`.
+
+**160 positions, 20 per terrain**, each judged by a deep search of the trained network (4 deals × 200
+simulations). Regret is the search's value of its own move minus its value of the chosen move.
+
+| Player | Same move as the search | Regret |
+| --- | --- | --- |
+| Trained network, no search | 87% | 0.03 |
+| Scripted one-move-ahead bot | 26% | 0.15 |
+| Clef, drawing of the board | 25% | 0.14 |
+| Clef, text and drawing | 25% | 0.15 |
+| Clef, text | 20% | 0.17 |
+| Random legal move | 7% | 0.24 |
+
+The differences between the three inputs are within noise at this sample size.
+
+**Games** (Clef plays its most probable move, drawing as input):
+
+| Opponent | Games | Clef won |
+| --- | --- | --- |
+| Trained network, search 4 × 40 | 16 | 0 |
+| Scripted one-move-ahead bot | 24 | 2 |
+
+In the second match 19 of 346 requests failed after retries and were replaced by a random move. A request
+took about 23 seconds. Not tried: Clef's probabilities as the move prior inside a search.
