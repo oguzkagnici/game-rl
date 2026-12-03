@@ -8,7 +8,7 @@ import numpy as np
 
 _dir = os.path.dirname(os.path.abspath(__file__))
 _so = os.path.join(_dir, "libhub.so")
-_srcs = [os.path.join(_dir, f) for f in ("native.cpp", "core.h", "effects.h", "cards_gen.h")]
+_srcs = [os.path.join(_dir, f) for f in ("native.cpp", "core.h", "effects.h", "cards_gen.h", "search.h")]
 
 
 def build(force=False):
@@ -21,20 +21,28 @@ _lib = ctypes.CDLL(_so)
 _i32 = np.ctypeslib.ndpointer(np.int32, flags="C_CONTIGUOUS")
 _u8 = np.ctypeslib.ndpointer(np.uint8, flags="C_CONTIGUOUS")
 _i64 = np.ctypeslib.ndpointer(np.int64, flags="C_CONTIGUOUS")
-_vp, _i = ctypes.c_void_p, ctypes.c_int
+_u16 = np.ctypeslib.ndpointer(np.uint16, flags="C_CONTIGUOUS")
+_f32 = np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS")
+_vp, _i, _f = ctypes.c_void_p, ctypes.c_int, ctypes.c_float
 for name, res, args in [
-    ("hw_sizes", None, [_i32]), ("hw_new", _vp, [_i]), ("hw_free", None, [_vp]),
+    ("hw_sizes", None, [_i32]), ("hw_new", _vp, [_i, ctypes.c_uint]), ("hw_free", None, [_vp]),
     ("hw_reset", None, [_vp, _i, _u8, _u8, _i, ctypes.c_uint]), ("hw_step", _i, [_vp, _i, _i]),
     ("hw_legal", _i, [_vp, _i, _u8]), ("hw_info", None, [_vp, _i, _i32]),
     ("hw_view", None, [_vp, _i, _i32]), ("hw_put", _i, [_vp, _i, _i, _i, _i, _i, _i]), ("hw_setv", None, [_vp, _i, _i, _i, _i]),
     ("hw_clear_hand", None, [_vp, _i, _i]),
-    ("hw_fuzz", None, [_u8, _i, _i, ctypes.c_uint, _i64]),
+    ("hw_fuzz", None, [_u8, _i, _i, ctypes.c_uint, _i, _i64]),
+    ("hw_set_params", None, [_vp, _f, _f]), ("hw_search_sizes", None, [_i32]), ("hw_features", None, [_vp, _i, _u16, _f32]),
+    ("hw_determinize", None, [_vp, _i]), ("hw_begin", None, [_vp, _i, _i, _i, _f, _f]),
+    ("hw_collect", _i, [_vp, _u16, _f32, _f32]), ("hw_apply", None, [_vp, _f32, _f32]), ("hw_finished", _i, [_vp, _i32]),
+    ("hw_result", _f, [_vp, _i, _f32, ctypes.c_void_p]),
 ]:
     fn = getattr(_lib, name)
     fn.restype, fn.argtypes = res, args
 _sz = np.zeros(8, np.int32)
 _lib.hw_sizes(_sz)
 NA, NC, STATE_BYTES, NKINDS = (int(x) for x in _sz[:4])
+_lib.hw_search_sizes(_sz)
+NX, XK = int(_sz[0]), int(_sz[1])          # size of the input table, (index, value) pairs per position
 
 A_PASS, A_YES, A_SHARD, A_DRAW, A_DELVE, A_ME, A_RIVAL, A_FORGE, A_COLLECT, A_USE, A_SHIFT, A_SLOT, A_OSLOT, A_POS, A_CARD = \
     0, 1, 2, 3, 4, 7, 8, 9, 18, 28, 38, 47, 56, 65, 77
@@ -84,9 +92,51 @@ def action_str(a):
 
 
 class Pool:
-    def __init__(self, n):
+    """`n` independent games, each with its own search, advanced in lock-step."""
+
+    def __init__(self, n, seed=0, cpuct=1.5, fpu=0.25):
         self.n = n
-        self._p = _lib.hw_new(n)
+        self._p = _lib.hw_new(n, seed)
+        _lib.hw_set_params(self._p, cpuct, fpu)
+        self.idx = np.zeros((n, XK), np.uint16)
+        self.val = np.zeros((n, XK), np.float32)
+        self.heur = np.zeros(n, np.float32)
+        self._fin = np.zeros(n, np.int32)
+
+    def features(self, i):
+        idx, val = np.zeros(XK, np.uint16), np.zeros(XK, np.float32)
+        _lib.hw_features(self._p, i, idx, val)
+        return idx, val
+
+    def determinize(self, i):
+        _lib.hw_determinize(self._p, i)
+
+    def begin(self, i, sims, deals=1, noise_eps=0.0, noise_alpha=0.3):
+        _lib.hw_begin(self._p, i, sims, deals, noise_eps, noise_alpha)
+
+    def collect(self):
+        return _lib.hw_collect(self._p, self.idx, self.val, self.heur)
+
+    def apply(self, logits, values):
+        _lib.hw_apply(self._p, np.ascontiguousarray(logits, np.float32), np.ascontiguousarray(values, np.float32))
+
+    def finished(self):
+        m = _lib.hw_finished(self._p, self._fin)
+        return self._fin[:m].tolist()
+
+    def result(self, i, with_q=False):
+        visits = np.zeros(NA, np.float32)
+        q = np.zeros(NA, np.float32) if with_q else None
+        v = _lib.hw_result(self._p, i, visits, q.ctypes.data if with_q else None)
+        return (visits, v, q) if with_q else (visits, v)
+
+    def run(self, evaluator):
+        """evaluator(idx, val, heur) -> logits, values for the positions the searches stopped at."""
+        while True:
+            m = self.collect()
+            if m == 0:
+                return
+            self.apply(*evaluator(self.idx[:m], self.val[:m], self.heur[:m]))
 
     def __del__(self):
         if getattr(self, "_p", None):
@@ -141,10 +191,16 @@ class Pool:
         _lib.hw_clear_hand(self._p, i, p)
 
 
-def fuzz(games, seed=1, decks=None):
+def heuristic_evaluator(idx, val, heur):
+    """No network: every move equally likely, and a rough count of who is ahead."""
+    return np.zeros((len(heur), NA), np.float32), heur
+
+
+def fuzz(games, seed=1, decks=None, redeal=0):
+    """Random games.  redeal=k: at one decision in k, what that player cannot see is dealt again."""
     decks = np.ascontiguousarray(np.concatenate(decks or DECKS), np.uint8)
     out = np.zeros(8 + NKINDS + NA + 4, np.int64)
-    _lib.hw_fuzz(decks, len(decks) // 37, games, seed, out)
+    _lib.hw_fuzz(decks, len(decks) // 37, games, seed, redeal, out)
     return {"games": int(out[0]), "wins": [int(out[1]), int(out[2])], "draws": int(out[3]), "bugs": int(out[4]),
             "decisions_per_game": out[5] / max(out[0], 1), "rounds_per_game": out[6] / max(out[0], 1), "max_frames": int(out[7]),
             "kinds": {KINDS[k]: int(out[8 + k]) for k in range(NKINDS)}, "actions": out[8 + NKINDS:8 + NKINDS + NA].copy(),

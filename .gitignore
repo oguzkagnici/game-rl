@@ -9,3 +9,7 @@ splendor-duel/web/dist/
 splendor-duel/runs/*/latest.pt
 splendor-duel/runs/*/log.jsonl
 splendor-duel/runs/*/train.out
+hubworld/runs/*/iter*.pt
+hubworld/runs/*/latest.pt
+hubworld/runs/*/log.jsonl
+hubworld/runs/*/train.out

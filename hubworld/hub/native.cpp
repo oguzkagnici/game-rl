@@ -1,9 +1,33 @@
 // Native build: many games side by side for Python (ctypes).
-#include "core.h"
+#include "search.h"
 #include <cstdlib>
 #include <cstring>
+#include <random>
+#include <vector>
 
-struct PoolN { int n; State* g; };
+struct Search {
+    Tree t{};
+    Rng rng{1};
+    std::mt19937 gen;
+    int deals = 0;
+    bool waiting = false, reported = true;
+    float eps = 0, alpha = 0.3f;
+    float visits[NA], qsum[NA], vsum = 0;
+    int vn = 0;
+};
+struct PoolN { int n; State* g; Search* sr; std::vector<int> pending; float cpuct = 1.5f, fpu = 0.25f; };
+
+static void start_deal(PoolN& P, int i) {
+    Search& x = P.sr[i];
+    State root = P.g[i];
+    determinize(root, root.dplayer, x.rng);
+    tree_start(x.t, root, x.t.target);
+}
+static void bank_deal(Search& x) {
+    const Node& r = x.t.nodes[0];
+    for (int k = 0; k < r.ne; k++) { const Edge& e = x.t.edges[r.e0 + k]; x.visits[e.a] += e.n; x.qsum[e.a] += e.w; }
+    x.vsum += r.w; x.vn += r.n;
+}
 
 // every instance of both players is in exactly one place
 static int check(const State& s) {
@@ -25,8 +49,89 @@ static int check(const State& s) {
 
 extern "C" {
 void hw_sizes(int* o) { o[0] = NA; o[1] = NC; o[2] = sizeof(State); o[3] = ND_KINDS; }
-void* hw_new(int n) { PoolN* p = new PoolN{n, (State*)calloc(n, sizeof(State))}; return p; }
-void hw_free(void* h) { PoolN* p = (PoolN*)h; free(p->g); delete p; }
+void* hw_new(int n, unsigned seed) {
+    PoolN* p = new PoolN{n, (State*)calloc(n, sizeof(State)), new Search[n]};
+    for (int i = 0; i < n; i++) { p->sr[i].rng.x = (seed * 2654435761u + i * 40503u) | 1; p->sr[i].gen.seed(seed * 1000003u + i); }
+    return p;
+}
+void hw_free(void* h) {
+    PoolN* p = (PoolN*)h;
+    for (int i = 0; i < p->n; i++) { free(p->sr[i].t.nodes); free(p->sr[i].t.edges); }
+    free(p->g); delete[] p->sr; delete p;
+}
+void hw_set_params(void* h, float cpuct, float fpu) { ((PoolN*)h)->cpuct = cpuct; ((PoolN*)h)->fpu = fpu; }
+void hw_search_sizes(int* o) { o[0] = NX; o[1] = XK; }
+void hw_features(void* h, int i, u16* idx, float* val) { features(((PoolN*)h)->g[i], idx, val); }
+// Re-deal, in place, what the player who is asked cannot see (tests).
+void hw_determinize(void* h, int i) { PoolN& P = *(PoolN*)h; determinize(P.g[i], P.g[i].dplayer, P.sr[i].rng); }
+
+// `sims` simulations in each of `deals` re-deals of the hidden cards.
+void hw_begin(void* h, int i, int sims, int deals, float eps, float alpha) {
+    PoolN& P = *(PoolN*)h;
+    Search& x = P.sr[i];
+    if (x.t.capn < sims + 2) {
+        free(x.t.nodes); free(x.t.edges);
+        x.t.capn = sims + 2; x.t.cape = (sims + 2) * 24;
+        x.t.nodes = (Node*)malloc(sizeof(Node) * x.t.capn); x.t.edges = (Edge*)malloc(sizeof(Edge) * x.t.cape);
+    }
+    x.t.target = sims; x.t.cpuct = P.cpuct; x.t.fpu = P.fpu;
+    x.deals = deals; x.waiting = false; x.reported = false; x.eps = eps; x.alpha = alpha;
+    memset(x.visits, 0, sizeof(x.visits)); memset(x.qsum, 0, sizeof(x.qsum)); x.vsum = 0; x.vn = 0;
+    start_deal(P, i);
+}
+int hw_collect(void* h, u16* idx, float* val, float* heur) {
+    PoolN& P = *(PoolN*)h;
+    #pragma omp parallel for schedule(dynamic, 8)
+    for (int i = 0; i < P.n; i++) {
+        Search& x = P.sr[i];
+        while (x.deals > 0 && !x.waiting) {
+            x.waiting = descend(x.t);
+            if (x.waiting) break;
+            bank_deal(x);
+            if (--x.deals > 0) start_deal(P, i);
+        }
+    }
+    P.pending.clear();
+    for (int i = 0; i < P.n; i++) if (P.sr[i].waiting) P.pending.push_back(i);
+    int m = (int)P.pending.size();
+    #pragma omp parallel for schedule(dynamic, 8)
+    for (int k = 0; k < m; k++) {
+        Tree& t = P.sr[P.pending[k]].t;
+        features(t.nodes[t.leaf].s, idx + (size_t)k * XK, val + (size_t)k * XK);
+        heur[k] = heuristic(t.nodes[t.leaf].s);
+    }
+    return m;
+}
+void hw_apply(void* h, const float* logits, const float* values) {
+    PoolN& P = *(PoolN*)h;
+    int m = (int)P.pending.size();
+    #pragma omp parallel for schedule(dynamic, 8)
+    for (int k = 0; k < m; k++) {
+        Search& x = P.sr[P.pending[k]];
+        float noise[NA]; bool use = x.t.leaf == 0 && x.eps > 0;
+        if (use) {
+            std::gamma_distribution<float> gd(x.alpha, 1.0f);
+            int n = 0; float sum = 0;
+            for (int a = 0; a < NA; a++) if (is_legal(x.t.nodes[0].s, a)) { noise[n] = gd(x.gen) + 1e-10f; sum += noise[n++]; }
+            for (int j = 0; j < n; j++) noise[j] /= sum;
+        }
+        expand(x.t, logits + (size_t)k * NA, values[k], use ? noise : nullptr, x.eps);
+        x.waiting = false;
+    }
+    P.pending.clear();
+}
+int hw_finished(void* h, int* out) {
+    PoolN& P = *(PoolN*)h;
+    int m = 0;
+    for (int i = 0; i < P.n; i++) { Search& x = P.sr[i]; if (!x.reported && x.deals == 0 && !x.waiting) { x.reported = true; out[m++] = i; } }
+    return m;
+}
+float hw_result(void* h, int i, float* visits, float* q) {
+    const Search& x = ((PoolN*)h)->sr[i];
+    memcpy(visits, x.visits, sizeof(x.visits));
+    if (q) for (int a = 0; a < NA; a++) q[a] = x.visits[a] > 0 ? x.qsum[a] / x.visits[a] : 0.0f;
+    return x.vn > 0 ? x.vsum / x.vn : 0.0f;
+}
 void hw_reset(void* h, int i, const u8* d0, const u8* d1, int first, unsigned seed) { new_game(((PoolN*)h)->g[i], d0, d1, first, seed); }
 int hw_step(void* h, int i, int a) { State& s = ((PoolN*)h)->g[i]; apply(s, a); return s.winner; }
 int hw_legal(void* h, int i, u8* mask) {
@@ -108,7 +213,7 @@ void hw_clear_hand(void* h, int i, int p) {
 
 // Random games for testing.  out: games, wins 0, wins 1, draws, bugs, total decisions, total rounds, max frames,
 // then how often each kind of choice came up (ND_KINDS) and how often each action was taken (NA).
-void hw_fuzz(const u8* decks, int ndecks, int games, unsigned seed, long long* out) {
+void hw_fuzz(const u8* decks, int ndecks, int games, unsigned seed, int redeal, long long* out) {
     State s;
     unsigned r = seed * 747796405u + 1;
     auto rn = [&]() { r ^= r << 13; r ^= r >> 17; r ^= r << 5; return r; };
@@ -120,6 +225,12 @@ void hw_fuzz(const u8* decks, int ndecks, int games, unsigned seed, long long* o
             int opts[NA], n = 0;
             for (int x = 0; x < NA; x++) if (is_legal(s, x)) opts[n++] = x;
             if (!n || !s.waiting) { out[4]++; break; }
+            if (redeal && rn() % redeal == 0) {
+                Rng rr{rn() | 1};
+                u64 before[4] = {s.legal[0], s.legal[1], s.legal[2], s.legal[3]};
+                determinize(s, s.dplayer, rr);
+                (void)before;
+            }
             int x = opts[rn() % n];
             out[8 + s.dkind]++; out[8 + ND_KINDS + x]++;
             apply(s, x);

@@ -16,7 +16,7 @@ typedef unsigned int u32;
 typedef unsigned long long u64;
 
 enum { T_SEEKER = 1, T_AGENT, T_OBSTACLE, T_SOURCE, T_MOMENT };
-enum { ND = 36, MAXF = 28, MAXEV = 12, MAXROUND = 40, SEEKER = 9, SRC_HAND = 10, SRC_DISTRICT = 11 };
+enum { ND = 36, MAXF = 28, MAXEV = 12, MAXROUND = 40, MAXCHOICE = 2500, SEEKER = 9, SRC_HAND = 10, SRC_DISTRICT = 11 };
 // actions
 enum { A_PASS = 0, A_YES = 1, A_SHARD = 2, A_DRAW = 3, A_DELVE = 4, A_ME = 7, A_RIVAL = 8, A_FORGE = 9, A_COLLECT = 18,
        A_USE = 28, A_SHIFT = 38, A_SLOT = 47, A_OSLOT = 56, A_POS = 65, A_CARD = 77, NA = A_CARD + NC - 1 };
@@ -52,7 +52,7 @@ struct State {
     u64 legal[4];
     u32 rng;
     short choice, ret;
-    u16 ndec;
+    u16 ndec, nchoice;                       // nchoice: choices made so far (a game is a draw after MAXCHOICE)
     u8 nf, nen, nev, first, actor, round, waiting, fresh, dkind, dplayer, dcard;
     i8 winner;                               // -1 running, 0/1, 2 draw
 };
@@ -269,18 +269,19 @@ static bool has_stageable(const State& s, int p) {
 
 // ------------------------------------------------------------------ reactions
 // Adds q's usable reactions to trigger `t` as options.  ctx: the slot / instance the trigger is about.
-static int react_opts(State& s, int t, int q, int ctx, bool add) {
+// spent: sources (grid slot, 9 = seeker) that already reacted to this trigger
+static int react_opts(State& s, int t, int q, int ctx, bool add, int spent = 0) {
     Player& P = s.pl[q];
     int n = 0;
     if (t == TR_FORGED || t == TR_STAGED) {
         // only the card itself (forged) or a moment of the stager (staged)
         if (t == TR_FORGED) {
-            if (P.grid[ctx].inst >= 0 && can_use(s, q, ctx, P.deck[P.grid[ctx].inst], K_REACT, t, ctx)) { if (add) opt(s, A_USE + ctx); n++; }
+            if (P.grid[ctx].inst >= 0 && !((spent >> ctx) & 1) && can_use(s, q, ctx, P.deck[P.grid[ctx].inst], K_REACT, t, ctx)) { if (add) opt(s, A_USE + ctx); n++; }
             return n;
         }
     } else {
-        if (can_use(s, q, SEEKER, P.seeker, K_REACT, t, ctx)) { if (add) opt(s, A_USE + SEEKER); n++; }
-        for (int i = 0; i < 9; i++) if (P.grid[i].inst >= 0 && P.grid[i].forged && can_use(s, q, i, P.deck[P.grid[i].inst], K_REACT, t, ctx)) { if (add) opt(s, A_USE + i); n++; }
+        if (!((spent >> SEEKER) & 1) && can_use(s, q, SEEKER, P.seeker, K_REACT, t, ctx)) { if (add) opt(s, A_USE + SEEKER); n++; }
+        for (int i = 0; i < 9; i++) if (P.grid[i].inst >= 0 && P.grid[i].forged && !((spent >> i) & 1) && can_use(s, q, i, P.deck[P.grid[i].inst], K_REACT, t, ctx)) { if (add) opt(s, A_USE + i); n++; }
     }
     for (int i = 0; i < P.nhand; i++) {
         int c = P.deck[P.hand[i]];
@@ -288,7 +289,7 @@ static int react_opts(State& s, int t, int q, int ctx, bool add) {
     }
     return n;
 }
-static void fr_react(State& s, Frame& f) {              // p: whose turn to react, a: trigger, c: passes, x: ctx, b: only this player (+1) or 0
+static void fr_react(State& s, Frame& f) {              // p: whose turn to react, a: trigger, c: passes, x: ctx, b: only this player (+1) or 0; y, d|e<<8: spent sources of player 0, 1
     if (f.step == 1) {
         f.step = 0;
         if (s.choice == A_PASS) { f.c++; f.p ^= 1; }
@@ -300,6 +301,7 @@ static void fr_react(State& s, Frame& f) {              // p: whose turn to reac
                 Frame& m = push(s, F_MOMENT, f.p, K_REACT, f.a, 0, inst); m.y = f.x;
             } else {
                 int src = s.choice - A_USE;
+                if (f.p == 0) f.y |= (short)(1 << src); else { int m = (f.d | (f.e << 8)) | (1 << src); f.d = (u8)m; f.e = (u8)(m >> 8); }
                 int c = src == SEEKER ? P.seeker : P.deck[P.grid[src].inst];
                 Frame& e = push(s, F_EFFECT, f.p, K_REACT, src, c, f.x); e.d = f.a;
             }
@@ -309,10 +311,11 @@ static void fr_react(State& s, Frame& f) {              // p: whose turn to reac
     while (true) {
         if (f.c >= 2 || s.winner >= 0) { pop(s); return; }
         if (f.b && f.p != f.b - 1) { f.c++; f.p ^= 1; continue; }
-        if (react_opts(s, f.a, f.p, f.x, false) == 0) { f.c++; f.p ^= 1; continue; }
+        int spent = f.p == 0 ? f.y : (f.d | (f.e << 8));
+        if (react_opts(s, f.a, f.p, f.x, false, spent) == 0) { f.c++; f.p ^= 1; continue; }
         ask(s, f.p, D_REACT, f.a);
         opt(s, A_PASS);
-        react_opts(s, f.a, f.p, f.x, true);
+        react_opts(s, f.a, f.p, f.x, true, spent);
         f.step = 1;
         return;
     }
@@ -839,6 +842,7 @@ static void apply(State& s, int a) {
     if (s.winner >= 0 || !s.waiting || !is_legal(s, a)) return;
     s.choice = (short)a; s.waiting = 0; s.fresh = 1;
     s.ndec = 0;
+    if (++s.nchoice > MAXCHOICE) { s.winner = 2; return; }
     run(s);
 }
 // decks: 37 cards each, the seeker first
