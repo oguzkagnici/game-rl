@@ -24,8 +24,11 @@ class SelfPlay:
     """Keeps `n` games going and yields finished training positions.
 
     Playout-cap randomisation: most choices get a cheap search, about one in twelve gets a full search with
-    exploration noise and only those are policy targets.  Few positions are kept per game: a game has
-    hundreds of near-identical positions, and a network shown them all memorises games instead of judging positions.  (The engine itself plays forced choices.)
+    exploration noise and only those are policy targets.  (The engine itself plays forced choices.)
+
+    Only a few random positions of each game are value targets.  A game has hundreds of positions that share
+    its cards; shown the result for many of them, the network learns to recognise the game instead of judging
+    the position (error 0.1 on trained positions, 0.9 on new ones).
     """
 
     def __init__(self, n, cfg, seed):
@@ -62,9 +65,12 @@ class SelfPlay:
         winner = self.pool.step(i, a)
         self.count[i] += 1
         if winner >= 0:
-            for idx, val, pi, t, q, full in self.traj[i]:
-                z = 0.0 if winner == 2 else (1.0 if t == winner else -1.0)
-                self.out.append((idx, val, pi, z, q, full))
+            n = len(self.traj[i])
+            judged = set(self.rng.choice(n, min(n, self.cfg.value_per_game), replace=False).tolist())
+            for k, (idx, val, pi, t, q, full) in enumerate(self.traj[i]):
+                if full or k in judged:
+                    z = 0.0 if winner == 2 else (1.0 if t == winner else -1.0)
+                    self.out.append((idx, val, pi, z, q, full, k in judged))
             s = self.stats
             s["games"] += 1
             s["rounds"] += self.pool.info(i)["round"]
@@ -86,9 +92,8 @@ class SelfPlay:
                 pi = visits / visits.sum()
                 p = pi if self.count[i] < self.cfg.temp_choices else pi ** 4
                 a = int(self.rng.choice(NA, p=p / p.sum()))
-                if self.full[i] or self.rng.random() < self.cfg.keep_fast:      # consecutive positions are near copies
-                    idx, val = pool.features(i)
-                    self.traj[i].append((idx, val, pi, pool.info(i)["player"], q, self.full[i]))
+                idx, val = pool.features(i)
+                self.traj[i].append((idx, val, pi.astype(np.float16), pool.info(i)["player"], q, self.full[i]))
                 self._step(i, a)
                 self._begin(i)
         return self.out
@@ -112,31 +117,34 @@ class Replay:
         self.z = np.zeros(capacity, np.float32)
         self.q = np.zeros(capacity, np.float32)
         self.full = np.zeros(capacity, np.bool_)
+        self.judged = np.zeros(capacity, np.bool_)
 
     def add(self, samples):
-        for idx, val, pi, z, q, full in samples:
+        for idx, val, pi, z, q, full, judged in samples:
             j = self.ptr
-            self.idx[j], self.val[j], self.pi[j], self.z[j], self.q[j], self.full[j] = idx, val, pi, z, q, full
+            self.idx[j], self.val[j], self.pi[j], self.z[j], self.q[j], self.full[j], self.judged[j] = idx, val, pi, z, q, full, judged
             self.ptr = (self.ptr + 1) % self.cap
             self.size = min(self.size + 1, self.cap)
             self.total += 1
 
     def sample(self, batch, rng):
         window = int(min(self.size, max(40000, self.total * 0.5)))      # the most recent half of everything
-        i = (self.ptr - 1 - rng.integers(0, window, batch)) % self.cap
+        i = (self.ptr - 1 - rng.integers(0, window, 6 * batch)) % self.cap
+        i = np.concatenate([i[self.full[i]][:batch], i[self.judged[i]][:batch // 2]])     # policy targets, then value targets
         return (torch.from_numpy(self.idx[i].astype(np.int64)), torch.from_numpy(self.val[i].astype(np.float32)),
                 torch.from_numpy(self.pi[i].astype(np.float32)), torch.from_numpy(self.z[i]), torch.from_numpy(self.q[i]),
-                torch.from_numpy(self.full[i]))
+                torch.from_numpy(self.full[i]), torch.from_numpy(self.judged[i]))
 
     def save(self, path):
         n = self.size
         o = (self.ptr - n + np.arange(n)) % self.cap
-        np.savez(path, idx=self.idx[o], val=self.val[o], pi=self.pi[o], z=self.z[o], q=self.q[o], full=self.full[o], total=self.total)
+        np.savez(path, idx=self.idx[o], val=self.val[o], pi=self.pi[o], z=self.z[o], q=self.q[o], full=self.full[o], judged=self.judged[o], total=self.total)
 
     def load(self, path):
         d = np.load(path)
         n = len(d["z"])
         self.idx[:n], self.val[:n], self.pi[:n], self.z[:n], self.q[:n], self.full[:n] = d["idx"], d["val"], d["pi"], d["z"], d["q"], d["full"]
+        self.judged[:n] = d["judged"]
         self.size, self.ptr, self.total = n, n % self.cap, int(d["total"])
 
 
@@ -146,23 +154,24 @@ def fresh_loss(net, samples, cfg):
     val = torch.from_numpy(np.stack([s[1] for s in samples]))
     pi = torch.from_numpy(np.stack([s[2] for s in samples]))
     z = torch.tensor([s[3] for s in samples], dtype=torch.float32)
-    full = torch.tensor([s[5] for s in samples])
+    full, judged = torch.tensor([s[5] for s in samples]), torch.tensor([s[6] for s in samples])
     with torch.inference_mode():
         logits, v = net(idx, val)
         ce = -(pi * F.log_softmax(logits, dim=1)).sum(1)
-    return float(ce[full].mean()), float(F.mse_loss(v, z))
+    return float(ce[full].mean()), float(F.mse_loss(v[judged], z[judged]))
 
 
 def train_steps(net, opt, replay, steps, cfg, rng):
     net.train()
     pl = vl = 0.0
     for _ in range(steps):
-        idx, val, pi, z, q, full = replay.sample(cfg.batch, rng)
+        idx, val, pi, z, q, full, judged = replay.sample(cfg.batch, rng)
         logits, v = net(idx, val)
         ce = -(pi * F.log_softmax(logits, dim=1)).sum(1)
         w = full.float()
         p_loss = (ce * w).sum() / w.sum().clamp(min=1)
-        v_loss = F.mse_loss(v, (1 - cfg.q_mix) * z + cfg.q_mix * q)
+        j = judged.float()
+        v_loss = (((v - ((1 - cfg.q_mix) * z + cfg.q_mix * q)) ** 2) * j).sum() / j.sum().clamp(min=1)
         opt.zero_grad()
         (p_loss + v_loss).backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 2.0)
@@ -178,8 +187,8 @@ def main():
     ap.add_argument("--run", default="runs/main")
     ap.add_argument("--hours", type=float, default=6.0)
     ap.add_argument("--games", type=int, default=192, help="parallel self-play games")
-    ap.add_argument("--iter-positions", type=int, default=16000)
-    ap.add_argument("--keep-fast", type=float, default=0.03, help="share of cheaply searched positions kept for the value target")
+    ap.add_argument("--iter-positions", type=int, default=12000)
+    ap.add_argument("--value-per-game", type=int, default=8, help="positions of a game used as value targets")
     ap.add_argument("--full-sims", type=int, default=64, help="simulations per deal in a full search")
     ap.add_argument("--full-deals", type=int, default=2)
     ap.add_argument("--fast-sims", type=int, default=10)
@@ -229,7 +238,7 @@ def main():
         fp, fv = fresh_loss(net, samples, cfg)
         replay.add(samples)
         t1 = time.time()
-        steps = int(len(samples) * cfg.reuse / cfg.batch)
+        steps = int(sum(s[5] for s in samples) * cfg.reuse / cfg.batch)
         p_loss, v_loss = train_steps(net, opt, replay, steps, cfg, rng)
         t2 = time.time()
         it += 1
