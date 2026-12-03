@@ -21,7 +21,6 @@
 {"iter": 21, "hours": 0.227, "positions": 422200, "games": 137, "avg_turns": 100.9, "draws": 0.0, "first_winrate": 0.504, "avg_actions": 148.7, "p_loss": 2.4465, "v_loss": 0.1327, "selfplay_s": 15, "train_s": 3, "vs_greedy": 0.18, "policy_vs_greedy": 0.055, "eval_s": 33}
 {"iter": 22, "hours": 0.242, "positions": 442249, "games": 135, "avg_turns": 99.1, "draws": 0.007, "first_winrate": 0.526, "avg_actions": 150.3, "p_loss": 2.4477, "v_loss": 0.1361, "selfplay_s": 16, "train_s": 4}
 {"iter": 23, "hours": 0.248, "positions": 462325, "games": 144, "avg_turns": 95.3, "draws": 0.0, "first_winrate": 0.514, "avg_actions": 141.3, "p_loss": 2.4547, "v_loss": 0.1395, "selfplay_s": 20, "train_s": 3}
-resumed at iteration 23, 400000 positions in replay
 {"iter": 24, "hours": 0.259, "positions": 462388, "games": 150, "avg_turns": 94.1, "draws": 0.0, "first_winrate": 0.507, "avg_actions": 136.3, "p_loss": 2.4416, "v_loss": 0.1297, "selfplay_s": 36, "train_s": 4, "vs_greedy": 0.164, "policy_vs_greedy": 0.031, "eval_s": 35}
 {"iter": 25, "hours": 0.277, "positions": 482408, "games": 129, "avg_turns": 101.4, "draws": 0.0, "first_winrate": 0.512, "avg_actions": 157.3, "p_loss": 2.4313, "v_loss": 0.1354, "selfplay_s": 25, "train_s": 4}
 {"iter": 26, "hours": 0.282, "positions": 502476, "games": 145, "avg_turns": 94.2, "draws": 0.0, "first_winrate": 0.476, "avg_actions": 140.4, "p_loss": 2.4354, "v_loss": 0.1392, "selfplay_s": 14, "train_s": 3}
@@ -39,3 +38,4 @@ resumed at iteration 23, 400000 positions in replay
 {"iter": 38, "hours": 0.398, "positions": 743767, "games": 151, "avg_turns": 89.3, "draws": 0.007, "first_winrate": 0.536, "avg_actions": 134.6, "p_loss": 2.3813, "v_loss": 0.1642, "selfplay_s": 17, "train_s": 3}
 {"iter": 39, "hours": 0.404, "positions": 763809, "games": 146, "avg_turns": 90.7, "draws": 0.014, "first_winrate": 0.486, "avg_actions": 138.9, "p_loss": 2.3805, "v_loss": 0.1664, "selfplay_s": 18, "train_s": 3, "vs_greedy": 0.297, "policy_vs_greedy": 0.047, "eval_s": 45}
 {"iter": 40, "hours": 0.422, "positions": 783842, "games": 152, "avg_turns": 88.6, "draws": 0.0, "first_winrate": 0.572, "avg_actions": 133.4, "p_loss": 2.3788, "v_loss": 0.1655, "selfplay_s": 17, "train_s": 4}
+{"iter": 41, "hours": 0.429, "positions": 803899, "games": 151, "avg_turns": 87.9, "draws": 0.0, "first_winrate": 0.55, "avg_actions": 134.5, "p_loss": 2.3795, "v_loss": 0.167, "selfplay_s": 21, "train_s": 3}

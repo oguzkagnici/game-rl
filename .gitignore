@@ -5,3 +5,7 @@ replay.npz
 node_modules/
 splendor-duel/runs/*/iter*.pt
 splendor-duel/web/dist/
+# rewritten every few seconds while training runs; snapshots are committed as iterNNNN.pt and log_snapshot.jsonl
+splendor-duel/runs/*/latest.pt
+splendor-duel/runs/*/log.jsonl
+splendor-duel/runs/*/train.out
