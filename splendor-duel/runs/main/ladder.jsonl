@@ -16,3 +16,4 @@
 {"a": 828, "b": 737, "a_search": "2,60", "b_search": "2,60", "games": 256, "a_wins": 118, "b_wins": 138, "draws": 0, "a_score": 0.461, "turns": 61.7, "seconds": 91}
 {"a": 922, "b": 737, "a_search": "2,60", "b_search": "2,60", "games": 256, "a_wins": 187, "b_wins": 69, "draws": 0, "a_score": 0.73, "turns": 61.9, "seconds": 90}
 {"a": 922, "b": 828, "a_search": "2,60", "b_search": "2,60", "games": 256, "a_wins": 184, "b_wins": 72, "draws": 0, "a_score": 0.719, "turns": 62.1, "seconds": 118}
+{"a": 1014, "b": 922, "a_search": "2,60", "b_search": "2,60", "games": 256, "a_wins": 150, "b_wins": 106, "draws": 0, "a_score": 0.586, "turns": 61.7, "seconds": 85}

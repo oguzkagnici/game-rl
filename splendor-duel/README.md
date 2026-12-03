@@ -70,4 +70,33 @@ two rule sites.  I could not check against the printed rulebook or the official 
 
 ## Results
 
-See the end of this file once training has run.
+One run, `runs/main`, 14.1 hours on 4 CPU cores: 1,014 rounds, about 195,000 self-play games. The page
+uses round 1014. It has not been measured against people.
+
+Against the scripted one-move-ahead bot (64 games per check, search 2 deals x 60 simulations): 3% after
+round 1, 30% at 25 minutes, 85% at 1.1 hours, 98% at 2.9 hours, 99-100% from then on. After that the bot
+is too weak to measure with, so checkpoints play each other (`ladder.py`, results in
+`runs/main/ladder.jsonl`; both sides search 2 x 60).
+
+| Newer round (hours) | Older round | Games | Newer scores |
+|---|---|---|---|
+| 287 (2.9) | 60 / 120 / 200 / 250 | 128 each | 96% / 87% / 69% / 60% |
+| 468 (4.7) | 287 / 350 / 420 | 256 each | 70% / 62% / 60% |
+| 642 (6.6) | 468 | 256 | 50% |
+| 737 (8.4) | 468 / 642 | 256 each | 70% / 66% |
+| 828 (10.3) | 737 | 256 | 46% |
+| 922 (12.2) | 737 / 828 | 256 each | 73% / 72% |
+| 1014 (14.1) | 922 | 256 | 59% |
+
+Settings by segment:
+
+- Rounds 1-642: learning rate 1e-3, full search 2 x 80, fast search 1 x 24. Levelled off around round 468.
+- Rounds 643-828: learning rate 3e-4, full search 2 x 200, fast search 1 x 40. One jump, then flat.
+- Rounds 829-922: learning rate 1e-4, same search. Another jump.
+- Rounds 923-1014: learning rate 3e-5, same search. A smaller gain.
+
+Search at play time, round 642 against itself at 2 x 60 (128 games each): 2 x 200 scores 67%, 4 x 500
+scores 76%. At an equal budget, 8 deals x 30 simulations scores 37% against 2 x 120: depth is worth more
+than extra deals of the hidden cards. This is unlike Toy Battle, where more search added almost nothing.
+
+Not tried: a larger network, and feeding the opponent's hidden reserves to the value head during training.

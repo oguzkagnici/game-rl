@@ -7,6 +7,7 @@ folder with a rules engine in C++, a training loop in PyTorch, tests, logs and t
 | --- | --- | --- | --- |
 | [`dara/`](dara/README.md) | [Dara](https://en.wikipedia.org/wiki/Dara_(game)), 5×6 three-in-a-row game | Finished: 3 hours of training | 12–0 against the arcadiagames.io bot; 15 wins, 0 losses in 20 games against Daka Dara's AI |
 | [`toy-battle/`](toy-battle/README.md) | [Toy Battle](https://www.rprod.com/en/games/toy-battle), all 8 terrains with one network | Finished: 6.3 hours of training | 98–100% against the scripted bot and hand-written search; 65% against its own checkpoint from 4 hours earlier |
+| [`splendor-duel/`](splendor-duel/README.md) | Splendor Duel | Finished: 14.1 hours of training | 99-100% against the scripted bot; round 1014 scores 59% against round 922 and round 922 scores 73% against round 737 |
 | [`quoridor/`](quoridor/README.md) | Quoridor | Engine and training loop only, never trained | none |
 
 ## The approach
@@ -27,7 +28,7 @@ leaf per game into a batch, Python evaluates the batch, `apply()` puts the resul
 
 | Algorithm | Where | Outcome |
 | --- | --- | --- |
-| AlphaZero (search + policy/value network) | `dara/train.py`, `toy-battle/train.py`, `quoridor/train.py` | The main method for every game |
+| AlphaZero (search + policy/value network) | `dara/train.py`, `toy-battle/train.py`, `splendor-duel/train.py`, `quoridor/train.py` | The main method for every game |
 | PPO (policy gradient, self-play, no search) | `dara/baselines.py ppo` | Beats the scripted bot 100%, loses to AlphaZero + search 3% to 97% even when given the same search |
 | DQN (Q-learning, self-play, no search) | `dara/baselines.py dqn` | Weakest of the three: 25% against PPO, 0% against AlphaZero |
 | Hand-written evaluation inside the same search | `*/engine.py` (`heuristic_evaluator`) | Baseline; the networks pass it within the first 15–30 minutes |
