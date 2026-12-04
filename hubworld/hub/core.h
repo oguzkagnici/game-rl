@@ -423,7 +423,7 @@ static int instant_opts(State& s, int q, bool add) {
     }
     return n;
 }
-static void fr_window(State& s, Frame& f) {             // p: whose turn, c: passes, e: instants done
+static void fr_window(State& s, Frame& f) {             // p: whose turn, c: passes, e: instants done, b: only this player (+1) or 0
     if (f.step == 1) {
         f.step = 0;
         Player& P = s.pl[f.p];
@@ -451,7 +451,7 @@ static void fr_window(State& s, Frame& f) {             // p: whose turn, c: pas
         }
     }
     while (true) {
-        if (f.c >= 2 || f.e >= 40 || s.winner >= 0) { pop(s); return; }
+        if (f.c >= (f.b ? 1 : 2) || f.e >= 40 || s.winner >= 0) { pop(s); return; }
         if (instant_opts(s, f.p, false) == 0) { f.c++; f.p ^= 1; continue; }
         ask(s, f.p, D_WINDOW);
         opt(s, A_PASS);
@@ -624,6 +624,7 @@ static void fr_delve(State& s, Frame& f) {              // p: attacker, a: path
             if (++f.e > 30) { f.step = 9; break; }                            // redirect loops
             if (d.row == 3) { f.step = 8; push(s, F_BREACH, att); return; }
             d.appr = 1; f.step = 2;
+            if (d.row > 0 && s.pl[def].grid[d.row * 3 + d.path].inst < 0) break;       // an empty slot past the first: no window
             push(s, F_WINDOW, def);
             return;
         case 2: {
@@ -654,6 +655,7 @@ static void fr_delve(State& s, Frame& f) {              // p: attacker, a: path
         case 6:
             if (d.end) { f.step = 9; break; }
             if (d.redir) { f.step = 1; break; }
+            if (s.pl[def].grid[d.row * 3 + d.path].inst < 0) { d.row++; f.step = 1; break; }   // past an empty slot: on it goes
             ask(s, att, D_CONTINUE); opt(s, A_PASS); opt(s, A_YES);
             f.step = 7;
             return;
@@ -765,7 +767,13 @@ static void fr_game(State& s, Frame& f) {
         }
         s.actor = s.first; f.step = 3;
         // fall through
-    case 3: f.step = 4; push(s, F_WINDOW, s.first); return;
+    case 3: {                                                // before an action only its player may use instants;
+        int a = s.actor;                                     // before the refresh, both
+        if (!s.pl[a].actions) a ^= 1;
+        f.step = 4;
+        if (s.pl[a].actions) push(s, F_WINDOW, a, 0, a + 1); else push(s, F_WINDOW, s.first);
+        return;
+    }
     default: {
         int a = s.actor;
         if (!s.pl[a].actions) a ^= 1;

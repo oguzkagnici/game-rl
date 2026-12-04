@@ -118,7 +118,8 @@ def test_stage_forge_collect():
     assert g.kind == "stage: which slot"
     g.do("my back Council")
     assert g.me(0)["grid"][BACK_C] == {"card": 82, "forged": 0, "exhausted": 0, "cache": 0, "known": 0}
-    assert g.kind == "instant window" and g.player == 0
+    g.until("action", 1); g.do("gain a shard")
+    assert g.kind == "instant window" and g.player == 0             # instants: before your own action
     g.do("forge back Council")
     assert g.me(0)["shards"] == 3 and g.me(0)["grid"][BACK_C]["forged"] == 1 and g.me(0)["grid"][BACK_C]["known"] == 1
     assert ("collect with back Council" in g.opts()) == bool(card["collect_shard"] or card["collect_draw"])
@@ -129,8 +130,12 @@ def test_stage_forge_collect():
 
 
 def walk(g, rows=3):
+    """Go on past `rows` slots.  Past an empty slot the delve goes on by itself."""
     for _ in range(rows):
-        g.until("continue the delve"); g.do("yes")
+        while g.kind in ("instant window", "reaction"):
+            g.do("pass")
+        if g.kind == "continue the delve":
+            g.do("yes")
 
 
 def test_delve_an_empty_path_and_heat():
@@ -172,7 +177,7 @@ def test_confront_barrier_and_scrap():
     assert g.me(0)["shards"] == 9
     g.until("pay the scrap cost", 0); g.do("yes")
     assert g.me(0)["shards"] == 4 and g.me(1)["scrap"] == [46] and g.me(1)["grid"][FRONT_C] is None
-    g.until("continue the delve", 0)
+    g.until("generate heat", 0)                                      # the slot is empty now: straight on to the district
 
 
 def test_unpaid_barrier_ends_the_delve():
@@ -203,7 +208,7 @@ def test_secure_three_agents_to_win():
         g.until("pay the scrap cost", 0); g.do("yes")
         assert len(g.me(0)["score"]) == k + 1
         if k < 2:
-            g.until("continue the delve", 0); g.do("pass")
+            g.until("generate heat", 0); g.do("pass")
             g.until("action", 1); g.do("gain a shard")
     assert g.info["winner"] == 0 and sorted(g.me(0)["score"]) == [15, 18, 20]
 
@@ -280,12 +285,11 @@ def test_vreenax_raises_costs_and_her_cipher():
     g = G(1, 0)                                                      # player 1 holds the Collective
     g.put(1, 10, "grid", FRONT_C, forged=1)                          # Counselor Vreenax: barrier 4, scrap cost 1
     g.put(0, 46, "grid", BACK_A)                                     # Transit Station costs 1, now 2
-    g.do("pass"); g.until("action", 0)
-    g.do("gain a shard")
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
     g.do("forge back Archives", by=0)
     assert g.me(0)["shards"] == 4
     g.set(0, shards=10)
-    g.until("action", 1); g.do("gain a shard"); g.until("action", 0)
+    g.until("action", 0)
     g.do("delve Council")
     g.until("pay the barrier", 0); g.do("yes")
     g.until("continue the delve", 0)                                 # nothing worth 2 in the Council: the cipher cannot be met
@@ -335,8 +339,7 @@ def test_proper_procedures_sends_the_delve_back():
     g.until("reaction", 1)
     g.do("Proper Procedures")
     assert g.me(1)["shards"] == 3 and g.me(1)["scrap"] == [129]
-    g.until("continue the delve", 0)
-    assert g.view["delve"]["row"] == 0
+    g.until("generate heat", 0)                                      # back at the start, and through the empty path again
 
 
 def test_nosmara_redirects():
@@ -348,8 +351,8 @@ def test_nosmara_redirects():
     assert g.kind == "instant window" and g.player == 1              # the defender has priority during a delve
     g.do("use back Archives")
     assert g.view["delve"]["path"] == 1 and g.me(1)["scrap"] == [128]
-    g.until("continue the delve", 0)
-    assert g.view["delve"] == {"attacker": 0, "row": 0, "path": 1}
+    g.until("generate heat", 0)
+    assert g.view["delve"]["path"] == 1
 
 
 def test_likely_a_trap():
@@ -383,7 +386,7 @@ def test_twilight_lounge_discovers_from_the_attacker():
 def test_rush():
     g = G(3, 1)
     g.put(0, 118, "council")                                         # Wall Wizards, Rush 2
-    g.do("pass"); g.until("action", 0); g.do("gain a shard")
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
     assert g.kind == "instant window" and g.player == 0
     g.do("Wall Wizards"); g.do("my back Network")
     assert g.me(0)["grid"][BACK_N]["forged"] == 1 and g.me(0)["shards"] == 6 - 2
@@ -392,10 +395,10 @@ def test_rush():
 def test_cache_and_crispy_crawler():
     g = G(1, 0)
     g.put(0, 90, "grid", BACK_A)
-    g.do("pass"); g.until("action", 0); g.do("gain a shard")
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
     g.do("forge back Archives", by=0)
     assert g.me(0)["grid"][BACK_A]["cache"] == 2 and g.me(0)["shards"] == 5
-    for k in range(5):
+    for k in range(4):
         g.until("action"); g.do("gain a shard")
     g.until("action")                                                # next round: +1 at refresh, +1 from the Crawler
     assert g.me(0)["grid"][BACK_A]["cache"] == 1 and g.me(0)["shards"] == 5 + 2 + 1 + 1
