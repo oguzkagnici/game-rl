@@ -38,11 +38,17 @@ for name, res, args in [
 ]:
     fn = getattr(_lib, name)
     fn.restype, fn.argtypes = res, args
-_sz = np.zeros(8, np.int32)
+_sz = np.zeros(16, np.int32)
 _lib.hw_sizes(_sz)
 NA, NC, STATE_BYTES, NKINDS = (int(x) for x in _sz[:4])
 _lib.hw_search_sizes(_sz)
 NX, XK = int(_sz[0]), int(_sz[1])          # size of the input table, (index, value) pairs per position
+_xk, _xg, _xw, _xp, _xps, _xpg, _xgs = (int(x) for x in _sz[2:9])
+# Inputs that say nothing about which cards are where: what is asked, the delve, each player's counters and,
+# per grid slot, forged / exhausted / cache / known / barrier / scrap cost / cost.
+PLAIN = (list(range(_xk, _xk + NKINDS)) + list(range(_xg, _xg + 24)) + list(range(_xw, _xw + 4))
+         + [_xp + k * _xps + j for k in range(2) for j in range(12)]
+         + [_xp + k * _xps + _xpg + i * _xgs + NC + j for k in range(2) for i in range(9) for j in range(8)])
 
 A_PASS, A_YES, A_SHARD, A_DRAW, A_DELVE, A_ME, A_RIVAL, A_FORGE, A_COLLECT, A_USE, A_SHIFT, A_SLOT, A_OSLOT, A_POS, A_CARD = \
     0, 1, 2, 3, 4, 7, 8, 9, 18, 28, 38, 47, 56, 65, 77

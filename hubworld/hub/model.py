@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .engine import NA, NX
+from .engine import NA, NX, PLAIN
 
 
 class Block(nn.Module):
@@ -30,14 +30,20 @@ class HubNet(nn.Module):
         self.blocks = nn.ModuleList(Block(dim) for _ in range(blocks))
         self.norm = nn.LayerNorm(dim)
         self.policy = nn.Linear(dim, NA)
-        self.v1, self.v2 = nn.Linear(dim, 128), nn.Linear(128, 2)       # who wins; final margin in secured agents / 3
+        # The value sees only the inputs in PLAIN, through a small network of its own.  Given the cards as well,
+        # it learns to recognise the game a position comes from (and its result) instead of judging the position.
+        sel = torch.zeros(NX, len(PLAIN))
+        sel[PLAIN, torch.arange(len(PLAIN))] = 1.0
+        self.register_buffer("sel", sel, persistent=False)
+        self.v1, self.v2, self.v3 = nn.Linear(len(PLAIN), 192), nn.Linear(192, 96), nn.Linear(96, 2)   # who wins; margin in agents / 3
 
     def forward(self, idx, val):
         x = self.table(idx, per_sample_weights=val) + self.bias
         for b in self.blocks:
             x = b(x)
         x = self.norm(x)
-        out = torch.tanh(self.v2(F.gelu(self.v1(x))))
+        plain = F.embedding_bag(idx, self.sel, per_sample_weights=val, mode="sum", padding_idx=0)
+        out = torch.tanh(self.v3(F.gelu(self.v2(F.gelu(self.v1(plain))))))
         return self.policy(x), out[:, 0], out[:, 1]
 
 
