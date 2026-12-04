@@ -20,7 +20,12 @@ After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):
 | Round 270 against round 145, both with search (1 deal x 250), 64 games | 63% |
 | Round 260 with search against search without a network, 64 games | 95% |
 
-The model improves steadily but slowly. It has not been measured against people, and the search
+A further 1.8 hours (to round 400) brought no gain: round 400 scores 41% against round 270 on first
+choices (256 games) and 27-37 with search (64 games), while still scoring 57% against round 145. The
+page uses the round 273 model. Training is stopped here; more hours of the same recipe are unlikely to
+help, and the weak spot is the value estimate (error about 0.83, where 1.0 is guessing).
+
+It has not been measured against people, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
 
 **Search depth.** Up to round 145 training searched 2 deals of the hidden cards with 100 simulations
