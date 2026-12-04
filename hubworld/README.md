@@ -9,20 +9,33 @@ brings their own 37-card deck.
 
 ## Results so far
 
-After 1.9 hours on 4 CPU cores (81 rounds, about 16,000 self-play games):
+After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):
 
 | Match | Score of the first side |
 |---|---|
+| Round 270 against round 145, network's first choice, 256 games | 57% |
+| Round 270 against round 80, network's first choice, 256 games | 65% |
 | Round 80 against round 20, network's first choice, 256 games | 68% |
 | Round 80 against round 5, network's first choice, 256 games | 83% |
-| Round 80 against round 20, both with search (2 deals x 60), 64 games | 63% |
-| Round 80 with search against round 80 without, 64 games | 50% |
-| Round 80 with search against search without a network, 64 games | 89% |
+| Round 270 against round 145, both with search (1 deal x 250), 64 games | 63% |
+| Round 260 with search against search without a network, 64 games | 95% |
 
-So the model keeps improving, but slowly, and at this stage search adds nothing measurable to the
-network's own first choice: its judgement of who is winning is still weak (error 0.83, where 1.0 is
-guessing). It has not been measured against people, and the search without a network is itself a weak
-player, so none of this says how strong the bot is in absolute terms.
+The model improves steadily but slowly. It has not been measured against people, and the search
+without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
+
+**Search depth.** Up to round 145 training searched 2 deals of the hidden cards with 100 simulations
+each, and progress stalled. Round 145 with search against its own first choice (64 games; 128 for the
+first row):
+
+| Search | Score |
+|---|---|
+| 2 deals x 60 | 54% |
+| 8 deals x 50 | 58% |
+| 1 deal x 400 | 72% |
+| 4 deals x 200 | 72% |
+
+Depth per deal is what helps, more deals do not. Since round 145 training searches 1 deal x 400 on 7% of
+the choices (the rest get 10 simulations and are not used as policy targets).
 
 ## Layout
 
