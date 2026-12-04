@@ -130,7 +130,7 @@ class Replay:
     def sample(self, batch, rng):
         window = int(min(self.size, max(40000, self.total * 0.5)))      # the most recent half of everything
         i = (self.ptr - 1 - rng.integers(0, window, 6 * batch)) % self.cap
-        i = np.concatenate([i[self.full[i]][:batch], i[self.judged[i]][:batch // 2]])     # policy targets, then value targets
+        i = np.concatenate([i[self.full[i]][:batch], i[self.judged[i]][:batch // 4]])     # policy targets, then value targets (few: each is used about once)
         return (torch.from_numpy(self.idx[i].astype(np.int64)), torch.from_numpy(self.val[i].astype(np.float32)),
                 torch.from_numpy(self.pi[i].astype(np.float32)), torch.from_numpy(self.z[i]), torch.from_numpy(self.q[i]),
                 torch.from_numpy(self.full[i]), torch.from_numpy(self.judged[i]))
@@ -188,7 +188,7 @@ def main():
     ap.add_argument("--hours", type=float, default=6.0)
     ap.add_argument("--games", type=int, default=192, help="parallel self-play games")
     ap.add_argument("--iter-positions", type=int, default=12000)
-    ap.add_argument("--value-per-game", type=int, default=8, help="positions of a game used as value targets")
+    ap.add_argument("--value-per-game", type=int, default=16, help="positions of a game used as value targets")
     ap.add_argument("--full-sims", type=int, default=64, help="simulations per deal in a full search")
     ap.add_argument("--full-deals", type=int, default=2)
     ap.add_argument("--fast-sims", type=int, default=10)
