@@ -13,3 +13,4 @@ hubworld/runs/*/iter*.pt
 hubworld/runs/*/latest.pt
 hubworld/runs/*/log.jsonl
 hubworld/runs/*/train.out
+hubworld/web/dist/

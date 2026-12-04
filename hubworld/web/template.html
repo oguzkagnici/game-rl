@@ -1,0 +1,417 @@
+<title>Aidalon Sparring</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the table on the left reads top to bottom as the two spheres facing each other: the model's
+   districts and grid (back row on top), the delve line, then your grid (front row on top), your districts
+   and your Council.  The rail on the right holds the question being asked, the card in focus, set-up and
+   the record.  The table keeps its own colours in both themes; the page around it follows the viewer. */
+:root {
+  --ground: #f1eee8; --surface: #fbfaf7; --ink: #1d2030; --muted: #666a7c; --line: #d8d3c7; --accent: #a8601c;
+  --slate: #1c2433; --slate-2: #141a26; --slate-line: rgba(255,255,255,.13); --chalk: #eef0f4; --chalk-dim: rgba(238,240,244,.66);
+  --agent: #e2a33a; --obstacle: #6f8fd8; --source: #4fae7c; --moment: #c77bd0; --heat: #ef6a4c; --shard: #7fd0e6;
+  --display: "Fraunces", Georgia, serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --ground: #12141b; --surface: #1b1e29; --ink: #ecebe6; --muted: #9b9eb0; --line: #343850; --accent: #e9a45c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --ground: #12141b; --surface: #1b1e29; --ink: #ecebe6; --muted: #9b9eb0; --line: #343850; --accent: #e9a45c; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.page { max-width: 1140px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+h1 { font-family: var(--display); font-weight: 800; font-size: 2.1rem; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 64ch; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; margin: 0 0 8px; text-wrap: balance; }
+.label { font-size: .66rem; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.table { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.felt { background: radial-gradient(120% 80% at 50% 0%, var(--slate), var(--slate-2)); border-radius: 18px; padding: 14px; color: var(--chalk);
+  box-shadow: 0 0 0 5px var(--surface), 0 0 0 6px var(--line), 0 18px 34px -20px rgba(0,0,0,.6); display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.felt .label { color: var(--chalk-dim); }
+.seat { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.seat .name { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin-right: auto; }
+.seat .name small { font: 500 .78rem var(--body); color: var(--chalk-dim); margin-left: 6px; }
+.stat { font: 500 .84rem var(--mono); display: inline-flex; align-items: center; gap: 5px; }
+.stat i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; background: var(--shard); transform: rotate(45deg); }
+.stat.heat i { background: var(--heat); border-radius: 50%; transform: none; }
+.stat.act i { background: var(--chalk); border-radius: 50%; transform: none; }
+.stat.agents i { background: var(--agent); transform: none; }
+.cols, .grid, .districts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.cols span { text-align: center; }
+.slot, .district, .hcard { border-radius: 10px; border: 1px solid var(--slate-line); background: rgba(255,255,255,.04); color: inherit; font: inherit;
+  text-align: left; padding: 6px 8px; min-height: 62px; min-width: 0; display: flex; flex-direction: column; gap: 2px; position: relative; }
+button.slot, button.district, button.hcard { cursor: pointer; }
+.slot.empty { border-style: dashed; background: none; }
+.slot .nm, .hcard .nm { font-weight: 600; font-size: .84rem; line-height: 1.15; overflow-wrap: anywhere; }
+.slot .meta, .hcard .meta, .district .meta { font: 500 .72rem var(--mono); color: var(--chalk-dim); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.kind { --c: var(--chalk-dim); border-left: 4px solid var(--c); }
+.kind.Agent { --c: var(--agent); } .kind.Obstacle { --c: var(--obstacle); } .kind.Source { --c: var(--source); } .kind.Moment { --c: var(--moment); }
+.slot.down { background: repeating-linear-gradient(135deg, rgba(255,255,255,.07) 0 6px, rgba(255,255,255,.02) 6px 12px); }
+.slot.exh { opacity: .6; }
+.slot.exh .nm::after { content: " · exhausted"; font-weight: 400; color: var(--chalk-dim); }
+.here { outline: 2px solid var(--heat); outline-offset: 1px; }
+.can { box-shadow: 0 0 0 2px var(--shard); }
+.can:hover { background: rgba(127,208,230,.14); }
+.district { min-height: 46px; align-items: center; text-align: center; }
+.district .nm { font-weight: 600; font-size: .82rem; }
+#caption { margin: 0; padding: 7px 12px; min-height: 2.4em; background: rgba(0,0,0,.3); border-radius: 10px; font-weight: 500; font-size: .9rem; text-align: center; }
+.hand { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 7px; }
+.hcard { min-height: 70px; }
+.rail { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; min-width: 0; }
+#ask p { margin: 0 0 10px; }
+.choices { display: flex; flex-wrap: wrap; gap: 7px; }
+.choices button, .setup button { font: 600 .88rem var(--body); padding: 8px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); cursor: pointer; }
+.choices button.main, .setup button { background: var(--accent); border-color: var(--accent); color: #fff; }
+.choices button:hover, .setup button:hover { filter: brightness(1.08); }
+#focus .t { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+#focus .m { font: 500 .78rem var(--mono); color: var(--muted); margin: 2px 0 6px; }
+#focus p { margin: 0; white-space: pre-line; font-size: .9rem; }
+.setup { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: center; }
+.setup select { font: inherit; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--ground); color: var(--ink); min-width: 0; width: 100%; }
+.setup button { grid-column: 1 / -1; }
+#log { margin: 0; padding: 0; list-style: none; max-height: 300px; overflow-y: auto; font-size: .84rem; display: flex; flex-direction: column; gap: 3px; }
+#log li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+#log b { font: 500 .74rem var(--mono); color: var(--muted); padding-top: 2px; }
+#log li.rnd { color: var(--muted); font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: 4px; }
+.note { color: var(--muted); font-size: .84rem; margin: 0; }
+@media (max-width: 900px) {            /* one column: the question first, then the table */
+  .table { display: flex; flex-direction: column; } .rail { display: contents; } #ask { order: -1; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; box-shadow: 0 8px 18px -12px rgba(0,0,0,.5); }
+}
+@media (max-width: 480px) { .slot, .hcard { padding: 5px 6px; } .slot .nm, .hcard .nm { font-size: .76rem; } h1 { font-size: 1.7rem; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1>Aidalon Sparring</h1>
+    <p id="about"></p>
+  </header>
+  <div class="table">
+    <section class="felt" aria-label="Table">
+      <div class="seat" id="seat1"></div>
+      <div class="districts" id="dist1"></div>
+      <div class="grid" id="grid1"></div>
+      <div class="cols label"><span>Archives path</span><span>Council path</span><span>Network path</span></div>
+      <p id="caption"></p>
+      <div class="grid" id="grid0"></div>
+      <div class="districts" id="dist0"></div>
+      <div class="seat" id="seat0"></div>
+      <div><div class="label" style="margin-bottom:5px">Your Council (hand)</div><div class="hand" id="hand"></div></div>
+    </section>
+    <aside class="rail">
+      <div class="card" id="ask"><h2 id="askTitle">Loading…</h2><p id="askText"></p><div class="choices" id="choices"></div></div>
+      <div class="card" id="focus"><div class="label">Card</div><div class="t" id="fName">Tap a card to read it</div><div class="m" id="fMeta"></div><p id="fText"></p></div>
+      <div class="card">
+        <h2>New game</h2>
+        <div class="setup">
+          <label for="myDeck">Your deck</label><select id="myDeck"></select>
+          <label for="opDeck">Model's deck</label><select id="opDeck"></select>
+          <label for="first">First player</label><select id="first"><option value="0">You</option><option value="1">Model</option><option value="r" selected>Random</option></select>
+          <label for="power">Model thinks</label><select id="power"><option value="1,30">briefly</option><option value="2,80" selected>normally</option><option value="4,150">longer</option></select>
+          <button id="start">Deal</button>
+        </div>
+      </div>
+      <div class="card"><h2>Record</h2><ul id="log"></ul></div>
+      <p class="note">Four starter decks. Rules follow the published rulebook with a few simplifications: instants are offered before your own action, during delves and before the refresh; decklists are open. Card texts from Aidalon Online, used with permission; no artwork.</p>
+    </aside>
+  </div>
+</div>
+
+<script>
+/*__DATA__*/
+(function () {
+"use strict";
+const D = window.HW_DATA, $ = (id) => document.getElementById(id);
+const el = (tag, cls, parent, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; };
+const PATHS = ["Archives", "Council", "Network"], ROWS = ["front", "middle", "back"];
+const KIND = ["", "Mulligan", "Your action", "Instants", "Reaction", "Stage a card", "Stage: which slot?", "Shift: which card?", "Shift: where to?", "A card in the way",
+  "Go on with the delve?", "Generate heat?", "Pay the barrier?", "Scrap it?", "Use the ability?", "Over the Council limit", "Choose a player", "Choose from your Council",
+  "Choose from your Archives", "Choose from your Scrap", "Choose from your Network", "Choose one of your slots", "Choose one of the model's slots", "Redirect the delve", "Cipher", "Your call"];
+const HELP = { 1: "Pick cards to swap for new ones, one at a time, then keep the rest.", 2: "Three actions a round, taken in turns.",
+  3: "Free: forge a staged card (pay its cost), collect, or use an instant.", 4: "You may react.", 9: "Engage the card, or slip past it.",
+  11: "Without heat on them you discover nothing in their district.", 12: "If you do not pay, the delve ends here.",
+  13: "Pay its scrap cost to scrap it — an agent is secured instead. Three secured agents win.", 15: "Send a card to your Archives.", 24: "Scrap a card from your Council that meets the cipher." };
+const PASS = { 1: "Keep these", 3: "Done", 4: "No reaction", 7: "Never mind", 8: "Leave it", 9: "Slip past", 10: "End the delve", 11: "No heat", 12: "Don't pay", 13: "Leave it", 14: "Don't use it", 25: "No" };
+const YES = { 9: "Engage it", 10: "Go on", 11: "Generate heat", 12: "Pay", 13: "Scrap it", 14: "Use it", 25: "Yes" };
+let X, mem, NA, NC, NX, XK, net, V = null, info = null, busy = false, token = 0, round = 0, focusCard = 0;
+
+// ---------------------------------------------------------------- engine (WebAssembly) and network
+const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const ibuf = () => new Int32Array(X.memory.buffer, X.w_ibuf(), 512);
+function loadNet(spec) {
+  const raw = bytes(spec.data), h = new Uint16Array(raw.buffer, 0, raw.length >> 1), w = new Float32Array(h.length);
+  for (let i = 0; i < h.length; i++) {                       // float16 -> float32
+    const x = h[i], e = (x >> 10) & 31, f = x & 1023, s = x & 0x8000 ? -1 : 1;
+    w[i] = s * (e === 0 ? f * 5.960464477539063e-8 : e === 31 ? Infinity : (1 + f / 1024) * Math.pow(2, e - 15));
+  }
+  let o = 0; const take = (n) => { const a = w.subarray(o, o + n); o += n; return a; };
+  const d = spec.dim, n = { d, rowOff: new Int32Array(NX).fill(-1), plainPos: new Int32Array(NX).fill(-1), np: spec.plain.length, blocks: [] };
+  spec.rows.forEach((r, k) => { n.rowOff[r] = k * d; });
+  spec.plain.forEach((r, k) => { n.plainPos[r] = k; });
+  n.table = take(spec.rows.length * d); n.bias = take(d);
+  for (let b = 0; b < spec.blocks; b++) n.blocks.push({ g: take(d), b: take(d), w1: take(d * d), b1: take(d), w2: take(d * d), b2: take(d) });
+  n.ng = take(d); n.nb = take(d); n.pw = take(NA * d); n.pb = take(NA);
+  const [h1, h2] = spec.v;
+  n.v1 = take(h1 * n.np); n.c1 = take(h1); n.v2 = take(h2 * h1); n.c2 = take(h2); n.v3 = take(2 * h2); n.c3 = take(2); n.h1 = h1; n.h2 = h2;
+  n.x = new Float32Array(d); n.t = new Float32Array(d); n.u = new Float32Array(d); n.p = new Float32Array(n.np); n.a = new Float32Array(h1); n.b2 = new Float32Array(h2);
+  return n;
+}
+function erf(x) { const s = x < 0 ? -1 : 1; x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+  return s * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
+const gelu = (x) => 0.5 * x * (1 + erf(x * 0.7071067811865476));
+function lin(w, b, x, out, no, ni) { for (let i = 0, k = 0; i < no; i++) { let s = b[i]; for (let j = 0; j < ni; j++) s += w[k++] * x[j]; out[i] = s; } }
+function norm(g, b, x, out, d) { let m = 0, v = 0; for (let i = 0; i < d; i++) m += x[i]; m /= d; for (let i = 0; i < d; i++) v += (x[i] - m) * (x[i] - m);
+  const r = 1 / Math.sqrt(v / d + 1e-5); for (let i = 0; i < d; i++) out[i] = (x[i] - m) * r * g[i] + b[i]; }
+// position in the engine's feature buffers -> logits written to the engine, returns the value
+function evaluate() {
+  const n = net, d = n.d, idx = new Uint16Array(X.memory.buffer, X.w_fidx(), XK), val = new Float32Array(X.memory.buffer, X.w_fval(), XK);
+  n.x.set(n.bias); n.p.fill(0);
+  for (let k = 0; k < XK; k++) {
+    const i = idx[k]; if (!i) continue;
+    const v = val[k], off = n.rowOff[i], pp = n.plainPos[i];
+    if (off >= 0) for (let j = 0; j < d; j++) n.x[j] += v * n.table[off + j];
+    if (pp >= 0) n.p[pp] += v;
+  }
+  for (const b of n.blocks) {
+    norm(b.g, b.b, n.x, n.t, d); lin(b.w1, b.b1, n.t, n.u, d, d);
+    for (let j = 0; j < d; j++) n.u[j] = gelu(n.u[j]);
+    lin(b.w2, b.b2, n.u, n.t, d, d);
+    for (let j = 0; j < d; j++) n.x[j] += n.t[j];
+  }
+  norm(n.ng, n.nb, n.x, n.t, d);
+  lin(n.pw, n.pb, n.t, new Float32Array(X.memory.buffer, X.w_logits(), NA), NA, d);
+  lin(n.v1, n.c1, n.p, n.a, n.h1, n.np); for (let j = 0; j < n.h1; j++) n.a[j] = gelu(n.a[j]);
+  lin(n.v2, n.c2, n.a, n.b2, n.h2, n.h1); for (let j = 0; j < n.h2; j++) n.b2[j] = gelu(n.b2[j]);
+  const out = [0, 0]; lin(n.v3, n.c3, n.b2, out, 2, n.h2);
+  return 0.75 * Math.tanh(out[0]) + 0.25 * Math.tanh(out[1]);
+}
+async function think(deals, sims, my) {
+  X.w_begin();
+  for (let k = 0; k < deals; k++) {
+    X.w_deal(sims);
+    let n = 0;
+    while (X.w_run()) { X.w_expand(evaluate()); if (++n % 24 === 0) { await new Promise((r) => setTimeout(r)); if (my !== token) return -1; } }
+  }
+  const v = new Float32Array(X.memory.buffer, X.w_visits(), NA);
+  let best = -1;
+  for (let a = 0; a < NA; a++) if (info.legal[a] && (best < 0 || v[a] > v[best])) best = a;
+  return best;
+}
+
+// ---------------------------------------------------------------- reading the state
+function readInfo() {
+  X.w_info(); const b = ibuf();
+  info = { winner: b[0], player: b[1], kind: b[2], card: b[3], round: b[4], legal: Array.from(b.subarray(8, 8 + NA)) };
+}
+function readView() {
+  X.w_view(); const o = ibuf(), v = { pl: [] };
+  for (let p = 0; p < 2; p++) {
+    const q = o.subarray(200 * p, 200 * p + 200), list = (a, n) => Array.from(q.subarray(a, a + n)).sort((x, y) => x - y);
+    v.pl.push({ seeker: q[0], seekerExh: q[1], shards: q[2], heat: q[3], actions: q[4], secured: Array.from(q.subarray(172, 172 + Math.min(q[5], 4))),
+      net: q[6], hand: list(64, q[7]), arch: list(100, q[8]), scrap: list(136, q[9]),
+      grid: Array.from({ length: 9 }, (_, k) => q[15 + 6 * k] < 0 ? null : { card: q[10 + 6 * k], forged: q[11 + 6 * k], exh: q[12 + 6 * k], cache: q[13 + 6 * k], known: q[14 + 6 * k] }) });
+  }
+  v.delve = o[400] ? { att: o[401], row: o[402], path: o[403] } : null;
+  v.engaged = o[404] ? o[405] : 0; v.first = o[408];
+  return v;
+}
+const C = (n) => D.cards[n] || { name: "card " + n, type: "", text: "", cost: 0, barrier: 0, scrap: 0 };
+const slotName = (i) => `${ROWS[Math.floor(i / 3)]} ${PATHS[i % 3]}`;
+function actionLabel(a, kind) {
+  if (a === 0) return PASS[kind] || "Pass";
+  if (a === 1) return YES[kind] || "Yes";
+  if (a === 2) return "Gain a shard";
+  if (a === 3) return "Draw a card";
+  if (a < 7) return `Delve their ${PATHS[a - 4]}`;
+  if (a === 7) return "Me";
+  if (a === 8) return "The other player";
+  const src = (i, p) => i === 9 ? C(V.pl[p].seeker).name : (V.pl[p].grid[i] ? C(V.pl[p].grid[i].card).name : slotName(i));
+  const p = info.player;
+  if (a < 18) return `Forge ${src(a - 9, p)} (${slotName(a - 9)})`;
+  if (a < 28) return `Collect with ${src(a - 18, p)}`;
+  if (a < 38) return `Use ${src(a - 28, p)}`;
+  if (a < 47) return `Shift ${src(a - 38, p)}`;
+  if (a < 56) return `${slotName(a - 47)}${V.pl[p].grid[a - 47] ? " — " + (p === 0 || V.pl[p].grid[a - 47].forged ? C(V.pl[p].grid[a - 47].card).name : "face-down card") : ""}`;
+  if (a < 65) { const g = V.pl[1 - p].grid[a - 56]; return `Their ${slotName(a - 56)}${g && (g.forged || g.known || p === 1) ? " — " + C(g.card).name : ""}`; }
+  if (a < 77) return a - 65 < 9 ? `Position ${slotName(a - 65)}` : `Their ${PATHS[a - 74]}`;
+  return C(a - 77 + 1).name;
+}
+
+// ---------------------------------------------------------------- drawing
+function focus(n) {
+  if (!n) return;
+  focusCard = n; const c = C(n);
+  $("fName").textContent = c.name + (c.sub ? " — " + c.sub : "");
+  const m = [c.type, c.side];
+  if (c.type !== "Seeker" && c.type !== "Moment") m.push(`forge ${c.cost}`); else if (c.type === "Moment") m.push(`cost ${c.cost}`);
+  if (c.type === "Agent" || c.type === "Obstacle") m.push(`barrier ${c.barrier}`);
+  if (c.scrap) m.push(`scrap ${c.scrap}`);
+  if (c.shard || c.draw) m.push(`collect ${c.shard ? "+" + c.shard + " shard" : ""}${c.draw ? " +" + c.draw + " card" : ""}`);
+  if (c.cipher) m.push(`cipher ${c.cipher}`);
+  $("fMeta").textContent = m.join(" · ");
+  $("fText").textContent = (c.text || "").replace(/\[(\w+)\]/g, "$1");
+}
+function meta(c, parent) {
+  const m = el("div", "meta", parent);
+  if (c.type === "Moment") el("span", "", m, `cost ${c.cost}`); else el("span", "", m, `forge ${c.cost}`);
+  if (c.type === "Agent" || c.type === "Obstacle") el("span", "", m, `barrier ${c.barrier}`);
+  if (c.scrap) el("span", "", m, `scrap ${c.scrap}`);
+}
+function wire(e, action, card) {
+  if (card) e.addEventListener("click", () => focus(card));
+  if (action >= 0 && info.winner < 0 && info.player === 0 && info.legal[action] && !busy) { e.classList.add("can"); e.addEventListener("click", () => act(action)); }
+}
+function drawSeat(p) {
+  const P = V.pl[p], s = $("seat" + p); s.textContent = "";
+  const nm = el("div", "name", s, p === 0 ? "You" : "Model");
+  const sk = el("small", "", nm, C(P.seeker).name + (P.seekerExh ? " (exhausted)" : "")); sk.style.cursor = "pointer"; sk.addEventListener("click", () => focus(P.seeker));
+  if (V.first === p) el("small", "", nm, "· first player");
+  const st = (cls, text, title) => { const x = el("span", "stat " + cls, s); el("i", "", x); el("span", "", x, text); x.title = title; };
+  st("", `${P.shards} shards`, "Shards"); st("heat", `${P.heat} heat`, "Heat on this player: cards discovered in a breach of their districts");
+  st("act", `${P.actions} actions`, "Actions left this round");
+  st("agents", `${P.secured.length}/3 agents`, "Agents this player has secured" + (P.secured.length ? ": " + P.secured.map((c) => C(c).name).join(", ") : ""));
+}
+function drawGrid(p) {
+  const g = $("grid" + p); g.textContent = "";
+  const order = p === 1 ? [2, 1, 0] : [0, 1, 2];                // the two front rows face each other
+  for (const r of order) for (let c = 0; c < 3; c++) {
+    const i = r * 3 + c, sl = V.pl[p].grid[i];
+    const action = p === 0 ? (info.legal[47 + i] ? 47 + i : info.kind === 3 && info.legal[9 + i] ? 9 + i : -1) : (info.legal[56 + i] ? 56 + i : -1);
+    const e = el(action >= 0 ? "button" : "div", "slot", g);
+    if (V.delve && V.delve.att !== p && V.delve.row === r && V.delve.path === c) e.classList.add("here");
+    if (!sl) { e.classList.add("empty"); el("div", "meta", e, `${ROWS[r]} row`); wire(e, action, 0); continue; }
+    const seen = p === 0 || sl.forged || sl.known, card = C(sl.card);
+    if (!sl.forged) e.classList.add("down");
+    if (sl.exh) e.classList.add("exh");
+    if (seen) { e.classList.add("kind", card.type); el("div", "nm", e, card.name); meta(card, e); }
+    else el("div", "nm", e, "Face-down card");
+    const tags = [];
+    if (!sl.forged) tags.push(p === 0 ? (sl.known ? "face-down, model has seen it" : "face-down") : "not forged");
+    if (sl.cache) tags.push(`cache ${sl.cache}`);
+    if (tags.length) el("div", "meta", e, tags.join(" · "));
+    wire(e, action, seen ? sl.card : 0);
+  }
+}
+function drawDistricts(p) {
+  const d = $("dist" + p), P = V.pl[p]; d.textContent = "";
+  const n = [P.arch.length, P.hand.length, P.net];
+  for (let c = 0; c < 3; c++) {
+    const action = p === 1 && info.kind === 2 && info.legal[4 + c] ? 4 + c : -1;
+    const e = el(action >= 0 ? "button" : "div", "district", d);
+    if (V.delve && V.delve.att !== p && V.delve.row === 3 && V.delve.path === c) e.classList.add("here");
+    el("div", "nm", e, `${PATHS[c]} · ${n[c]}`);
+    el("div", "meta", e, action >= 0 ? "delve here" : c === 0 && P.scrap.length ? `scrap pile ${P.scrap.length}` : "");
+    if (c === 0 && P.scrap.length) e.title = "Scrap pile: " + P.scrap.map((x) => C(x).name).join(", ");
+    wire(e, action, 0);
+  }
+}
+function drawHand() {
+  const h = $("hand"); h.textContent = "";
+  for (const n of V.pl[0].hand) {
+    const c = C(n), a = 77 + n - 1, e = el(info.legal[a] ? "button" : "div", "hcard kind " + c.type, h);
+    el("div", "nm", e, c.name); meta(c, e); wire(e, a, n);
+  }
+  if (!V.pl[0].hand.length) el("p", "note", h, "No cards.");
+}
+function drawAsk() {
+  const t = $("askTitle"), x = $("askText"), ch = $("choices"); ch.textContent = "";
+  if (info.winner >= 0) {
+    t.textContent = info.winner === 0 ? "You win" : info.winner === 1 ? "The model wins" : "A draw";
+    const a = V.pl[0], b = V.pl[1];
+    x.textContent = a.secured.length >= 3 || b.secured.length >= 3 ? "Three agents secured." : a.net === 0 || b.net === 0 ? "A Network ran out at the refresh." : "The game ran too long.";
+    return;
+  }
+  if (info.player !== 0 || busy) { t.textContent = "The model is thinking…"; x.textContent = ""; return; }
+  t.textContent = KIND[info.kind] || "Your choice";
+  let text = HELP[info.kind] || "";
+  if (info.kind === 11) text = `Costs ${1 + V.pl[1].heat} shard${V.pl[1].heat ? "s" : ""}. ` + text;
+  if (info.kind !== 4 && D.cards[info.card]) { text = `${C(info.card).name}. ` + text; focus(info.card); }
+  else if (V.engaged && D.cards[V.engaged] && info.kind >= 9) { text = `${C(V.engaged).name}. ` + text; focus(V.engaged); }
+  x.textContent = text;
+  for (let a = 0; a < NA; a++) if (info.legal[a]) {
+    const b = el("button", a === 1 || (a >= 2 && info.kind === 2 && a < 7) ? "main" : "", ch, actionLabel(a, info.kind));
+    b.addEventListener("click", () => act(a));
+    if (a >= 77) b.addEventListener("mouseenter", () => focus(a - 76));
+  }
+}
+function drawCaption() {
+  let s = `Round ${info.round}`;
+  if (V.delve) s += ` · ${V.delve.att === 0 ? "you delve" : "the model delves"} the ${PATHS[V.delve.path]} path` + (V.delve.row === 3 ? ": breach" : `, ${ROWS[V.delve.row]} row`);
+  if (V.engaged && D.cards[V.engaged]) s += ` · engaged: ${C(V.engaged).name}`;
+  $("caption").textContent = s;
+}
+function render() { drawSeat(0); drawSeat(1); drawGrid(0); drawGrid(1); drawDistricts(0); drawDistricts(1); drawHand(); drawAsk(); drawCaption(); }
+
+// ---------------------------------------------------------------- playing
+function log(p, text, cls) {
+  const li = el("li", cls || "", $("log"));
+  if (cls) li.textContent = text; else { el("b", "", li, p === 0 ? "You" : "Model"); el("span", "", li, text); }
+  $("log").scrollTop = $("log").scrollHeight;
+}
+function changes(a, b) {                                     // what a step did, read off the two states
+  for (let p = 0; p < 2; p++) {
+    for (const c of b.pl[p].secured.slice(a.pl[p].secured.length)) log(p, `secures ${C(c).name}`);
+    const before = a.pl[p].scrap.slice();
+    for (const c of b.pl[p].scrap) { const k = before.indexOf(c); if (k >= 0) before.splice(k, 1); else log(p, `${C(c).name} → ${p === 0 ? "your" : "its"} scrap pile`); }
+    if (b.pl[p].heat > a.pl[p].heat) log(p, `takes heat (${b.pl[p].heat})`);
+    for (let i = 0; i < 9; i++) { const x = a.pl[p].grid[i], y = b.pl[p].grid[i]; if (y && y.forged && !(x && x.forged && x.card === y.card)) log(p, `forges ${C(y.card).name} (${slotName(i)})`); }
+  }
+}
+function step(a) {
+  const p = info.player, k = info.kind, label = actionLabel(a, k), before = V;
+  X.w_step(a);
+  const about = k !== 4 && D.cards[info.card] ? ` (${C(info.card).name})` : "";
+  if (!(a === 0 && (k === 3 || k === 4)) && !(a >= 9 && a < 18))
+    log(p, a <= 1 ? label + about : k === 2 || k === 3 || a >= 77 && k < 5 ? label : `${KIND[k].replace(/[?:].*$/, "").toLowerCase()}: ${label}`);
+  readInfo(); V = readView();
+  changes(before, V);
+  if (info.round !== round && info.winner < 0) { round = info.round; log(0, `Round ${round}`, "rnd"); }
+  if (info.winner >= 0) log(0, info.winner === 0 ? "You win" : info.winner === 1 ? "The model wins" : "Draw", "rnd");
+}
+async function modelTurns() {
+  const my = token, [deals, sims] = $("power").value.split(",").map(Number);
+  busy = true;
+  while (info.winner < 0 && info.player === 1) {
+    render();
+    const a = await think(deals, sims, my);
+    if (my !== token || a < 0) return;
+    step(a);
+    await new Promise((r) => setTimeout(r, 120));
+    if (my !== token) return;
+  }
+  busy = false; render();
+}
+function act(a) {
+  if (busy || info.winner >= 0 || info.player !== 0 || !info.legal[a]) return;
+  step(a);
+  if (info.winner < 0 && info.player === 1) modelTurns(); else render();
+}
+function newGame() {
+  token++; busy = false;
+  const b = ibuf(), me = D.decks[+$("myDeck").value].list, op = D.decks[+$("opDeck").value].list;
+  for (let i = 0; i < 37; i++) { b[i] = me[i]; b[37 + i] = op[i]; }
+  const f = $("first").value === "r" ? (Math.random() < 0.5 ? 0 : 1) : +$("first").value;
+  X.w_new(f, (Math.random() * 4294967296) >>> 0);
+  $("log").textContent = ""; round = 1;
+  readInfo(); V = readView();
+  log(0, `Round 1 — ${f === 0 ? "you start" : "the model starts"}`, "rnd");
+  if (info.player === 1) modelTurns(); else render();
+}
+
+(async function start() {
+  $("about").textContent = D.about;
+  D.decks.forEach((d, i) => { for (const s of ["myDeck", "opDeck"]) { const o = el("option", "", $(s), `${d.name} — ${C(d.list[0]).name}`); o.value = i; } });
+  $("opDeck").value = 1;
+  const { instance } = await WebAssembly.instantiate(bytes(D.wasm), {});
+  X = instance.exports; X.w_sizes(); [NA, NC, NX, XK] = ibuf();
+  net = loadNet(D.net);
+  $("start").addEventListener("click", newGame);
+  window.__hw = { X, ibuf, logits: () => { X.w_features(); const v = evaluate(); return [v, Array.from(new Float32Array(X.memory.buffer, X.w_logits(), NA))]; } };   // for tests
+  newGame();
+})();
+})();
+</script>

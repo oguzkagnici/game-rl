@@ -8,12 +8,14 @@ import numpy as np
 
 _dir = os.path.dirname(os.path.abspath(__file__))
 _so = os.path.join(_dir, "libhub.so")
-_srcs = [os.path.join(_dir, f) for f in ("native.cpp", "core.h", "effects.h", "cards_gen.h", "search.h")]
+_srcs = [os.path.join(_dir, f) for f in ("native.cpp", "core.h", "effects.h", "cards_gen.h", "search.h", "view.h")]
 
 
 def build(force=False):
     if force or not os.path.exists(_so) or os.path.getmtime(_so) < max(os.path.getmtime(f) for f in _srcs):
-        subprocess.check_call(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", "-o", _so, _srcs[0]])
+        tmp = _so + f".{os.getpid()}.tmp"                   # a new file, so a running job keeps the library it loaded
+        subprocess.check_call(["g++", "-O3", "-march=native", "-fopenmp", "-shared", "-fPIC", "-o", tmp, _srcs[0]])
+        os.replace(tmp, _so)
 
 
 build()
