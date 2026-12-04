@@ -55,7 +55,8 @@ class SelfPlay:
 
     def _begin(self, i):
         c = self.cfg
-        self.full[i] = self.rng.random() < c.p_full
+        # a full search more often where there is something to decide (most instant windows are a plain pass)
+        self.full[i] = self.rng.random() < (c.p_full_window if self.pool.info(i)["kind"] in (3, 4) else c.p_full)
         if self.full[i]:
             self.pool.begin(i, c.full_sims, c.full_deals, c.noise_eps, c.noise_alpha)
         else:
@@ -65,12 +66,13 @@ class SelfPlay:
         winner = self.pool.step(i, a)
         self.count[i] += 1
         if winner >= 0:
+            secured = [len(p["score"]) for p in self.pool.view(i)["players"]]
             n = len(self.traj[i])
             judged = set(self.rng.choice(n, min(n, self.cfg.value_per_game), replace=False).tolist())
             for k, (idx, val, pi, t, q, full) in enumerate(self.traj[i]):
                 if full or k in judged:
                     z = 0.0 if winner == 2 else (1.0 if t == winner else -1.0)
-                    self.out.append((idx, val, pi, z, q, full, k in judged))
+                    self.out.append((idx, val, pi, z, q, full, k in judged, (secured[t] - secured[1 - t]) / 3.0))
             s = self.stats
             s["games"] += 1
             s["rounds"] += self.pool.info(i)["round"]
@@ -119,10 +121,12 @@ class Replay:
         self.q = np.zeros(capacity, np.float32)
         self.full = np.zeros(capacity, np.bool_)
         self.judged = np.zeros(capacity, np.bool_)
+        self.m = np.zeros(capacity, np.float32)
 
     def add(self, samples):
-        for idx, val, pi, z, q, full, judged in samples:
+        for idx, val, pi, z, q, full, judged, m in samples:
             j = self.ptr
+            self.m[j] = m
             self.idx[j], self.val[j], self.pi[j], self.z[j], self.q[j], self.full[j], self.judged[j] = idx, val, pi, z, q, full, judged
             self.ptr = (self.ptr + 1) % self.cap
             self.size = min(self.size + 1, self.cap)
@@ -134,18 +138,18 @@ class Replay:
         i = np.concatenate([i[self.full[i]][:batch], i[self.judged[i]][:batch // 4]])     # policy targets, then value targets (few: each is used about once)
         return (torch.from_numpy(self.idx[i].astype(np.int64)), torch.from_numpy(self.val[i].astype(np.float32)),
                 torch.from_numpy(self.pi[i].astype(np.float32)), torch.from_numpy(self.z[i]), torch.from_numpy(self.q[i]),
-                torch.from_numpy(self.full[i]), torch.from_numpy(self.judged[i]))
+                torch.from_numpy(self.full[i]), torch.from_numpy(self.judged[i]), torch.from_numpy(self.m[i]))
 
     def save(self, path):
         n = self.size
         o = (self.ptr - n + np.arange(n)) % self.cap
-        np.savez(path, idx=self.idx[o], val=self.val[o], pi=self.pi[o], z=self.z[o], q=self.q[o], full=self.full[o], judged=self.judged[o], total=self.total)
+        np.savez(path, idx=self.idx[o], val=self.val[o], pi=self.pi[o], z=self.z[o], q=self.q[o], full=self.full[o], judged=self.judged[o], m=self.m[o], total=self.total)
 
     def load(self, path):
         d = np.load(path)
         n = len(d["z"])
         self.idx[:n], self.val[:n], self.pi[:n], self.z[:n], self.q[:n], self.full[:n] = d["idx"], d["val"], d["pi"], d["z"], d["q"], d["full"]
-        self.judged[:n] = d["judged"]
+        self.judged[:n], self.m[:n] = d["judged"], d["m"]
         self.size, self.ptr, self.total = n, n % self.cap, int(d["total"])
 
 
@@ -156,31 +160,34 @@ def fresh_loss(net, samples, cfg):
     pi = torch.from_numpy(np.stack([s[2] for s in samples]))
     z = torch.tensor([s[3] for s in samples], dtype=torch.float32)
     full, judged = torch.tensor([s[5] for s in samples]), torch.tensor([s[6] for s in samples])
+    m = torch.tensor([s[7] for s in samples], dtype=torch.float32)
     with torch.inference_mode():
-        logits, v = net(idx, val)
+        logits, v, mp = net(idx, val)
         ce = -(pi * F.log_softmax(logits, dim=1)).sum(1)
-    return float(ce[full].mean()), float(F.mse_loss(v[judged], z[judged]))
+    return float(ce[full].mean()), float(F.mse_loss(v[judged], z[judged])), float(F.mse_loss(mp[judged], m[judged]))
 
 
 def train_steps(net, opt, replay, steps, cfg, rng):
     net.train()
-    pl = vl = 0.0
+    pl = vl = ml = 0.0
     for _ in range(steps):
-        idx, val, pi, z, q, full, judged = replay.sample(cfg.batch, rng)
-        logits, v = net(idx, val)
+        idx, val, pi, z, q, full, judged, m = replay.sample(cfg.batch, rng)
+        logits, v, mp = net(idx, val)
         ce = -(pi * F.log_softmax(logits, dim=1)).sum(1)
         w = full.float()
         p_loss = (ce * w).sum() / w.sum().clamp(min=1)
         j = judged.float()
-        v_loss = (((v - ((1 - cfg.q_mix) * z + cfg.q_mix * q)) ** 2) * j).sum() / j.sum().clamp(min=1)
+        v_loss = (((v - z) ** 2) * j).sum() / j.sum().clamp(min=1)
+        m_loss = (((mp - m) ** 2) * j).sum() / j.sum().clamp(min=1)
         opt.zero_grad()
-        (p_loss + v_loss).backward()
+        (p_loss + v_loss + m_loss).backward()
         torch.nn.utils.clip_grad_norm_(net.parameters(), 2.0)
         opt.step()
         pl += p_loss.item()
         vl += v_loss.item()
+        ml += m_loss.item()
     net.eval()
-    return pl / steps, vl / steps
+    return pl / steps, vl / steps, ml / steps
 
 
 def main():
@@ -190,15 +197,15 @@ def main():
     ap.add_argument("--games", type=int, default=192, help="parallel self-play games")
     ap.add_argument("--iter-positions", type=int, default=12000)
     ap.add_argument("--value-per-game", type=int, default=16, help="positions of a game used as value targets")
-    ap.add_argument("--full-sims", type=int, default=64, help="simulations per deal in a full search")
+    ap.add_argument("--full-sims", type=int, default=100, help="simulations per deal in a full search")
     ap.add_argument("--full-deals", type=int, default=2)
     ap.add_argument("--fast-sims", type=int, default=10)
     ap.add_argument("--fast-deals", type=int, default=1)
-    ap.add_argument("--p-full", type=float, default=0.08)
+    ap.add_argument("--p-full", type=float, default=0.2)
+    ap.add_argument("--p-full-window", type=float, default=0.03, help="the same for instant windows and reactions")
     ap.add_argument("--noise-eps", type=float, default=0.25)
     ap.add_argument("--noise-alpha", type=float, default=0.5)
     ap.add_argument("--temp-choices", type=int, default=30)
-    ap.add_argument("--q-mix", type=float, default=0.3)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=1e-3)
     ap.add_argument("--reuse", type=float, default=2.0, help="times each position is trained on")
@@ -236,11 +243,11 @@ def main():
     while time.time() < deadline:
         t0 = time.time()
         samples = sp.play(evaluator, cfg.iter_positions)
-        fp, fv = fresh_loss(net, samples, cfg)
+        fp, fv, fm = fresh_loss(net, samples, cfg)
         replay.add(samples)
         t1 = time.time()
         steps = int(sum(s[5] for s in samples) * cfg.reuse / cfg.batch)
-        p_loss, v_loss = train_steps(net, opt, replay, steps, cfg, rng)
+        p_loss, v_loss, m_loss = train_steps(net, opt, replay, steps, cfg, rng)
         t2 = time.time()
         it += 1
         elapsed += t2 - t0
@@ -249,7 +256,8 @@ def main():
         rec = {"iter": it, "hours": round(elapsed / 3600, 3), "positions": replay.total, "games": s["games"],
                "avg_rounds": round(s["rounds"] / g, 1), "draws": round(s["draws"] / g, 3),
                "first_winrate": round(s["first_wins"] / g, 3), "avg_choices": round(s["choices"] / g, 1),
-               "deck_score": s["deck_score"], "p_loss": round(p_loss, 4), "v_loss": round(v_loss, 4), "fresh_p": round(fp, 4), "fresh_v": round(fv, 4),
+               "deck_score": s["deck_score"], "p_loss": round(p_loss, 4), "v_loss": round(v_loss, 4), "m_loss": round(m_loss, 4),
+               "fresh_p": round(fp, 4), "fresh_v": round(fv, 4), "fresh_m": round(fm, 4),
                "selfplay_s": round(t1 - t0), "train_s": round(t2 - t1)}
         if it % cfg.eval_every == 0 or it == 1:
             me = {"kind": "mcts", "evaluator": evaluator, "sims": cfg.eval_sims, "deals": cfg.eval_deals}

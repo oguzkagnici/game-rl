@@ -30,25 +30,29 @@ class HubNet(nn.Module):
         self.blocks = nn.ModuleList(Block(dim) for _ in range(blocks))
         self.norm = nn.LayerNorm(dim)
         self.policy = nn.Linear(dim, NA)
-        self.v1, self.v2 = nn.Linear(dim, 128), nn.Linear(128, 1)
+        self.v1, self.v2 = nn.Linear(dim, 128), nn.Linear(128, 2)       # who wins; final margin in secured agents / 3
 
     def forward(self, idx, val):
         x = self.table(idx, per_sample_weights=val) + self.bias
         for b in self.blocks:
             x = b(x)
         x = self.norm(x)
-        return self.policy(x), torch.tanh(self.v2(F.gelu(self.v1(x)))).squeeze(1)
+        out = torch.tanh(self.v2(F.gelu(self.v1(x))))
+        return self.policy(x), out[:, 0], out[:, 1]
 
 
 class NetEvaluator:
-    def __init__(self, net):
-        self.net = net
+    """For the search: a position is worth mostly the chance to win, partly the expected margin in agents
+    (a steadier signal than the bare result, and it tells a close game from a lost one)."""
+
+    def __init__(self, net, margin=0.25):
+        self.net, self.margin = net, margin
 
     def __call__(self, idx, val, heur=None):
         self.net.eval()
         with torch.inference_mode():
-            logits, v = self.net(torch.from_numpy(idx.astype(np.int64)), torch.from_numpy(val))
-        return logits.numpy(), v.numpy()
+            logits, v, m = self.net(torch.from_numpy(idx.astype(np.int64)), torch.from_numpy(val))
+        return logits.numpy(), ((1 - self.margin) * v + self.margin * m).numpy()
 
 
 def save(net, path, **extra):
