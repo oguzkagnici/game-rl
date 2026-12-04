@@ -90,8 +90,9 @@ class SelfPlay:
             for i in pool.finished():
                 visits, q = pool.result(i)
                 pi = visits / visits.sum()
-                p = pi if self.count[i] < self.cfg.temp_choices else pi ** 4
-                a = int(self.rng.choice(NA, p=p / p.sum()))
+                # early choices are sampled for variety; later ones take the search's first choice, because a
+                # game of hundreds of sampled cheap searches is decided by its slips and teaches the value nothing
+                a = int(self.rng.choice(NA, p=pi)) if self.count[i] < self.cfg.temp_choices else int(visits.argmax())
                 idx, val = pool.features(i)
                 self.traj[i].append((idx, val, pi.astype(np.float16), pool.info(i)["player"], q, self.full[i]))
                 self._step(i, a)
@@ -196,7 +197,7 @@ def main():
     ap.add_argument("--p-full", type=float, default=0.08)
     ap.add_argument("--noise-eps", type=float, default=0.25)
     ap.add_argument("--noise-alpha", type=float, default=0.5)
-    ap.add_argument("--temp-choices", type=int, default=100)
+    ap.add_argument("--temp-choices", type=int, default=30)
     ap.add_argument("--q-mix", type=float, default=0.3)
     ap.add_argument("--batch", type=int, default=512)
     ap.add_argument("--lr", type=float, default=1e-3)
