@@ -4,8 +4,25 @@ A rules engine for the two-player card game *Hubworld: Aidalon* (Earthborne Game
 self-play bot. Unlike the other games in this repository the two sides are not symmetric: each player
 brings their own 37-card deck.
 
-**Status: training.** The four starter decks (88 different cards) are implemented and tested, and a
-network is learning them by self-play. Results and a page to play against the bot come next.
+**Status: a first model plays the four starter decks (88 different cards); training continues.**
+`web/` builds a page to play against it.
+
+## Results so far
+
+After 1.9 hours on 4 CPU cores (81 rounds, about 16,000 self-play games):
+
+| Match | Score of the first side |
+|---|---|
+| Round 80 against round 20, network's first choice, 256 games | 68% |
+| Round 80 against round 5, network's first choice, 256 games | 83% |
+| Round 80 against round 20, both with search (2 deals x 60), 64 games | 63% |
+| Round 80 with search against round 80 without, 64 games | 50% |
+| Round 80 with search against search without a network, 64 games | 89% |
+
+So the model keeps improving, but slowly, and at this stage search adds nothing measurable to the
+network's own first choice: its judgement of who is winning is still weak (error 0.83, where 1.0 is
+guessing). It has not been measured against people, and the search without a network is itself a weak
+player, so none of this says how strong the bot is in absolute terms.
 
 ## Layout
 
@@ -22,6 +39,7 @@ network is learning them by self-play. Results and a page to play against the bo
 | `hub/arena.py` | Matches between players (network, search without a network, random) |
 | `train.py` | Self-play training |
 | `tests/test_engine.py` | 34 rule and card checks |
+| `web/` | WebAssembly build of the engine and the page (`python web/build.py` writes `web/dist/`) |
 
 The core uses no standard library, so the same code also compiles to WebAssembly for a browser page.
 
@@ -37,7 +55,11 @@ python train.py --hours 6        # resumes from runs/main
   card is never a moment), the search runs on that deal, and the results of several deals are added up.
 - **Network.** A position is a list of about 150 active inputs out of 5,276 (what is asked, legal choices,
   both grids card by card, counts per card for each pile, the rival's unseen cards as one pool). The first
-  layer sums one table row per input; a residual MLP gives a policy over 241 choices and a value.
+  layer sums one table row per input; a residual MLP gives a policy over 241 choices.
+- **Value.** The estimate of who wins comes from a separate small network that sees only card-free inputs
+  (counts, scores, slot flags; 222 numbers). With card inputs the value learned to recognise a game by
+  its cards instead of judging the position: low error on trained positions, guessing on fresh ones. It
+  also predicts the final difference in secured agents; search uses 0.75 x win + 0.25 x margin.
 - **Training.** Each self-play game draws both decks and the first player at random, so one network plays
   every deck against every deck.
 
@@ -48,7 +70,7 @@ until a player has a real choice, then stops; forced choices with one option are
 Things that happen (a card forged, staged, played, leaving the grid) are queued as events and open
 reaction windows before the next step.
 
-Random play: about 310 decisions and 10 rounds per game, about 4,500 games per second on one core.
+Self-play games take about 10 rounds and 490 choices.
 
 ## Simplifications
 
@@ -56,6 +78,9 @@ Random play: about 310 decisions and 10 rounds per game, about 4,500 games per s
 - The "unique" rule is not enforced (the card data has no field for it).
 - Optional abilities that cost nothing always resolve.
 - Instant windows are skipped for a player with no legal instant.
+- Before an action only the acting player gets an instant window (both players get one before refresh).
+  During a delve there is no window and no "continue?" question at an empty slot.
+- A card reacts at most once to the same trigger, and a game is a draw after 2,500 choices.
 - Dodge can only be played by the engaging player; Proper Procedures only by the defender.
 - A mulligan is chosen card by card.
 - A game is a draw after 40 rounds, or if both Networks run out at the same refresh.
