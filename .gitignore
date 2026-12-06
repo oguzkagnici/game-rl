@@ -14,3 +14,5 @@ hubworld/runs/*/latest.pt
 hubworld/runs/*/log.jsonl
 hubworld/runs/*/train.out
 hubworld/web/dist/
+hubworld/web/art/
+hubworld/web/art_raw/

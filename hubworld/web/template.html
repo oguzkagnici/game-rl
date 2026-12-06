@@ -79,6 +79,17 @@ button.slot, button.district, button.hcard { cursor: pointer; }
 #log b { font: 500 .74rem var(--mono); color: var(--muted); padding-top: 2px; }
 #log li.rnd { color: var(--muted); font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; display: block; margin-top: 4px; }
 .note { color: var(--muted); font-size: .84rem; margin: 0; }
+.slot.art { min-height: 96px; justify-content: flex-end; color: #fff; border-color: rgba(255,255,255,.28); text-shadow: 0 1px 3px rgba(0,0,0,.9);
+  background: linear-gradient(180deg, rgba(8,12,20,.05) 20%, rgba(8,12,20,.86) 78%), var(--art) center 62% / cover; }
+.slot.art .meta { color: rgba(255,255,255,.86); }
+.slot.art.down { background: repeating-linear-gradient(135deg, rgba(8,12,20,.5) 0 7px, rgba(8,12,20,.25) 7px 14px), linear-gradient(180deg, rgba(8,12,20,.3), rgba(8,12,20,.9) 78%), var(--art) center 62% / cover; }
+.slot.art.back { background: linear-gradient(180deg, rgba(8,12,20,.1), rgba(8,12,20,.75)), var(--art) center / cover; }
+.slot.art.kind { border-left-width: 4px; border-left-color: var(--c); }
+.hand.pics { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.hcard.pic { padding: 0; min-height: 0; aspect-ratio: 5 / 7; overflow: hidden; border: 0; background: none; }
+.hcard.pic img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 9px; }
+.hcard.pic:not(.can) img { filter: saturate(.75) brightness(.88); }
+#fImg { display: block; width: 100%; max-width: 300px; aspect-ratio: 5 / 7; border-radius: 12px; margin: 8px auto 10px; }
 @media (max-width: 900px) {            /* one column: the question first, then the table */
   .table { display: flex; flex-direction: column; } .rail { display: contents; } #ask { order: -1; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; box-shadow: 0 8px 18px -12px rgba(0,0,0,.5); }
 }
@@ -104,7 +115,7 @@ button.slot, button.district, button.hcard { cursor: pointer; }
     </section>
     <aside class="rail">
       <div class="card" id="ask"><h2 id="askTitle">Loading…</h2><p id="askText"></p><div class="choices" id="choices"></div></div>
-      <div class="card" id="focus"><div class="label">Card</div><div class="t" id="fName">Tap a card to read it</div><div class="m" id="fMeta"></div><p id="fText"></p></div>
+      <div class="card" id="focus"><div class="label">Card</div><div class="t" id="fName">Tap a card to read it</div><img id="fImg" alt="" hidden><div class="m" id="fMeta"></div><p id="fText"></p></div>
       <div class="card">
         <h2>New game</h2>
         <div class="setup">
@@ -116,7 +127,7 @@ button.slot, button.district, button.hcard { cursor: pointer; }
         </div>
       </div>
       <div class="card"><h2>Record</h2><ul id="log"></ul></div>
-      <p class="note">Four starter decks. Rules follow the published rulebook with a few simplifications: instants are offered before your own action, during delves and before the refresh; decklists are open. Card texts from Aidalon Online, used with permission; no artwork.</p>
+      <p class="note">Four starter decks. Rules follow the published rulebook with a few simplifications: instants are offered before your own action, during delves and before the refresh; decklists are open. Card texts and images from Aidalon Online, used with permission. Hubworld: Aidalon and its artwork belong to Earthborne Games and the illustrators.</p>
     </aside>
   </div>
 </div>
@@ -219,6 +230,13 @@ function readView() {
   v.engaged = o[404] ? o[405] : 0; v.first = o[408];
   return v;
 }
+const ART = {};                                   // card number (or "back") -> image address, when the build includes images
+for (const [k, b64] of Object.entries(D.art || {})) {
+  const bin = atob(b64), u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  ART[k] = URL.createObjectURL(new Blob([u8], { type: "image/webp" }));
+}
+const art = (e, k) => { if (ART[k]) { e.classList.add("art"); e.style.setProperty("--art", `url("${ART[k]}")`); } };
 const C = (n) => D.cards[n] || { name: "card " + n, type: "", text: "", cost: 0, barrier: 0, scrap: 0 };
 const slotName = (i) => `${ROWS[Math.floor(i / 3)]} ${PATHS[i % 3]}`;
 function actionLabel(a, kind) {
@@ -246,6 +264,7 @@ function focus(n) {
   if (!n) return;
   focusCard = n; const c = C(n);
   $("fName").textContent = c.name + (c.sub ? " — " + c.sub : "");
+  const im = $("fImg"); im.hidden = !ART[n]; if (ART[n]) { im.src = ART[n]; im.alt = c.name; }
   const m = [c.type, c.side];
   if (c.type !== "Seeker" && c.type !== "Moment") m.push(`forge ${c.cost}`); else if (c.type === "Moment") m.push(`cost ${c.cost}`);
   if (c.type === "Agent" || c.type === "Obstacle") m.push(`barrier ${c.barrier}`);
@@ -287,8 +306,8 @@ function drawGrid(p) {
     const seen = p === 0 || sl.forged || sl.known, card = C(sl.card);
     if (!sl.forged) e.classList.add("down");
     if (sl.exh) e.classList.add("exh");
-    if (seen) { e.classList.add("kind", card.type); el("div", "nm", e, card.name); meta(card, e); }
-    else el("div", "nm", e, "Face-down card");
+    if (seen) { e.classList.add("kind", card.type); art(e, sl.card); el("div", "nm", e, card.name); meta(card, e); }
+    else { art(e, "back"); if (ART.back) e.classList.add("back"); el("div", "nm", e, "Face-down card"); }
     const tags = [];
     if (!sl.forged) tags.push(p === 0 ? (sl.known ? "face-down, model has seen it" : "face-down") : "not forged");
     if (sl.cache) tags.push(`cache ${sl.cache}`);
@@ -313,8 +332,11 @@ function drawHand() {
   const h = $("hand"); h.textContent = "";
   for (const n of V.pl[0].hand) {
     const c = C(n), a = 77 + n - 1, e = el(info.legal[a] ? "button" : "div", "hcard kind " + c.type, h);
-    el("div", "nm", e, c.name); meta(c, e); wire(e, a, n);
+    if (ART[n]) { e.classList.add("pic"); e.classList.remove("kind"); const im = el("img", "", e); im.src = ART[n]; im.alt = c.name; im.title = c.name; }
+    else { el("div", "nm", e, c.name); meta(c, e); }
+    wire(e, a, n);
   }
+  h.classList.toggle("pics", !!ART.back);
   if (!V.pl[0].hand.length) el("p", "note", h, "No cards.");
 }
 function drawAsk() {

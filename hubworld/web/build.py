@@ -1,6 +1,6 @@
 """Build the playable page from a checkpoint.
 
-    python web/build.py [runs/main/latest.pt]
+    python web/build.py [runs/main/latest.pt] [--no-art]
 
 Compiles the engine to WebAssembly (clang++ with the wasm32 target, no libc needed) and writes
 web/dist/index.html (page fragment for publishing) and web/dist/hubworld-standalone.html (open it from disk).
@@ -35,6 +35,9 @@ def main(ckpt):
     spec = export_net(ckpt)
     data = {**export_cards(), "about": about(os.path.dirname(ckpt), spec), "net": spec,
             "wasm": base64.b64encode(open(wasm, "rb").read()).decode()}
+    art = f"{HERE}/art"                                         # card images, if fetched (web/fetch_art.py); text only otherwise
+    if os.path.isdir(art) and "--no-art" not in sys.argv:
+        data["art"] = {f[:-5]: base64.b64encode(open(f"{art}/{f}", "rb").read()).decode() for f in sorted(os.listdir(art)) if f.endswith(".webp")}
     page = open(f"{HERE}/template.html").read().replace("/*__DATA__*/", f"window.HW_DATA = {json.dumps(data)};")
     open(f"{HERE}/dist/index.html", "w").write(page)
     open(f"{HERE}/dist/hubworld-standalone.html", "w").write(
@@ -44,4 +47,5 @@ def main(ckpt):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else f"{ROOT}/runs/main/latest.pt")
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    main(args[0] if args else f"{ROOT}/runs/main/latest.pt")

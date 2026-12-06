@@ -46,7 +46,7 @@ the choices (the rest get 10 simulations and are not used as policy targets).
 
 | Path | What |
 |---|---|
-| `data/cards.json`, `data/starters.json` | Card data and the four starter decks (text only, no artwork) |
+| `data/cards.json`, `data/starters.json` | Card data and the four starter decks (text only) |
 | `hub/core.h` | Game state, turn structure, delves, reaction windows |
 | `hub/effects.h` | The abilities of the 88 cards |
 | `hub/cards_gen.h` | Card numbers generated from `data/cards.json` by `hub/gen_cards.py` |
@@ -106,4 +106,9 @@ Self-play games take about 10 rounds and 490 choices.
 ## Sources
 
 Rules: the official rulebook (Earthborne Games). Card data and starter decklists: Aidalon Online
-(aidalononline.com), used with the permission its owner gave. No card artwork is used.
+(aidalononline.com), used with the permission its owner gave.
+
+Card images are not in this repository. `python web/fetch_art.py cards_api.json` fetches the images of the
+starter-deck cards into `web/art/` (git-ignored), and `web/build.py` then embeds them in the page; without
+them the page is text only. The artwork belongs to Earthborne Games and the illustrators and may only be
+used with permission.
