@@ -21,6 +21,8 @@ enum {
     XK = 256                            // pairs per position
 };
 
+static int g_forget_arch = 0;           // for comparison only: treat cards seen in the rival's Archives and Network as unknown (the behaviour before the fix)
+
 struct Feat { u16* idx; float* val; int n; };
 static inline void fput(Feat& f, int i, float v = 1.0f) { if (f.n < XK && v != 0.0f) { f.idx[f.n] = (u16)i; f.val[f.n] = v; f.n++; } }
 
@@ -76,8 +78,8 @@ static void features(const State& s, u16* idx, float* val) {
             for (int i = 0; i < P.naside; i++) bag[B_HAND][P.deck[P.aside[i]]]++;
         } else {
             for (int i = 0; i < P.nhand; i++) bag[P.vis[P.hand[i]] ? B_OKNOWN : B_OHIDDEN][P.deck[P.hand[i]]]++;
-            for (int i = 0; i < P.narch; i++) bag[B_OHIDDEN][P.deck[P.arch[i]]]++;
-            for (int i = 0; i < P.nnet; i++) bag[B_OHIDDEN][P.deck[P.net[i]]]++;
+            for (int i = 0; i < P.narch; i++) bag[P.vis[P.arch[i]] && !g_forget_arch ? B_OKNOWN : B_OHIDDEN][P.deck[P.arch[i]]]++;
+            for (int i = 0; i < P.nnet; i++) bag[P.vis[P.net[i]] && !g_forget_arch ? B_OKNOWN : B_OHIDDEN][P.deck[P.net[i]]]++;
             for (int i = 0; i < P.naside; i++) bag[P.vis[P.aside[i]] ? B_OKNOWN : B_OHIDDEN][P.deck[P.aside[i]]]++;
             for (int i = 0; i < 9; i++) if (P.grid[i].inst >= 0 && !P.grid[i].forged && !P.vis[P.grid[i].inst]) bag[B_OHIDDEN][P.deck[P.grid[i].inst]]++;
         }
@@ -104,19 +106,21 @@ static float heuristic(const State& s) {
 // ------------------------------------------------------------------ re-dealing what the viewer cannot see
 struct Rng { u32 x; u32 next() { x ^= x << 13; x ^= x >> 17; x ^= x << 5; return x; } int below(int n) { return (int)(next() % (u32)n); } };
 
-// The viewer's own Network is shuffled.  The rival's unseen cards (Council, Network, Archives, face-down cards
+// The viewer's own Network is shuffled.  The rival's unseen cards (Council, Network and Archives cards not seen there, face-down cards
 // in the grid) swap identities at random; a face-down card in the grid is never a moment.
 static void determinize(State& s, int viewer, Rng& r) {
     Player& P = s.pl[viewer];
-    for (int i = P.nnet - 1; i > 0; i--) { int j = r.below(i + 1); i8 t = P.net[i]; P.net[i] = P.net[j]; P.net[j] = t; }
+    int pos[ND], np = 0;                         // a card both players saw on the Network (a breach) stays where it is
+    for (int i = 0; i < P.nnet; i++) if (!P.vis[P.net[i]] || g_forget_arch) pos[np++] = i;
+    for (int i = np - 1; i > 0; i--) { int j = r.below(i + 1); i8 t = P.net[pos[i]]; P.net[pos[i]] = P.net[pos[j]]; P.net[pos[j]] = t; }
     Player& R = s.pl[1 - viewer];
     int inst[ND], n = 0, ngrid = 0;
     for (int i = 0; i < 9; i++) if (R.grid[i].inst >= 0 && !R.grid[i].forged && !R.vis[R.grid[i].inst]) inst[n++] = R.grid[i].inst;
     ngrid = n;
     for (int i = 0; i < R.nhand; i++) if (!R.vis[R.hand[i]]) inst[n++] = R.hand[i];
     for (int i = 0; i < R.naside; i++) if (!R.vis[R.aside[i]]) inst[n++] = R.aside[i];
-    for (int i = 0; i < R.narch; i++) inst[n++] = R.arch[i];
-    for (int i = 0; i < R.nnet; i++) inst[n++] = R.net[i];
+    for (int i = 0; i < R.narch; i++) if (!R.vis[R.arch[i]] || g_forget_arch) inst[n++] = R.arch[i];
+    for (int i = 0; i < R.nnet; i++) if (!R.vis[R.net[i]] || g_forget_arch) inst[n++] = R.net[i];
     u8 card[ND];
     for (int i = 0; i < n; i++) card[i] = R.deck[inst[i]];
     for (int i = 0; i < n; i++) {

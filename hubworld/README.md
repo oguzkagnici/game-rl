@@ -25,7 +25,15 @@ choices (256 games) and 27-37 with search (64 games), while still scoring 57% ag
 page uses the round 273 model. Training is stopped here; more hours of the same recipe are unlikely to
 help, and the weak spot is the value estimate (error about 0.83, where 1.0 is guessing).
 
-It has not been measured against people, and the search
+**Known weakness: wasted delves.** A person who played it reported that it kept delving into an Archives
+holding one card. Measured over 32 games of the round 270 model against itself (1 deal x 120): 66 of 244
+Archives delves went into an empty Archives and 64 of those achieved nothing (no heat, no card scrapped,
+no agent). One cause is fixed: the search used to forget cards it had already seen in the rival's
+Archives or on top of their Network and dealt them again at random. That fix alone did not change
+results against the old behaviour (45-51 over 96 games), so the main cause is the weak value estimate,
+which does not see that the action was wasted.
+
+It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
 
 **Search depth.** Up to round 145 training searched 2 deals of the hidden cards with 100 simulations

@@ -97,8 +97,12 @@ static void mark_gone(State& s, int p, int inst) {            // a card under en
 }
 static void to_hand(State& s, int p, int inst) { mark_gone(s, p, inst); detach(s, p, inst); Player& P = s.pl[p]; P.hand[P.nhand++] = (i8)inst; }
 static void to_archives(State& s, int p, int inst) {
+    // The rival still knows a card that was face-up or already seen when it went to the Archives.
+    Player& P = s.pl[p];
+    bool known = P.vis[inst];
+    for (int i = 0; i < 9; i++) if (P.grid[i].inst == inst && P.grid[i].forged) known = true;
     mark_gone(s, p, inst); detach(s, p, inst);
-    Player& P = s.pl[p]; P.arch[P.narch++] = (i8)inst; P.vis[inst] = 0;
+    P.arch[P.narch++] = (i8)inst; P.vis[inst] = known;
 }
 // An agent that would enter its owner's Scrap goes to the rival's score area instead.
 static void to_scrap(State& s, int p, int inst) {

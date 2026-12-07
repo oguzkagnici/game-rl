@@ -33,7 +33,7 @@ for name, res, args in [
     ("hw_view", None, [_vp, _i, _i32]), ("hw_put", _i, [_vp, _i, _i, _i, _i, _i, _i]), ("hw_setv", None, [_vp, _i, _i, _i, _i]),
     ("hw_clear_hand", None, [_vp, _i, _i]),
     ("hw_fuzz", None, [_u8, _i, _i, ctypes.c_uint, _i, _i64]),
-    ("hw_set_params", None, [_vp, _f, _f]), ("hw_search_sizes", None, [_i32]), ("hw_features", None, [_vp, _i, _u16, _f32]),
+    ("hw_forget_arch", None, [_i]), ("hw_set_params", None, [_vp, _f, _f]), ("hw_search_sizes", None, [_i32]), ("hw_features", None, [_vp, _i, _u16, _f32]),
     ("hw_determinize", None, [_vp, _i]), ("hw_begin", None, [_vp, _i, _i, _i, _f, _f]),
     ("hw_collect", _i, [_vp, _u16, _f32, _f32]), ("hw_apply", None, [_vp, _f32, _f32]), ("hw_finished", _i, [_vp, _i32]),
     ("hw_result", _f, [_vp, _i, _f32, ctypes.c_void_p]),

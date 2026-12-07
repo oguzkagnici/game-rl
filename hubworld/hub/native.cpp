@@ -60,6 +60,7 @@ void hw_free(void* h) {
     for (int i = 0; i < p->n; i++) { free(p->sr[i].t.nodes); free(p->sr[i].t.edges); }
     free(p->g); delete[] p->sr; delete p;
 }
+void hw_forget_arch(int on) { g_forget_arch = on; }
 void hw_set_params(void* h, float cpuct, float fpu) { ((PoolN*)h)->cpuct = cpuct; ((PoolN*)h)->fpu = fpu; }
 void hw_search_sizes(int* o) {
     int v[] = {NX, XK, X_KIND, X_GLOB, X_ENGWHERE, X_PLAYER, XP_SIZE, XP_GRID, XG, NC, ND_KINDS};

@@ -6,7 +6,7 @@
 """
 import numpy as np
 
-from .engine import DECKS, Pool
+from .engine import DECKS, Pool, _lib
 
 
 def play_match(a, b, games, seed=0, decks=None):
@@ -30,6 +30,7 @@ def play_match(a, b, games, seed=0, decks=None):
             gs = [g for g in alive if turn[g] == mine]
             if not gs:
                 continue
+            _lib.hw_forget_arch(int(who.get("forget_archives", 0)))     # comparison switch, see search.h
             if who["kind"] == "random":
                 for g in gs:
                     moves[g] = int(rng.choice(np.nonzero(pool.legal(g))[0]))
