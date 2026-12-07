@@ -10,7 +10,7 @@ import torch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from hub import model as M
-from hub.engine import CARDS, DECKS, NX, PLAIN, STARTERS
+from hub.engine import CARDS, DECKS, NC, NX, NXP, NZ, PLAIN, STARTERS
 
 
 def export_net(ckpt):
@@ -19,7 +19,7 @@ def export_net(ckpt):
     net, ck = M.load(ckpt)
     buf = os.path.join(os.path.dirname(ckpt), "replay.npz")
     rows = np.unique(np.load(buf)["idx"]) if os.path.exists(buf) else np.arange(NX)
-    rows = rows[rows > 0].astype(np.int64)
+    rows = rows[(rows > 0) & (rows < NXP)].astype(np.int64)
     parts = []
     lin = lambda l: parts.extend([l.weight.reshape(-1), l.bias])
     norm = lambda n: parts.extend([n.weight, n.bias])
@@ -28,9 +28,11 @@ def export_net(ckpt):
         for b in net.blocks:
             norm(b.n), lin(b.f1), lin(b.f2)
         norm(net.norm), lin(net.policy), lin(net.v1), lin(net.v2), lin(net.v3)
+        if net.oracle:
+            parts.append(net.vtable.reshape(-1))
         data = torch.cat(parts).numpy().astype("<f2")
     return {"dim": net.dim, "blocks": net.n_blocks, "iteration": ck.get("iteration", 0), "hours": round(ck.get("elapsed", 0) / 3600, 1),
-            "rows": rows.tolist(), "plain": list(PLAIN), "v": [net.v1.out_features, net.v2.out_features],
+            "rows": rows.tolist(), "nxp": NXP, "nz": NZ if net.oracle else 0, "zd": M.ZD, "plain": list(PLAIN), "v": [net.v1.out_features, net.v2.out_features],
             "data": base64.b64encode(data.tobytes()).decode()}
 
 

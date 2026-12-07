@@ -160,7 +160,7 @@ function loadNet(spec) {
     w[i] = s * (e === 0 ? f * 5.960464477539063e-8 : e === 31 ? Infinity : (1 + f / 1024) * Math.pow(2, e - 15));
   }
   let o = 0; const take = (n) => { const a = w.subarray(o, o + n); o += n; return a; };
-  const d = spec.dim, n = { d, rowOff: new Int32Array(NX).fill(-1), plainPos: new Int32Array(NX).fill(-1), np: spec.plain.length, blocks: [] };
+  const d = spec.dim, n = { d, rowOff: new Int32Array(NX).fill(-1), plainPos: new Int32Array(NX).fill(-1), np: spec.plain.length + spec.nz * spec.zd, np0: spec.plain.length, nxp: spec.nxp, nz: spec.nz, zd: spec.zd, blocks: [] };
   spec.rows.forEach((r, k) => { n.rowOff[r] = k * d; });
   spec.plain.forEach((r, k) => { n.plainPos[r] = k; });
   n.table = take(spec.rows.length * d); n.bias = take(d);
@@ -168,6 +168,7 @@ function loadNet(spec) {
   n.ng = take(d); n.nb = take(d); n.pw = take(NA * d); n.pb = take(NA);
   const [h1, h2] = spec.v;
   n.v1 = take(h1 * n.np); n.c1 = take(h1); n.v2 = take(h2 * h1); n.c2 = take(h2); n.v3 = take(2 * h2); n.c3 = take(2); n.h1 = h1; n.h2 = h2;
+  n.vt = take(spec.nz * NC * spec.zd);                       // per zone and card: what the value learns from the true place of a card in a deal
   n.x = new Float32Array(d); n.t = new Float32Array(d); n.u = new Float32Array(d); n.p = new Float32Array(n.np); n.a = new Float32Array(h1); n.b2 = new Float32Array(h2);
   return n;
 }
@@ -183,7 +184,12 @@ function evaluate() {
   n.x.set(n.bias); n.p.fill(0);
   for (let k = 0; k < XK; k++) {
     const i = idx[k]; if (!i) continue;
-    const v = val[k], off = n.rowOff[i], pp = n.plainPos[i];
+    const v = val[k];
+    if (i >= n.nxp) {
+      if (n.nz) { const z = Math.floor((i - n.nxp) / NC), src = (i - n.nxp) * n.zd, dst = n.np0 + z * n.zd; for (let j = 0; j < n.zd; j++) n.p[dst + j] += v * n.vt[src + j]; }
+      continue;
+    }
+    const off = n.rowOff[i], pp = n.plainPos[i];
     if (off >= 0) for (let j = 0; j < d; j++) n.x[j] += v * n.table[off + j];
     if (pp >= 0) n.p[pp] += v;
   }

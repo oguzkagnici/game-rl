@@ -41,7 +41,22 @@ from round 270 with the fix for 1.9 hours (`runs/fix`, to round 410) did help:
 | Head to head, both with search (1 deal x 250), 160 games | | 86-74 for round 410 |
 
 The strength gain is small and within what chance could produce; the drop in wasted delves is clear.
-The page now uses the retrained round 410 model.
+**Value that sees the whole deal (`--oracle`, `runs/oracle`).** In a search every position is one complete
+deal, so the value can be given every card where it really is, hidden or not; the policy still gets only
+what the player sees (the idea of perfect-information distillation, as in PerfectDou and Suphx). The value
+gets these cards per zone (Council, face-up and face-down grid, Archives, top of the Network, for both
+players) squeezed to 8 numbers per zone, which was enough to avoid the memorising seen with full card
+inputs. Trained for 1.9 hours from round 410 (to round 515):
+
+| Measure | Round 410 | Round 515, value sees the deal |
+|---|---|---|
+| Value error on new positions (1.0 is guessing) | 0.88 | 0.79 |
+| Head to head, network's first choice, 256 games | | 72% for round 515 |
+| Head to head, both with search (1 deal x 250), 160 games | | 118-42 for round 515 |
+| Archives delves into an empty Archives (32 self-play games) | 10 of 206 | 33 of 145 |
+
+Much stronger overall, but delves into an empty Archives came partly back and are not explained yet.
+The page uses the round 515 model.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
