@@ -17,8 +17,13 @@ enum {
     XP_SCAL = 0, XP_SEEKER = 12, XP_GRID = XP_SEEKER + 9, XG = NC + 8, XP_SIZE = XP_GRID + 9 * XG,
     X_BAGS = X_PLAYER + 2 * XP_SIZE,    // counts per card
     B_HAND = 0, B_ARCH, B_SCRAP, B_NET, B_LOST, B_OSCRAP, B_OLOST, B_OKNOWN, B_OHIDDEN, NBAG,
-    NX = X_BAGS + NBAG * NC,
-    XK = 256                            // pairs per position
+    NXP = X_BAGS + NBAG * NC,           // up to here: what the player asked can see (all the policy gets)
+    // After that, every card where it really is, hidden or not.  Only the value may read these: in a search every
+    // position is one complete deal, so the judgement of who is winning can use all of it (as in perfect-information
+    // distillation); the policy has to play from what the player sees.
+    Z_MHAND = 0, Z_MUP, Z_MDOWN, Z_MARCH, Z_MTOP, Z_OHAND, Z_OUP, Z_ODOWN, Z_OARCH, Z_OTOP, NZ,
+    NX = NXP + NZ * NC,
+    XK = 320                            // pairs per position
 };
 
 static int g_forget_arch = 0;           // for comparison only: treat cards seen in the rival's Archives and Network as unknown (the behaviour before the fix)
@@ -85,6 +90,18 @@ static void features(const State& s, u16* idx, float* val) {
         }
     }
     for (int b = 0; b < NBAG; b++) for (int c = 1; c < NC; c++) if (bag[b][c]) fput(f, X_BAGS + b * NC + c, bag[b][c] * 0.5f);
+    float zone[NZ][NC];
+    for (int z = 0; z < NZ; z++) for (int c = 0; c < NC; c++) zone[z][c] = 0;
+    for (int k = 0; k < 2; k++) {
+        const Player& P = s.pl[k ? 1 - me : me];
+        int z0 = k ? Z_OHAND : Z_MHAND;
+        for (int i = 0; i < P.nhand; i++) zone[z0][P.deck[P.hand[i]]] += 0.5f;
+        for (int i = 0; i < P.naside; i++) zone[z0][P.deck[P.aside[i]]] += 0.5f;
+        for (int i = 0; i < 9; i++) if (P.grid[i].inst >= 0) zone[z0 + (P.grid[i].forged ? 1 : 2)][P.deck[P.grid[i].inst]] += 0.5f;
+        for (int i = 0; i < P.narch; i++) zone[z0 + 3][P.deck[P.arch[i]]] += 0.5f;
+        for (int i = 0; i < 4 && i < P.nnet; i++) zone[z0 + 4][P.deck[P.net[P.nnet - 1 - i]]] += 0.5f - 0.1f * i;      // the next cards to be drawn
+    }
+    for (int z = 0; z < NZ; z++) for (int c = 1; c < NC; c++) if (zone[z][c] != 0) fput(f, NXP + z * NC + c, zone[z][c]);
     for (int i = f.n; i < XK; i++) { idx[i] = 0; val[i] = 0.0f; }
 }
 

@@ -212,6 +212,8 @@ def main():
     ap.add_argument("--capacity", type=int, default=500000)
     ap.add_argument("--dim", type=int, default=384)
     ap.add_argument("--blocks", type=int, default=4)
+    ap.add_argument("--oracle", action="store_true", help="the value also gets the cards the player cannot see (new runs only)")
+    ap.add_argument("--init", default="", help="checkpoint to start a new run from")
     ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--eval-games", type=int, default=64)
     ap.add_argument("--eval-sims", type=int, default=120)
@@ -230,7 +232,18 @@ def main():
             replay.load(buf_path)
         print(f"resumed at iteration {it}, {replay.size} positions in replay", flush=True)
     else:
-        net, ck = M.HubNet(cfg.dim, cfg.blocks), None
+        net, ck = M.HubNet(cfg.dim, cfg.blocks, cfg.oracle), None
+        if cfg.init:                             # start from another run's weights; inputs the old value did not have start at zero
+            old, ock = M.load(cfg.init)
+            it, elapsed = ock["iteration"], ock["elapsed"]
+            st, mine = old.state_dict(), net.state_dict()
+            for k, v in st.items():
+                if mine[k].shape == v.shape:
+                    mine[k] = v
+                else:
+                    mine[k] = torch.zeros_like(mine[k])
+                    mine[k][:, :v.shape[1]] = v
+            net.load_state_dict(mine)
     opt = torch.optim.AdamW(net.parameters(), lr=cfg.lr, weight_decay=1e-4)
     if ck:
         if "opt" in ck:
