@@ -21,17 +21,27 @@ After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):
 | Round 260 with search against search without a network, 64 games | 95% |
 
 A further 1.8 hours (to round 400) brought no gain: round 400 scores 41% against round 270 on first
-choices (256 games) and 27-37 with search (64 games), while still scoring 57% against round 145. The
-page uses the round 273 model. Training is stopped here; more hours of the same recipe are unlikely to
+choices (256 games) and 27-37 with search (64 games), while still scoring 57% against round 145. That
+line of training is stopped; more hours of the same recipe are unlikely to
 help, and the weak spot is the value estimate (error about 0.83, where 1.0 is guessing).
 
-**Known weakness: wasted delves.** A person who played it reported that it kept delving into an Archives
-holding one card. Measured over 32 games of the round 270 model against itself (1 deal x 120): 66 of 244
-Archives delves went into an empty Archives and 64 of those achieved nothing (no heat, no card scrapped,
-no agent). One cause is fixed: the search used to forget cards it had already seen in the rival's
-Archives or on top of their Network and dealt them again at random. That fix alone did not change
-results against the old behaviour (45-51 over 96 games), so the main cause is the weak value estimate,
-which does not see that the action was wasted.
+**Wasted delves, and the retraining that reduced them.** A person who played the round 273 model
+reported that it kept delving into an Archives holding one card. Measured over 32 games of round 270
+against itself (1 deal x 120): 66 of 244 Archives delves went into an empty Archives and 64 of those
+achieved nothing. One cause was a memory bug: the search forgot cards it had already seen in the rival's
+Archives or on top of their Network and dealt them again at random. Fixing the search alone changed
+nothing (45-51 over 96 games), because the network had learned from games played with the bug. Retraining
+from round 270 with the fix for 1.9 hours (`runs/fix`, to round 410) did help:
+
+| Measure | Round 270 | Retrained round 410 |
+|---|---|---|
+| Archives delves into an empty Archives (32 self-play games) | 66 of 244 | 10 of 206 |
+| Archives delves into a one-card Archives | 51 | 17 |
+| Head to head, network's first choice, 256 games | | 53.5% for round 410 |
+| Head to head, both with search (1 deal x 250), 160 games | | 86-74 for round 410 |
+
+The strength gain is small and within what chance could produce; the drop in wasted delves is clear.
+The page now uses the retrained round 410 model.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
