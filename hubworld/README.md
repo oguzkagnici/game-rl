@@ -55,8 +55,14 @@ inputs. Trained for 1.9 hours from round 410 (to round 515):
 | Head to head, both with search (1 deal x 250), 160 games | | 118-42 for round 515 |
 | Archives delves into an empty Archives (32 self-play games) | 10 of 206 | 33 of 145 |
 
-Much stronger overall, but delves into an empty Archives came partly back and are not explained yet.
-The page uses the round 515 model.
+A second 1.9 hours (to round 615) added little: 52% against round 515 on first choices (256 games) and
+89-71 with search (160 games), with the value error level at about 0.78. The page uses the round 615 model.
+
+Delves into an empty Archives came partly back (43 in 32 self-play games at round 615). Looked at one by
+one, they are filler rather than a misjudgement: the search rates the delve on average 0.01 below its best
+alternative, gives it only 31% of the visits, and the side making it is ahead (average value +0.28).
+36 of the 43 achieved nothing. The search has no reason to prefer a useful action when it thinks all
+options are about equal.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
