@@ -17,7 +17,7 @@ import torch.nn.functional as F
 
 from hub import model as M
 from hub.arena import play_match
-from hub.engine import DECKS, NA, XK, Pool, heuristic_evaluator
+from hub.engine import ALL_DECKS, DECKS, NA, XK, Pool, heuristic_evaluator, sample_deck
 
 
 class SelfPlay:
@@ -48,9 +48,13 @@ class SelfPlay:
             self._begin(i)
 
     def _new(self, i):
-        d0, d1 = (int(x) for x in self.rng.integers(0, len(DECKS), 2))
-        self.decks[i], self.first[i] = (d0, d1), int(self.rng.integers(2))
-        self.pool.reset(i, DECKS[d0], DECKS[d1], self.first[i], int(self.rng.integers(1, 2 ** 31)))
+        if self.cfg.starters_only:
+            d0, d1 = (int(x) for x in self.rng.integers(0, len(DECKS), 2))
+            k0, k1, g0, g1 = DECKS[d0], DECKS[d1], d0, d1
+        else:                                         # groups: 0 starter, 1 community, 2 random legal deck
+            (k0, g0), (k1, g1) = sample_deck(self.rng), sample_deck(self.rng)
+        self.decks[i], self.first[i] = (g0, g1), int(self.rng.integers(2))
+        self.pool.reset(i, k0, k1, self.first[i], int(self.rng.integers(1, 2 ** 31)))
         self.traj[i], self.count[i] = [], 0
 
     def _begin(self, i):
@@ -212,6 +216,7 @@ def main():
     ap.add_argument("--capacity", type=int, default=500000)
     ap.add_argument("--dim", type=int, default=384)
     ap.add_argument("--blocks", type=int, default=4)
+    ap.add_argument("--starters-only", action="store_true", help="self-play with the four starter decks only")
     ap.add_argument("--oracle", action="store_true", help="the value also gets the cards the player cannot see (new runs only)")
     ap.add_argument("--init", default="", help="checkpoint to start a new run from")
     ap.add_argument("--eval-every", type=int, default=20)
@@ -277,8 +282,9 @@ def main():
             me = {"kind": "mcts", "evaluator": evaluator, "sims": cfg.eval_sims, "deals": cfg.eval_deals}
             base = {"kind": "mcts", "evaluator": heuristic_evaluator, "sims": cfg.eval_sims, "deals": cfg.eval_deals}
             score = lambda r: round((r[0] + r[2] / 2) / cfg.eval_games, 3)       # (wins + draws / 2) / games
-            rec["vs_plain_search"] = score(play_match(me, base, cfg.eval_games, seed=it)[0])
-            rec["policy_vs_plain_search"] = score(play_match({"kind": "policy", "evaluator": evaluator}, base, cfg.eval_games, seed=it)[0])
+            ed = DECKS if cfg.starters_only else ALL_DECKS
+            rec["vs_plain_search"] = score(play_match(me, base, cfg.eval_games, seed=it, decks=ed)[0])
+            rec["policy_vs_plain_search"] = score(play_match({"kind": "policy", "evaluator": evaluator}, base, cfg.eval_games, seed=it, decks=ed)[0])
             rec["eval_s"] = round(time.time() - t2)
             elapsed += time.time() - t2
         M.save(net, ck_path, iteration=it, elapsed=elapsed, opt=opt.state_dict())

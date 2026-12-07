@@ -41,7 +41,7 @@ struct Player {
 };
 struct Frame { u8 type, step, p, a, b, c, d, e; short x, y; };
 struct Eng { u8 kind, where, att, def, slot, cid, avoid, cancel, again, gone; i8 inst, mp, mb; };
-struct Delve { u8 on, att, row, path, end, redir, appr, n; };
+struct Delve { u8 on, att, row, path, end, redir, appr, n, avoid, bot; };   // avoid: skip the approached card; bot: discover a Network from the bottom
 struct Event { u8 type, p, a; i8 x; };
 struct State {
     Player pl[2];
@@ -136,11 +136,20 @@ static void archive_top(State& s, int p, int n) { Player& P = s.pl[p]; while (n-
 static void archive_bottom(State& s, int p, int n) { Player& P = s.pl[p]; while (n-- > 0 && P.nnet) to_archives(s, p, P.net[0]); }
 static void archive_random_hand(State& s, int p, int n) { Player& P = s.pl[p]; while (n-- > 0 && P.nhand) to_archives(s, p, P.hand[rndn(s, P.nhand)]); }
 static void steal_shard(State& s, int from, int to) { if (s.pl[from].shards) { s.pl[from].shards--; gain(s, to, 1); } }
-static void swap_slots(State& s, int p, int a, int b) { Slot t = s.pl[p].grid[a]; s.pl[p].grid[a] = s.pl[p].grid[b]; s.pl[p].grid[b] = t; }
+static void swap_slots(State& s, int p, int a, int b) {
+    Player& P = s.pl[p];
+    Slot t = P.grid[a]; P.grid[a] = P.grid[b]; P.grid[b] = t;
+    for (int k = 0; k < 2; k++) { Slot& g = P.grid[k ? b : a]; if (g.inst >= 0 && g.forged && P.deck[g.inst] == 106) g.exh = 0; }   // Sweeping Scavenger
+}
 static int grid_count(const State& s, int p) { int n = 0; for (int i = 0; i < 9; i++) n += s.pl[p].grid[i].inst >= 0; return n; }
 static bool has_forged(const State& s, int p, int card, int except = -1) {
     for (int i = 0; i < 9; i++) { const Slot& g = s.pl[p].grid[i]; if (i != except && g.inst >= 0 && g.forged && s.pl[p].deck[g.inst] == card) return true; }
     return false;
+}
+static int count_forged(const State& s, int p, int card) {
+    int n = 0;
+    for (int i = 0; i < 9; i++) { const Slot& g = s.pl[p].grid[i]; if (g.inst >= 0 && g.forged && s.pl[p].deck[g.inst] == card) n++; }
+    return n;
 }
 static int adj_forged(const State& s, int p, int slot, int card) {
     int n = 0;
@@ -167,6 +176,7 @@ static int barrier_of(const State& s, int p, int slot) {
     if (has_forged(s, p, 17, slot)) b++;                        // Prime Treasurer Geel
     b += adj_forged(s, p, slot, 50);                            // Safety Squad Booth
     if (c == 46 && row_of(slot) == 1) b += 2;                   // Transit Station, middle row
+    if (row_of(slot) == 0) b -= count_forged(s, 1 - p, 78);     // Capricious Informant: the rival's front row
     const Eng* e = eng(s);
     if (e && e->where == W_GRID && e->def == p && e->slot == slot) b += e->mb;
     return b < 0 ? 0 : b;
@@ -281,6 +291,8 @@ static int react_opts(State& s, int t, int q, int ctx, bool add, int spent = 0) 
         // only the card itself (forged) or a moment of the stager (staged)
         if (t == TR_FORGED) {
             if (P.grid[ctx].inst >= 0 && !((spent >> ctx) & 1) && can_use(s, q, ctx, P.deck[P.grid[ctx].inst], K_REACT, t, ctx)) { if (add) opt(s, A_USE + ctx); n++; }
+            for (int i = 0; i < 9; i++)                              // Emperor Drejj: after you forge any card
+                if (i != ctx && P.grid[i].inst >= 0 && P.grid[i].forged && P.deck[P.grid[i].inst] == 64 && !((spent >> i) & 1)) { if (add) opt(s, A_USE + i); n++; }
             return n;
         }
     } else {
@@ -374,32 +386,34 @@ static void fr_stage(State& s, Frame& f) {              // p, a: forged, b: opti
     s.ret = 1;
     pop(s);
 }
-static void fr_shift(State& s, Frame& f) {              // p, a: slot + 1 or 0 to choose, b: optional
+static void fr_shift(State& s, Frame& f) {              // p: who chooses, a: slot + 1 or 0 to choose, b: optional, c: 1 = in the rival's grid, d: which cards (mask)
+    int q = f.c ? 1 - f.p : f.p, base = f.c ? A_OSLOT : A_SLOT, m = f.d ? f.d : M_ANY;
     if (f.step == 0) {
         if (f.a) f.step = 2;
         else {
-            if (!grid_count(s, f.p)) { pop(s); return; }
+            if (!count_slots(s, q, m)) { pop(s); return; }
             ask(s, f.p, D_SHIFT_FROM);
             if (f.b) opt(s, A_PASS);
-            opt_slots(s, f.p, f.p, M_ANY);
+            opt_slots(s, f.p, q, m);
             f.step = 1; return;
         }
     }
     if (f.step == 1) {
         if (s.choice == A_PASS) { pop(s); return; }
-        f.a = (u8)(s.choice - A_SLOT + 1); f.step = 2;
+        f.a = (u8)(chosen_slot(s) + 1); f.step = 2;
     }
     if (f.step == 2) {
-        if (s.pl[f.p].grid[f.a - 1].inst < 0) { pop(s); return; }
-        ask(s, f.p, D_SHIFT_TO, s.pl[f.p].deck[s.pl[f.p].grid[f.a - 1].inst]);
+        const Slot& g = s.pl[q].grid[f.a - 1];
+        if (g.inst < 0) { pop(s); return; }
+        ask(s, f.p, D_SHIFT_TO, (q == f.p || g.forged || s.pl[q].vis[g.inst]) ? s.pl[q].deck[g.inst] : 0);
         if (f.b) opt(s, A_PASS);
-        for (int i = 0; i < 9; i++) if (adjacent(i, f.a - 1)) opt(s, A_SLOT + i);
+        for (int i = 0; i < 9; i++) if (adjacent(i, f.a - 1)) opt(s, base + i);
         f.step = 3; return;
     }
     if (s.choice != A_PASS) {
-        int to = s.choice - A_SLOT;
-        swap_slots(s, f.p, f.a - 1, to);
-        for (int k = 0; k < s.nen; k++) if (s.en[k].where == W_GRID && s.en[k].def == f.p) {      // an engaged card keeps being engaged
+        int to = chosen_slot(s);
+        swap_slots(s, q, f.a - 1, to);
+        for (int k = 0; k < s.nen; k++) if (s.en[k].where == W_GRID && s.en[k].def == q) {        // an engaged card keeps being engaged
             if (s.en[k].slot == f.a - 1) s.en[k].slot = (u8)to; else if (s.en[k].slot == to) s.en[k].slot = (u8)(f.a - 1);
         }
     }
@@ -516,6 +530,12 @@ static void fr_engage(State& s, Frame& f) {             // p: attacker, a: 0 con
     }
     if (f.step == 7) {
         if (e.gone || s.winner >= 0) { end_engage(s); return; }
+        if (!f.a && f.b == W_GRID && !f.d && ctype(c) == T_OBSTACLE && adj_forged(s, def, e.slot, 97)) {      // Celestial Ball gives adjacent obstacles a confront ability
+            f.d = 1;
+            push(s, F_EFFECT, def, K_CONF, e.slot, 97, f.x);
+            return;
+        }
+        if (!f.a && f.b == W_GRID && s.dv.on && s.dv.end) { end_engage(s); return; }      // an ability ended the delve
         f.step = 9;
         if (!f.a) {                                              // barrier
             int b = barrier_of(s, def, e.slot);
@@ -537,13 +557,16 @@ static void fr_engage(State& s, Frame& f) {             // p: attacker, a: 0 con
         if (e.gone) { end_engage(s); return; }
         bool can = !(ctype(c) == T_MOMENT && f.b != W_ARCH);
         int cost = f.b == W_ARCH ? 0 : presence_of(s, def, f.x, f.b == W_GRID ? e.slot : -1);
-        if (!can || A.shards < cost || !cipher_ok(s, att, c)) { end_engage(s); return; }
+        int ink = f.b == W_ARCH ? count_forged(s, def, 79) : 0;  // Inkoid Redactors: 1 shard and the bottom card of your Network on top
+        cost += ink;
+        if (!can || A.shards < cost || A.nnet < ink || !cipher_ok(s, att, c)) { end_engage(s); return; }
         ask(s, att, D_SCRAP, c); opt(s, A_PASS); opt(s, A_YES);
         f.e = (u8)cost; f.step = 10; return;
     }
     if (f.step == 10) {
         if (s.choice != A_YES) { end_engage(s); return; }
         A.shards -= f.e;
+        if (f.b == W_ARCH) archive_bottom(s, att, count_forged(s, def, 79));
         f.step = 11;
         if (has_cipher(c)) { push(s, F_CIPHER, att, 0, 0, c, 0); return; }
     }
@@ -565,7 +588,7 @@ static void fr_distdisc(State& s, Frame& f) {           // p: discovering player
         u8& n = f.a == W_NET ? D.nnet : f.a == W_COUNCIL ? D.nhand : D.narch;
         i8* z = f.a == W_NET ? D.net : f.a == W_COUNCIL ? D.hand : D.arch;
         if (f.b > 0 && n > 0 && s.winner < 0 && !(s.dv.on && s.dv.end && f.d)) {
-            int idx = f.a == W_NET ? n - 1 : rndn(s, n);
+            int idx = f.a == W_NET ? (f.c ? 0 : n - 1) : rndn(s, n);
             int inst = z[idx];
             rm(z, n, idx);
             D.aside[D.naside++] = (i8)inst;
@@ -576,7 +599,8 @@ static void fr_distdisc(State& s, Frame& f) {           // p: discovering player
         // back where they came from; the Network keeps its order
         while (D.naside > f.e) {
             int inst = D.aside[--D.naside];
-            if (f.a == W_NET) D.net[D.nnet++] = (i8)inst;
+            if (f.a == W_NET && f.c) { for (int i = D.nnet; i > 0; i--) D.net[i] = D.net[i - 1]; D.net[0] = (i8)inst; D.nnet++; }
+            else if (f.a == W_NET) D.net[D.nnet++] = (i8)inst;
             else if (f.a == W_COUNCIL) D.hand[D.nhand++] = (i8)inst;
             else D.arch[D.narch++] = (i8)inst;
         }
@@ -605,7 +629,7 @@ static void fr_breach(State& s, Frame& f) {             // p: attacker
     }
     if (f.step == 4) {
         f.step = 5;
-        push(s, F_DISTDISC, att, d.path == 0 ? W_ARCH : d.path == 1 ? W_COUNCIL : W_NET, d.n);
+        { Frame& dd = push(s, F_DISTDISC, att, d.path == 0 ? W_ARCH : d.path == 1 ? W_COUNCIL : W_NET, d.n); dd.c = d.bot; d.bot = 0; }
         return;
     }
     if (f.step == 5) {
@@ -624,7 +648,7 @@ static void fr_delve(State& s, Frame& f) {              // p: attacker, a: path
         case 0: d = Delve{1, (u8)att, 0, f.a, 0, 0, 0, 0}; f.step = 1; break;
         case 1:
             if (d.end || s.winner >= 0) { f.step = 9; break; }
-            d.redir = 0;
+            d.redir = 0; d.avoid = 0;
             if (++f.e > 30) { f.step = 9; break; }                            // redirect loops
             if (d.row == 3) { f.step = 8; push(s, F_BREACH, att); return; }
             d.appr = 1; f.step = 2;
@@ -635,6 +659,7 @@ static void fr_delve(State& s, Frame& f) {              // p: attacker, a: path
             d.appr = 0;
             if (d.end) { f.step = 9; break; }
             if (d.redir) { f.step = 1; break; }
+            if (d.avoid) { d.avoid = 0; f.step = 5; break; }
             int slot = d.row * 3 + d.path;
             const Slot& g = s.pl[def].grid[slot];
             if (g.inst < 0) { f.step = 5; break; }
@@ -723,7 +748,7 @@ static void fr_refresh(State& s, Frame& f) {
         bool stuck[2];
         for (int p = 0; p < 2; p++) {
             Player& P = s.pl[p];
-            P.actions = 3;
+            P.actions = (u8)(3 + count_forged(s, p, 98));            // Pax Observatory
             gain(s, p, 1);
             if (P.shards > 10) P.shards = 10;
             stuck[p] = !draw1(s, p);
@@ -734,7 +759,8 @@ static void fr_refresh(State& s, Frame& f) {
     while (f.step == 1 || f.step == 2) {
         Player& P = s.pl[f.p];
         if (f.step == 2) { to_archives(s, f.p, chosen_inst(s, f.p, P.hand, P.nhand)); f.step = 1; }
-        if (P.nhand > 5) { ask(s, f.p, D_LIMIT); opt_cards(s, f.p, P.hand, P.nhand); f.step = 2; return; }
+        if (P.nhand > 5 + count_forged(s, f.p, 99)) {      // Hoarder's Array
+            ask(s, f.p, D_LIMIT); opt_cards(s, f.p, P.hand, P.nhand); f.step = 2; return; }
         if (f.c++) break;
         f.p ^= 1;
     }

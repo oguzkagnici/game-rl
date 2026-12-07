@@ -17,7 +17,8 @@ class G:
 
     def __init__(self, d0=0, d1=1, first=0, seed=1, raw=False):
         self.pool = E.Pool(1)
-        self.pool.reset(0, E.DECKS[d0], E.DECKS[d1], first, seed)
+        deck = lambda d: E.DECKS[d] if isinstance(d, int) else d
+        self.pool.reset(0, deck(d0), deck(d1), first, seed)
         if raw:
             return
         self.do("pass"), self.do("pass")
@@ -492,6 +493,171 @@ def test_shift_swaps_with_a_neighbour():
     assert sorted(g.opts()) == ["my front Council", "my middle Archives"]
     g.do("my front Council")
     assert g.me(0)["grid"][FRONT_A]["card"] == 35 and g.me(0)["grid"][FRONT_A]["forged"] == 1 and g.me(0)["grid"][FRONT_C]["card"] == 33
+
+
+def deck(seeker, *cards):
+    """Starter deck 0 with another seeker and some of its cards replaced."""
+    d = E.DECKS[0].copy()
+    d[0] = seeker
+    d[7:7 + len(cards)] = cards
+    return d
+
+
+def test_bubblemap_kiosk_discovers_from_the_bottom():
+    g = G(deck(1, 91), 1)
+    g.put(0, 91, "grid", BACK_A, forged=1)
+    g.put(1, 46, "top")                                              # Transit Station on top of the rival's Network
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Network")
+    g.until("generate heat", 0); g.do("yes")
+    assert g.kind == "reaction" and g.player == 0
+    g.do("use back Archives")
+    assert g.me(0)["grid"][BACK_A]["exhausted"] == 1
+    for _ in range(8):
+        if g.info["winner"] >= 0 or g.kind == "action": break
+        assert g.info["card"] != 46                                  # the top card is never the one discovered
+        g.do("pass")
+    assert g.me(1)["network"] >= 30
+
+
+def test_revoker_squad_avoids_a_card():
+    g = G(deck(1, 85), 1)
+    g.put(0, 85, "grid", BACK_A, forged=1)
+    g.put(0, 33, "archives"); g.put(0, 35, "archives")
+    g.put(1, 46, "grid", FRONT_C, forged=1)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    g.until("instant window", 0)
+    g.do("use back Archives"); g.do(g.opts()[0])
+    g.until("continue the delve", 0)                                 # no barrier was asked for
+    assert g.me(0)["shards"] == 5 and len(g.me(0)["scrap"]) == 2 and g.me(0)["archives"] == []
+
+
+def test_terminus_dispatcher_ends_a_delve():
+    g = G(0, deck(3, 86))
+    g.put(1, 86, "grid", BACK_A, forged=1)
+    g.put(1, 33, "grid", FRONT_C, forged=1)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    assert g.kind == "instant window" and g.player == 1
+    g.do("use back Archives")
+    g.until("action", 1)
+    assert g.me(1)["grid"][BACK_A] is None and len(g.me(1)["archives"]) == 1 and g.me(0)["shards"] == 5
+
+
+def test_compliance_officer_splits_the_council():
+    g = G(0, deck(3, 41))
+    g.put(1, 41, "grid", FRONT_C, forged=1)
+    g.put(0, 33, "council"); g.put(0, 35, "council"); g.put(0, 38, "council")
+    g.set(0, shards=10)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    g.until("choose from your Council", 0)
+    g.do("Barbican Gate"); g.do("pass")                              # one pile: Barbican Gate; the other: two cards
+    assert g.kind == "option" and g.player == 1
+    g.do("yes")                                                      # looks at the single card, which is archived
+    g.until("pay the barrier", 0)
+    assert g.me(0)["archives"] == [33] and sorted(g.me(0)["council"]) == [35, 38]
+
+
+def test_celestial_ball_guards_adjacent_obstacles():
+    g = G(0, deck(3, 97))
+    g.put(1, 97, "grid", MID_C, forged=1)
+    g.put(1, 33, "grid", FRONT_C, forged=1)                          # Barbican Gate, an obstacle
+    g.set(0, shards=10)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    g.until("action", 1)                                             # Barbican Gate gives its owner 2; with nothing to exhaust in
+                                                                     # the front row (a forced choice) the delve ends at once
+    assert g.me(0)["shards"] == 10 and g.me(1)["grid"][FRONT_C] is not None and g.me(1)["shards"] == 7
+
+
+def test_pax_observatory_gives_an_action():
+    g = G(deck(1, 98), 1)
+    g.put(0, 98, "grid", BACK_A, forged=1)
+    g.do("pass")
+    for k in range(6):
+        g.until("action"); g.do("gain a shard")
+    g.until("action")
+    assert g.me(0)["actions"] + g.me(1)["actions"] == 7
+
+
+def test_inkoid_redactors_tax_the_archives():
+    g = G(0, deck(3, 79))
+    g.put(1, 79, "grid", BACK_N, forged=1)
+    g.put(1, 33, "archives")
+    g.set(0, shards=10)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Archives")
+    g.until("generate heat", 0); g.do("yes")
+    g.until("pay the scrap cost", 0); g.do("yes")
+    assert g.me(0)["shards"] == 10 - 1 - 1 and len(g.me(0)["archives"]) == 1 and g.me(1)["scrap"] == [33]
+
+
+def test_emperor_drejj_shifts_after_a_forge():
+    g = G(deck(1, 64), 1)
+    g.put(0, 64, "grid", BACK_A, forged=1)
+    g.put(0, 33, "grid", FRONT_N)
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
+    g.do("forge front Network", by=0)
+    assert g.kind == "reaction" and g.player == 0
+    g.do("use back Archives"); g.do("my middle Archives")
+    assert g.me(0)["grid"][MID_A]["card"] == 64 and g.me(0)["grid"][BACK_A] is None
+
+
+def test_the_prime_assembly_stages_the_top_card():
+    g = G(deck(1, 87), 1)
+    g.put(0, 87, "grid", BACK_A, forged=1)
+    g.put(0, 33, "top")
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
+    g.do("use back Archives", by=0)
+    assert g.kind == "option" and g.info["card"] == 33
+    g.do("yes"); g.do("my front Council")
+    assert g.me(0)["grid"][FRONT_C]["card"] == 33
+
+
+def test_marwa_steals_when_passing():
+    g = G(deck(7), 1)
+    g.put(1, 46, "grid", FRONT_C, forged=1)
+    g.set(0, shards=4); g.set(1, shards=6)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    g.until("pay the barrier", 0); g.do("yes")                       # Transit Station: barrier 1 in the front row
+    g.until("reaction", 0)
+    g.do("use seeker")
+    assert g.me(0)["shards"] == 4 - 1 + 1 and g.me(1)["shards"] == 5
+
+
+def test_mass_production():
+    g = G(deck(1, 140), 1)
+    g.put(0, 140, "council")
+    for sl in (FRONT_A, FRONT_C, FRONT_N):
+        g.put(0, (33, 35, 38)[sl], "grid", sl)
+    g.do("pass"); g.until("action", 0); g.do("gain a shard"); g.until("action", 1); g.do("gain a shard")
+    g.do("Mass Production", by=0)
+    g.do(g.opts()[0]); g.do(g.opts()[0])                             # the third is forced
+    assert g.me(0)["shards"] == 6 + 3 and all(g.me(0)["grid"][sl]["exhausted"] for sl in (FRONT_A, FRONT_C, FRONT_N))
+
+
+def test_canal_network_shifts_a_rival_card():
+    g = G(0, deck(3, 60))
+    g.put(1, 60, "grid", FRONT_C, forged=1)
+    g.put(0, 33, "grid", FRONT_A)
+    g.set(0, shards=10)
+    g.do("pass"); g.until("action", 0)
+    g.do("delve Council")
+    g.until("shift: where to", 1)                                    # the only unforged card is the rival's
+    g.do("their middle Archives")
+    assert g.me(0)["grid"][MID_A]["card"] == 33 and g.me(0)["grid"][FRONT_A] is None
+
+
+def test_random_games_with_the_whole_set():
+    import numpy as np
+    rng = np.random.default_rng(5)
+    decks = E.ALL_DECKS + [E.random_deck(rng) for _ in range(200)]
+    assert len({int(c) for d in decks for c in d}) == 164
+    r = E.fuzz(4000, seed=9, decks=decks, redeal=6)
+    assert r["bugs"] == 0 and r["games"] == 4000
 
 
 def test_random_games_keep_every_card_in_one_place():

@@ -19,6 +19,9 @@ def play_match(a, b, games, seed=0, decks=None):
     seat, da, db = [0] * games, [0] * games, [0] * games       # seat: the player number of a
     for g in range(games):
         seat[g], da[g], db[g] = g % 2, (g // 2) % nd, (g // (2 * nd)) % nd
+        if nd > 4:                                             # many decks: a random pairing, played once from each seat
+            if g % 2 == 0: pair = (int(rng.integers(nd)), int(rng.integers(nd)))
+            da[g], db[g] = pair if g % 2 == 0 else pair[::-1]
         d = (decks[da[g]], decks[db[g]]) if seat[g] == 0 else (decks[db[g]], decks[da[g]])
         pool.reset(g, d[0], d[1], (g // (2 * nd * nd)) % 2 if games > 2 * nd * nd else int(rng.integers(2)), seed * 7919 + g + 1)
     alive, res = list(range(games)), [0, 0, 0]

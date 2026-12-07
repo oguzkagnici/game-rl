@@ -78,6 +78,39 @@ def deck_array(deck):
 
 
 DECKS = [deck_array(d) for d in STARTERS]
+# Decks published on Aidalon Online (tournament lists and popular community decks), fetched 2026-12-07.
+COMMUNITY = json.load(open(os.path.join(_dir, "..", "data", "community.json")))
+COMMUNITY_DECKS = [deck_array(d) for d in COMMUNITY]
+ALL_DECKS = DECKS + COMMUNITY_DECKS
+
+
+def random_deck(rng):
+    """A legal constructed deck: a seeker, six different agents, 30 other cards (at most two of each); a card
+    with k affiliation pips needs k agents of its affiliation."""
+    by = lambda t: [n for n, c in CARDS.items() if c["type"] == t]
+    # mostly one or two affiliations, as people build
+    affs = sorted({c["affiliation"] for c in CARDS.values()})
+    main, second = rng.choice(affs, 2, replace=False)
+    k = int(rng.choice([6, 5, 4, 3]))
+    pick = lambda aff, n: [int(x) for x in rng.choice([a for a in by("Agent") if CARDS[a]["affiliation"] == aff], n, replace=False)]
+    agents = pick(main, k) + (pick(second, 6 - k) if k < 6 else [])
+    count = {}
+    for a in agents:
+        count[CARDS[a]["affiliation"]] = count.get(CARDS[a]["affiliation"], 0) + 1
+    ok = lambda n: count.get(CARDS[n]["affiliation"], 0) >= int(CARDS[n]["access_icons"])
+    seeker = int(rng.choice([n for n in by("Seeker") if ok(n)]))
+    pool = [n for t in ("Obstacle", "Source", "Moment") for n in by(t) if ok(n)] * 2
+    return np.array([seeker] + agents + [int(x) for x in rng.choice(pool, 30, replace=False)], np.uint8)
+
+
+def sample_deck(rng):
+    """For self-play: (deck, group) with group 0 starter, 1 community, 2 random."""
+    r = rng.random()
+    if r < 0.15:
+        return DECKS[int(rng.integers(len(DECKS)))], 0
+    if r < 0.75:
+        return COMMUNITY_DECKS[int(rng.integers(len(COMMUNITY_DECKS)))], 1
+    return random_deck(rng), 2
 
 
 def action_str(a):
