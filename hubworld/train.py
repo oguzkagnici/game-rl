@@ -233,7 +233,8 @@ def main():
         net, ck = M.HubNet(cfg.dim, cfg.blocks), None
     opt = torch.optim.AdamW(net.parameters(), lr=cfg.lr, weight_decay=1e-4)
     if ck:
-        opt.load_state_dict(ck["opt"])
+        if "opt" in ck:
+            opt.load_state_dict(ck["opt"])
         for g in opt.param_groups:               # the command line decides the learning rate
             g["lr"] = cfg.lr
     evaluator = M.NetEvaluator(net)
