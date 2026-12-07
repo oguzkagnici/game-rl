@@ -24,7 +24,7 @@ def about(run, spec):
     if not recs:
         return f"Round {spec['iteration']} of self-play training."
     return (f"A network taught only by playing itself, for {recs[-1]['hours']:.1f} hours on 4 CPU cores: {spec['iteration']} rounds, "
-            f"about {round(sum(r['games'] for r in recs), -2):,} games with the four starter decks. It has not been measured against people.")
+            f"about {round(sum(r['games'] for r in recs), -2):,} games, the last part of them with the whole set (starter, tournament and community decks). It has not been measured against people.")
 
 
 def main(ckpt):

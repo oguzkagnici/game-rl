@@ -1,4 +1,4 @@
-"""Fetch the card images for the starter decks and shrink them for the page.
+"""Fetch the card images of the set and shrink them for the page.
 
     python web/fetch_art.py cards_api.json [raw_dir]
 
@@ -41,7 +41,7 @@ def main(api, raw):
     os.makedirs(raw, exist_ok=True)
     os.makedirs(f"{HERE}/art", exist_ok=True)
     url = {c["id"]: c["image_url"] for c in json.load(open(api))["cards"] if c.get("image_url")}
-    for n in sorted({int(c) for d in DECKS for c in d}):
+    for n in sorted(CARDS):
         cid = CARDS[n]["id"]
         shrink(get(url[cid], f"{raw}/{cid}.png"), f"{HERE}/art/{n}.webp")
     shrink(get("https://aidalononline.com/assets/card-back.webp", f"{raw}/back.webp"), f"{HERE}/art/back.webp")

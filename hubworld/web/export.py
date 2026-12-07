@@ -10,7 +10,7 @@ import torch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from hub import model as M
-from hub.engine import CARDS, DECKS, NC, NX, NXP, NZ, PLAIN, STARTERS
+from hub.engine import ALL_DECKS, CARDS, COMMUNITY, DECKS, NC, NX, NXP, NZ, PLAIN, STARTERS
 
 
 def export_net(ckpt):
@@ -37,11 +37,11 @@ def export_net(ckpt):
 
 
 def export_cards():
-    used = sorted({int(c) for d in DECKS for c in d})
+    used = sorted(CARDS)
     cards = {}
     for n in used:
         c = CARDS[n]
         cards[n] = {"name": c["name"], "sub": c["subtitle"], "type": c["type"], "side": c["affiliation"], "cost": c["cost"],
                     "barrier": c["barrier"], "scrap": c["presence"], "shard": c["collect_shard"], "draw": c["collect_draw"],
                     "cipher": c["cipher"], "text": c["text"], "traits": c["traits"]}
-    return {"cards": cards, "decks": [{"name": s["name"], "list": [int(x) for x in d]} for s, d in zip(STARTERS, DECKS)]}
+    return {"cards": cards, "decks": [{"name": s["name"], "list": [int(x) for x in d]} for s, d in zip(STARTERS + COMMUNITY, ALL_DECKS)]}
