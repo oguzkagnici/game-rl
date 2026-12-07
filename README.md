@@ -8,7 +8,7 @@ folder with a rules engine in C++, a training loop in PyTorch, tests, logs and t
 | [`dara/`](dara/README.md) | [Dara](https://en.wikipedia.org/wiki/Dara_(game)), 5×6 three-in-a-row game | Finished: 3 hours of training | 12–0 against the arcadiagames.io bot; 15 wins, 0 losses in 20 games against Daka Dara's AI |
 | [`toy-battle/`](toy-battle/README.md) | [Toy Battle](https://www.rprod.com/en/games/toy-battle), all 8 terrains with one network | Finished: 6.3 hours of training | 98–100% against the scripted bot and hand-written search; 65% against its own checkpoint from 4 hours earlier |
 | [`splendor-duel/`](splendor-duel/README.md) | Splendor Duel | Finished: 14.1 hours of training | 99-100% against the scripted bot; round 1014 scores 59% against round 922 and round 922 scores 73% against round 737 |
-| [`hubworld/`](hubworld/README.md) | Hubworld: Aidalon (four starter decks) | 11.2 hours in four stages; current model is round 615, whose value sees the whole dealt position | Round 270 scores 57% against round 145 and 65% against round 80; round 515 scores 72% against round 410 and round 615 is slightly ahead of that; which scored 53.5% against round 270; not measured against people |
+| [`hubworld/`](hubworld/README.md) | Hubworld: Aidalon (four starter decks) | 11.2 hours in four stages; current model is round 615, whose value sees the whole dealt position | Round 270 scores 57% against round 145 and 65% against round 80; round 410 scores 53.5% against round 270, round 515 scores 72% against round 410, and round 615 is slightly ahead of that; not measured against people |
 | [`quoridor/`](quoridor/README.md) | Quoridor | Engine and training loop only, never trained | none |
 
 ## The approach
