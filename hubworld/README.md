@@ -77,7 +77,9 @@ remaining cards are also played. After 1.9 hours (to round 705), against round 6
 | Tournament and community decks | 81% for round 705 (207-49) | 79-17 over 96 games |
 | Starter decks | 52% (133-123) | 38-26 over 64 games |
 
-So the new cards are learned without losing the starter decks. The page uses the round 705 model.
+So the new cards are learned without losing the starter decks. A second 1.9 hours (to round 815) gave
+60.5% against round 705 on first choices (155-101, all decks) and 64-64 with search (128 games). The page
+uses the round 815 model.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
