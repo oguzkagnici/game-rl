@@ -159,8 +159,8 @@ Self-play games take about 10 rounds and 490 choices.
 - A mulligan is chosen card by card.
 - A game is a draw after 40 rounds, or if both Networks run out at the same refresh.
 - Compliance Officer: the engaging player builds one pile card by card; the rest is the other pile.
-- Sweeping Scavenger's cipher takes the first card of the highest cost; its other cipher shows three cards
-  picked automatically. Public Appearance shows an agent picked automatically.
+- Sweeping Scavenger's cipher takes the first card of the highest cost. SRS Recursive Services' cipher
+  shows three cards picked automatically, and Public Appearance an agent picked automatically.
 - Forced Liquidation is played in the approach window.
 - The Prime Assembly sets the card it looked at aside until the choice is made.
 
