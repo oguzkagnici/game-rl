@@ -4,7 +4,8 @@ A rules engine for the two-player card game *Hubworld: Aidalon* (Earthborne Game
 self-play bot. Unlike the other games in this repository the two sides are not symmetric: each player
 brings their own 37-card deck.
 
-**Status: a first model plays the four starter decks (88 different cards); training continues.**
+**Status: all 164 cards of the set are implemented, and one model plays the four starter decks and 20
+tournament and community decks; training continues.**
 `web/` builds a page to play against it.
 
 ## Results so far
@@ -64,6 +65,20 @@ alternative, gives it only 31% of the visits, and the side making it is ahead (a
 36 of the 43 achieved nothing. The search has no reason to prefer a useful action when it thinks all
 options are about equal.
 
+**The whole set (`runs/full`).** The other 76 cards were added to the engine, and training went on from
+the round 615 weights (`--init`): the network has one table row per card, so everything learned about the
+88 starter cards is kept and only the rows of the new cards start empty. Each self-play game draws both
+decks from a mix: 60% the 20 tournament and community decks published on Aidalon Online
+(`data/community.json`; 141 of the 164 cards), 15% the starter decks, 25% random legal decks so that the
+remaining cards are also played. After 1.9 hours (to round 705), against round 615:
+
+| Decks | Network's first choice, 256 games | Both with search (1 deal x 250) |
+|---|---|---|
+| Tournament and community decks | 81% for round 705 (207-49) | 79-17 over 96 games |
+| Starter decks | 52% (133-123) | 38-26 over 64 games |
+
+So the new cards are learned without losing the starter decks. The page uses the round 705 model.
+
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
 
@@ -85,9 +100,9 @@ the choices (the rest get 10 simulations and are not used as policy targets).
 
 | Path | What |
 |---|---|
-| `data/cards.json`, `data/starters.json` | Card data and the four starter decks (text only) |
+| `data/cards.json`, `data/starters.json`, `data/community.json` | Card data, the four starter decks and 20 tournament and community decks (text only) |
 | `hub/core.h` | Game state, turn structure, delves, reaction windows |
-| `hub/effects.h` | The abilities of the 88 cards |
+| `hub/effects.h` | The abilities of the 164 cards |
 | `hub/cards_gen.h` | Card numbers generated from `data/cards.json` by `hub/gen_cards.py` |
 | `hub/native.cpp` | C interface, a consistency check and a random-game fuzzer |
 | `hub/search.h` | What a player sees (network inputs), re-dealing hidden cards, tree search |
@@ -95,14 +110,14 @@ the choices (the rest get 10 simulations and are not used as policy targets).
 | `hub/model.py` | Policy/value network |
 | `hub/arena.py` | Matches between players (network, search without a network, random) |
 | `train.py` | Self-play training |
-| `tests/test_engine.py` | 34 rule and card checks |
+| `tests/test_engine.py` | 47 rule and card checks |
 | `web/` | WebAssembly build of the engine and the page (`python web/build.py` writes `web/dist/`) |
 
 The core uses no standard library, so the same code also compiles to WebAssembly for a browser page.
 
 ```bash
 python tests/test_engine.py
-python train.py --hours 6        # resumes from runs/main
+python train.py --run runs/full --oracle --hours 2        # resumes from runs/full
 ```
 
 ## How the bot works
@@ -119,6 +134,8 @@ python train.py --hours 6        # resumes from runs/main
   also predicts the final difference in secured agents; search uses 0.75 x win + 0.25 x margin.
 - **Training.** Each self-play game draws both decks and the first player at random, so one network plays
   every deck against every deck.
+- **New cards.** A new card needs its rules in the engine and one more table row; training then continues
+  from the existing weights. Only a new kind of question to the player needs new inputs or outputs.
 
 ## How the game is run
 
@@ -141,13 +158,18 @@ Self-play games take about 10 rounds and 490 choices.
 - Dodge can only be played by the engaging player; Proper Procedures only by the defender.
 - A mulligan is chosen card by card.
 - A game is a draw after 40 rounds, or if both Networks run out at the same refresh.
+- Compliance Officer: the engaging player builds one pile card by card; the rest is the other pile.
+- Sweeping Scavenger's cipher takes the first card of the highest cost; its other cipher shows three cards
+  picked automatically. Public Appearance shows an agent picked automatically.
+- Forced Liquidation is played in the approach window.
+- The Prime Assembly sets the card it looked at aside until the choice is made.
 
 ## Sources
 
-Rules: the official rulebook (Earthborne Games). Card data and starter decklists: Aidalon Online
+Rules: the official rulebook (Earthborne Games). Card data, starter decklists and the tournament and community decks: Aidalon Online
 (aidalononline.com), used with the permission its owner gave.
 
 Card images are not in this repository. `python web/fetch_art.py cards_api.json` fetches the images of the
-starter-deck cards into `web/art/` (git-ignored), and `web/build.py` then embeds them in the page; without
+cards into `web/art/` (git-ignored), and `web/build.py` then embeds them in the page; without
 them the page is text only. The artwork belongs to Earthborne Games and the illustrators and may only be
 used with permission.
