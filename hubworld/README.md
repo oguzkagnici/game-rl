@@ -90,7 +90,7 @@ Since then half of the value target is the search's own estimate over the follow
 lambda-return, 0.985 per choice) instead of the bare result. After 1.9 hours (to round 910), against
 round 815: 56% on first choices (144-111-1) and 74-54 with search (128 games). There was no control run
 with the old target, and the reported behaviours did not change (Network delves achieving nothing: 54%;
-barriers declined: 31%). The page uses the round 910 model.
+barriers declined: 31%). The page used the round 910 model until round 1167 below.
 
 **Value inputs per grid slot (`--slots`, `runs/slots`).** The value had each slot's barrier and costs but not
 the kind of card in it. Given the true kind (agent, obstacle, source), face-down flag, barrier and costs per
@@ -99,9 +99,21 @@ search (128 games) against round 910, and the reported behaviours unchanged. No 
 
 **Actor-critic without search (`ppo.py`, `runs/ppo`).** Since neither better targets nor better inputs for
 the value changed how the model plays, the next attempt changes the method: the policy plays whole games by
-itself (about 30,000 an hour instead of 8,500), and choices are reinforced by how the game went on compared
+itself (about 40,000 an hour instead of 8,500), and choices are reinforced by how the game went on compared
 with the value's expectation (PPO with a critic that sees the hidden cards), with 30% of the games against
-earlier snapshots. Results pending.
+earlier snapshots. Trained 1.9 hours from round 1000 (to round 1167, about 77,000 games):
+
+| Round 1167 against round 910 | Result |
+|---|---|
+| First choices, 256 games, all decks | 76% (195-61) |
+| Both with search (1 deal x 250), 128 games | 77% (98-30) |
+
+Behaviour in 48 self-play games with search (round 815 / 910 / 1000 figures in brackets): Network delves
+that achieve nothing 37% (43-57%); affordable barrier declined 17% (31-38%); defender uses an available
+ability or card in 3% of windows (3-8%, unchanged). The policy's entropy fell from 0.95 to 0.37 over the
+block and was still falling, so it is narrowing; whether that is skill or over-commitment to lines that
+beat its own past selves is not known, and it has not been measured against people. The page uses the
+round 1167 model.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.

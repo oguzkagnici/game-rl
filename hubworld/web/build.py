@@ -17,14 +17,18 @@ sys.path.insert(0, ROOT)
 from web.export import export_cards, export_net
 
 
-def about(run, spec):
+def about(run, spec, base=None):
     path = f"{run}/log.jsonl"
     recs = [json.loads(l) for l in open(path)] if os.path.exists(path) else []
     recs = [r for r in recs if r["iter"] <= spec["iteration"]]
     if not recs:
         return f"Round {spec['iteration']} of self-play training."
+    games = sum(r['games'] for r in recs)
+    first = recs[0]["iter"]
+    if first > 1 and base and os.path.exists(f"{base}/log.jsonl"):      # a run that continued another run's rounds
+        games += sum(r["games"] for r in map(json.loads, open(f"{base}/log.jsonl")) if r["iter"] < first)
     return (f"A network taught only by playing itself, for {recs[-1]['hours']:.1f} hours on 4 CPU cores: {spec['iteration']} rounds, "
-            f"about {round(sum(r['games'] for r in recs), -2):,} games, the last part of them with the whole set (starter, tournament and community decks). It has not been measured against people.")
+            f"about {round(games, -2):,} games, with the whole set (starter, tournament and community decks). It has not been measured against people.")
 
 
 def main(ckpt):
@@ -33,7 +37,7 @@ def main(ckpt):
     subprocess.check_call(["clang++", "--target=wasm32", "-O2", "-nostdlib", "-fno-exceptions", "-fno-rtti", "-w",
                            "-Wl,--no-entry", "-Wl,--export-dynamic", "-o", wasm, f"{HERE}/wasm.cpp"])
     spec = export_net(ckpt)
-    data = {**export_cards(), "about": about(os.path.dirname(ckpt), spec), "net": spec,
+    data = {**export_cards(), "about": about(os.path.dirname(ckpt), spec, next((a[7:] for a in sys.argv if a.startswith("--base=")), None)), "net": spec,
             "wasm": base64.b64encode(open(wasm, "rb").read()).decode()}
     art = f"{HERE}/art"                                         # card images, if fetched (web/fetch_art.py); text only otherwise
     if os.path.isdir(art) and "--no-art" not in sys.argv:
