@@ -92,6 +92,17 @@ round 815: 56% on first choices (144-111-1) and 74-54 with search (128 games). T
 with the old target, and the reported behaviours did not change (Network delves achieving nothing: 54%;
 barriers declined: 31%). The page uses the round 910 model.
 
+**Value inputs per grid slot (`--slots`, `runs/slots`).** The value had each slot's barrier and costs but not
+the kind of card in it. Given the true kind (agent, obstacle, source), face-down flag, barrier and costs per
+slot, and trained 1.9 hours from round 910 (to round 1000): 51% on first choices (130-126) and 66-62 with
+search (128 games) against round 910, and the reported behaviours unchanged. No gain.
+
+**Actor-critic without search (`ppo.py`, `runs/ppo`).** Since neither better targets nor better inputs for
+the value changed how the model plays, the next attempt changes the method: the policy plays whole games by
+itself (about 30,000 an hour instead of 8,500), and choices are reinforced by how the game went on compared
+with the value's expectation (PPO with a critic that sees the hidden cards), with 30% of the games against
+earlier snapshots. Results pending.
+
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
 
