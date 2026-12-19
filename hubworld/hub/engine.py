@@ -46,7 +46,9 @@ NA, NC, STATE_BYTES, NKINDS = (int(x) for x in _sz[:4])
 _lib.hw_search_sizes(_sz)
 NX, XK = int(_sz[0]), int(_sz[1])          # size of the input table, (index, value) pairs per position
 _xk, _xg, _xw, _xp, _xps, _xpg, _xgs = (int(x) for x in _sz[2:9])
-NXP, NZ = int(_sz[11]), int(_sz[12])     # inputs below NXP are what the player sees; from there, NZ zones of true card positions
+NXP, NZ = int(_sz[11]), int(_sz[12])
+X_SLOT, NSLOT = int(_sz[13]), int(_sz[14])   # value only: per grid slot, the kind of card really there and its barrier and costs
+#     # inputs below NXP are what the player sees; from there, NZ zones of true card positions
 # Inputs that say nothing about which cards are where: what is asked, the delve, each player's counters and,
 # per grid slot, forged / exhausted / cache / known / barrier / scrap cost / cost.
 PLAIN = (list(range(_xk, _xk + NKINDS)) + list(range(_xg, _xg + 24)) + list(range(_xw, _xw + 4))

@@ -10,7 +10,7 @@ import torch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from hub import model as M
-from hub.engine import ALL_DECKS, CARDS, COMMUNITY, DECKS, NC, NX, NXP, NZ, PLAIN, STARTERS
+from hub.engine import ALL_DECKS, CARDS, COMMUNITY, DECKS, NC, NSLOT, NX, NXP, NZ, PLAIN, STARTERS, X_SLOT
 
 
 def export_net(ckpt):
@@ -32,7 +32,7 @@ def export_net(ckpt):
             parts.append(net.vtable.reshape(-1))
         data = torch.cat(parts).numpy().astype("<f2")
     return {"dim": net.dim, "blocks": net.n_blocks, "iteration": ck.get("iteration", 0), "hours": round(ck.get("elapsed", 0) / 3600, 1),
-            "rows": rows.tolist(), "nxp": NXP, "nz": NZ if net.oracle else 0, "zd": M.ZD, "plain": list(PLAIN), "v": [net.v1.out_features, net.v2.out_features],
+            "rows": rows.tolist(), "nxp": NXP, "xslot": X_SLOT, "nslot": NSLOT if net.slots else 0, "nz": NZ if net.oracle else 0, "zd": M.ZD, "plain": list(PLAIN), "v": [net.v1.out_features, net.v2.out_features],
             "data": base64.b64encode(data.tobytes()).decode()}
 
 

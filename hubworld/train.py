@@ -229,6 +229,7 @@ def main():
     ap.add_argument("--oracle", action="store_true", help="the value also gets the cards the player cannot see (new runs only)")
     ap.add_argument("--td-lambda", type=float, default=0.985, help="weight kept per choice when looking ahead for the value target")
     ap.add_argument("--td-mix", type=float, default=0.0, help="share of the value target taken from later search values (0: the result only)")
+    ap.add_argument("--slots", action="store_true", help="the value also gets the true kind, barrier and costs of the card in each grid slot (new runs only)")
     ap.add_argument("--init", default="", help="checkpoint to start a new run from")
     ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--eval-games", type=int, default=64)
@@ -248,7 +249,7 @@ def main():
             replay.load(buf_path)
         print(f"resumed at iteration {it}, {replay.size} positions in replay", flush=True)
     else:
-        net, ck = M.HubNet(cfg.dim, cfg.blocks, cfg.oracle), None
+        net, ck = M.HubNet(cfg.dim, cfg.blocks, cfg.oracle, cfg.slots), None
         if cfg.init:                             # start from another run's weights; inputs the old value did not have start at zero
             old, ock = M.load(cfg.init)
             it, elapsed = ock["iteration"], ock["elapsed"]

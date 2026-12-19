@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from .engine import NA, NC, NX, NXP, NZ, PLAIN
+from .engine import NA, NC, NX, NXP, NZ, NSLOT, PLAIN, X_SLOT
 
 ZD = 8          # numbers per card and zone that the value gets about the true deal
 
@@ -23,9 +23,9 @@ class Block(nn.Module):
 
 
 class HubNet(nn.Module):
-    def __init__(self, dim=384, blocks=4, oracle=False):
+    def __init__(self, dim=384, blocks=4, oracle=False, slots=False):
         super().__init__()
-        self.dim, self.n_blocks, self.oracle = dim, blocks, oracle
+        self.dim, self.n_blocks, self.oracle, self.slots = dim, blocks, oracle, slots
         self.table = nn.EmbeddingBag(NXP, dim, mode="sum", padding_idx=0)
         nn.init.normal_(self.table.weight, std=0.1)
         self.bias = nn.Parameter(torch.zeros(dim))
@@ -43,6 +43,11 @@ class HubNet(nn.Module):
             # ZD numbers per zone so that it cannot simply recognise the game.  The policy never sees these.
             self.vtable = nn.Parameter(torch.randn(NZ, NC, ZD) * 0.05)
             nv += NZ * ZD
+        if slots:                                # the true kind, barrier and costs of the card in each grid slot
+            ss = torch.zeros(NX, NSLOT)
+            ss[X_SLOT + torch.arange(NSLOT), torch.arange(NSLOT)] = 1.0
+            self.register_buffer("ssel", ss, persistent=False)
+            nv += NSLOT
         self.v1, self.v2, self.v3 = nn.Linear(nv, 192), nn.Linear(192, 96), nn.Linear(96, 2)   # who wins; margin in agents / 3
 
     def forward(self, idx, val):
@@ -53,8 +58,10 @@ class HubNet(nn.Module):
         plain = F.embedding_bag(idx, self.sel, per_sample_weights=val, mode="sum", padding_idx=0)
         if self.oracle:
             w = torch.zeros(NX, NZ, ZD, dtype=val.dtype, device=val.device)
-            w[NXP:].view(NZ, NC, NZ, ZD)[torch.arange(NZ), :, torch.arange(NZ)] = self.vtable
+            w[NXP:X_SLOT].view(NZ, NC, NZ, ZD)[torch.arange(NZ), :, torch.arange(NZ)] = self.vtable
             plain = torch.cat([plain, F.embedding_bag(idx, w.view(NX, NZ * ZD), per_sample_weights=val, mode="sum", padding_idx=0)], 1)
+        if self.slots:
+            plain = torch.cat([plain, F.embedding_bag(idx, self.ssel, per_sample_weights=val, mode="sum", padding_idx=0)], 1)
         out = torch.tanh(self.v3(F.gelu(self.v2(F.gelu(self.v1(plain))))))
         return self.policy(x), out[:, 0], out[:, 1]
 
@@ -74,12 +81,12 @@ class NetEvaluator:
 
 
 def save(net, path, **extra):
-    torch.save({"dim": net.dim, "blocks": net.n_blocks, "oracle": net.oracle, "state": net.state_dict(), **extra}, path)
+    torch.save({"dim": net.dim, "blocks": net.n_blocks, "oracle": net.oracle, "slots": net.slots, "state": net.state_dict(), **extra}, path)
 
 
 def load(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
-    net = HubNet(ck["dim"], ck["blocks"], ck.get("oracle", False))
+    net = HubNet(ck["dim"], ck["blocks"], ck.get("oracle", False), ck.get("slots", False))
     net.load_state_dict(ck["state"])
     net.eval()
     return net, ck

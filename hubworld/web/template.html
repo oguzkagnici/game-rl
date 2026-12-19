@@ -160,7 +160,7 @@ function loadNet(spec) {
     w[i] = s * (e === 0 ? f * 5.960464477539063e-8 : e === 31 ? Infinity : (1 + f / 1024) * Math.pow(2, e - 15));
   }
   let o = 0; const take = (n) => { const a = w.subarray(o, o + n); o += n; return a; };
-  const d = spec.dim, n = { d, rowOff: new Int32Array(NX).fill(-1), plainPos: new Int32Array(NX).fill(-1), np: spec.plain.length + spec.nz * spec.zd, np0: spec.plain.length, nxp: spec.nxp, nz: spec.nz, zd: spec.zd, blocks: [] };
+  const d = spec.dim, n = { d, rowOff: new Int32Array(NX).fill(-1), plainPos: new Int32Array(NX).fill(-1), np: spec.plain.length + spec.nz * spec.zd + (spec.nslot || 0), xslot: spec.xslot || 1e9, nslot: spec.nslot || 0, np0: spec.plain.length, nxp: spec.nxp, nz: spec.nz, zd: spec.zd, blocks: [] };
   spec.rows.forEach((r, k) => { n.rowOff[r] = k * d; });
   spec.plain.forEach((r, k) => { n.plainPos[r] = k; });
   n.table = take(spec.rows.length * d); n.bias = take(d);
@@ -185,6 +185,7 @@ function evaluate() {
   for (let k = 0; k < XK; k++) {
     const i = idx[k]; if (!i) continue;
     const v = val[k];
+    if (i >= n.xslot) { if (n.nslot) n.p[n.np0 + n.nz * n.zd + i - n.xslot] += v; continue; }
     if (i >= n.nxp) {
       if (n.nz) { const z = Math.floor((i - n.nxp) / NC), src = (i - n.nxp) * n.zd, dst = n.np0 + z * n.zd; for (let j = 0; j < n.zd; j++) n.p[dst + j] += v * n.vt[src + j]; }
       continue;

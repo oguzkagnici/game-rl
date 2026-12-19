@@ -22,8 +22,11 @@ enum {
     // position is one complete deal, so the judgement of who is winning can use all of it (as in perfect-information
     // distillation); the policy has to play from what the player sees.
     Z_MHAND = 0, Z_MUP, Z_MDOWN, Z_MARCH, Z_MTOP, Z_OHAND, Z_OUP, Z_ODOWN, Z_OARCH, Z_OTOP, NZ,
-    NX = NXP + NZ * NC,
-    XK = 320                            // pairs per position
+    // and, per grid slot of both players, what kind of card really lies there and what it costs to pass and to
+    // scrap (no card names: the value should judge a guarded agent the same whichever agent it is)
+    X_SLOT = NXP + NZ * NC, XS = 8,
+    NX = X_SLOT + 18 * XS,
+    XK = 448                            // pairs per position
 };
 
 static int g_forget_arch = 0;           // for comparison only: treat cards seen in the rival's Archives and Network as unknown (the behaviour before the fix)
@@ -102,6 +105,18 @@ static void features(const State& s, u16* idx, float* val) {
         for (int i = 0; i < 4 && i < P.nnet; i++) zone[z0 + 4][P.deck[P.net[P.nnet - 1 - i]]] += 0.5f - 0.1f * i;      // the next cards to be drawn
     }
     for (int z = 0; z < NZ; z++) for (int c = 1; c < NC; c++) if (zone[z][c] != 0) fput(f, NXP + z * NC + c, zone[z][c]);
+    for (int k = 0; k < 2; k++) {
+        int p = k ? 1 - me : me;
+        const Player& P = s.pl[p];
+        for (int i = 0; i < 9; i++) {
+            const Slot& sl = P.grid[i];
+            if (sl.inst < 0) continue;
+            int q = X_SLOT + (k * 9 + i) * XS, t = ctype(P.deck[sl.inst]);
+            fput(f, q + 0, t == T_AGENT); fput(f, q + 1, t == T_OBSTACLE); fput(f, q + 2, t == T_SOURCE); fput(f, q + 3, !sl.forged);
+            fput(f, q + 4, barrier_of(s, p, i) / 5.0f); fput(f, q + 5, presence_of(s, p, sl.inst, i) / 6.0f); fput(f, q + 6, cost_of(s, p, i) / 5.0f);
+            fput(f, q + 7, sl.forged && !sl.exh);
+        }
+    }
     for (int i = f.n; i < XK; i++) { idx[i] = 0; val[i] = 0.0f; }
 }
 
