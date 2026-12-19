@@ -78,8 +78,19 @@ remaining cards are also played. After 1.9 hours (to round 705), against round 6
 | Starter decks | 52% (133-123) | 38-26 over 64 games |
 
 So the new cards are learned without losing the starter decks. A second 1.9 hours (to round 815) gave
-60.5% against round 705 on first choices (155-101, all decks) and 64-64 with search (128 games). The page
-uses the round 815 model.
+60.5% against round 705 on first choices (155-101, all decks) and 64-64 with search (128 games).
+
+**A person's report, and a look-ahead value target (`--td-mix 0.5`, `runs/td`).** A person beat round 815
+3-0 without trouble and noted pointless Network delves, agents left alone and unused instant windows.
+Measured over 48 self-play games (1 deal x 250): 43% of Network delves achieve nothing, an affordable
+barrier is declined in 34% of cases, and a defender with an ability or card available uses one in 8% of
+windows. Thinking longer helps little (1,000 simulations against 250: 37-27; 4 deals against 1: 32-32),
+and the value picks the eventual winner only slightly more often than a count of secured agents.
+Since then half of the value target is the search's own estimate over the following choices (a
+lambda-return, 0.985 per choice) instead of the bare result. After 1.9 hours (to round 910), against
+round 815: 56% on first choices (144-111-1) and 74-54 with search (128 games). There was no control run
+with the old target, and the reported behaviours did not change (Network delves achieving nothing: 54%;
+barriers declined: 31%). The page uses the round 910 model.
 
 It has not been measured against people beyond that, and the search
 without a network is itself a weak player, so none of this says how strong the bot is in absolute terms.
