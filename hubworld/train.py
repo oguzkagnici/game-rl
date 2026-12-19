@@ -73,9 +73,18 @@ class SelfPlay:
             secured = [len(p["score"]) for p in self.pool.view(i)["players"]]
             n = len(self.traj[i])
             judged = set(self.rng.choice(n, min(n, self.cfg.value_per_game), replace=False).tolist())
+            # Value target.  The bare result is a very noisy signal for a position hundreds of choices before the
+            # end, so part of the target is what the search thought a little later (a lambda-return over the
+            # following choices, ending in the result).  g: the return from player 0's side.
+            lam, mix, g, ret = self.cfg.td_lambda, self.cfg.td_mix, (0.0 if winner == 2 else (1.0 if winner == 0 else -1.0)), [0.0] * n
+            for k in range(n - 1, -1, -1):
+                ret[k] = g
+                tk, qk = self.traj[i][k][3], float(self.traj[i][k][4])
+                g = lam * g + (1 - lam) * (qk if tk == 0 else -qk)
             for k, (idx, val, pi, t, q, full) in enumerate(self.traj[i]):
                 if full or k in judged:
                     z = 0.0 if winner == 2 else (1.0 if t == winner else -1.0)
+                    if mix > 0: z = (1 - mix) * z + mix * (ret[k] if t == 0 else -ret[k])
                     self.out.append((idx, val, pi, z, q, full, k in judged, (secured[t] - secured[1 - t]) / 3.0))
             s = self.stats
             s["games"] += 1
@@ -218,6 +227,8 @@ def main():
     ap.add_argument("--blocks", type=int, default=4)
     ap.add_argument("--starters-only", action="store_true", help="self-play with the four starter decks only")
     ap.add_argument("--oracle", action="store_true", help="the value also gets the cards the player cannot see (new runs only)")
+    ap.add_argument("--td-lambda", type=float, default=0.985, help="weight kept per choice when looking ahead for the value target")
+    ap.add_argument("--td-mix", type=float, default=0.0, help="share of the value target taken from later search values (0: the result only)")
     ap.add_argument("--init", default="", help="checkpoint to start a new run from")
     ap.add_argument("--eval-every", type=int, default=20)
     ap.add_argument("--eval-games", type=int, default=64)
