@@ -7,9 +7,9 @@ import torch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from hub import model
-from hub.engine import NC, NXP
-from paired import compare
-from hub.engine import DECKS
+from hub.engine import DECKS, NC, NXP, Pool
+from paired import compare, greedy_player
+import numpy as np
 
 
 class TestMemory(unittest.TestCase):
@@ -34,6 +34,16 @@ class TestMemory(unittest.TestCase):
             loaded.table.weight[old + 12, 0] = 5
             ids[0, 1] = old + 12
             self.assertFalse(torch.allclose(loaded(ids, weights)[0], expected))
+
+    def test_greedy(self):
+        net = model.HubNet(dim=32, blocks=1, oracle=True, slots=True)
+        pool = Pool(2, seed=41)
+        for i in range(2):
+            pool.reset(i, DECKS[i], DECKS[i + 1], i, 50 + i)
+        idx, val = map(np.stack, zip(pool.features(0), pool.features(1)))
+        expected, _ = model.NetEvaluator(net)(idx, val)
+        actual, _ = greedy_player(net)["evaluator"](idx, val)
+        np.testing.assert_array_equal(expected, actual)
 
     def test_paired(self):
         player = {"kind": "random"}

@@ -143,7 +143,7 @@ def update(net, opt, samples, cfg, rng):
             (p_loss + cfg.v_coef * (v_loss + 0.25 * m_loss) - cfg.ent_coef * ent - bonus).backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
-            kl = float((logp0[j] - la).mean())
+            kl = float((logp0[j] - la.detach()).mean())
             st["p"] += p_loss.item(); st["v"] += v_loss.item(); st["ent"] += ent.item(); st["kl"] += kl
             st["clip"] += float(((ratio - 1).abs() > cfg.clip).float().mean()); st["k"] += 1
             if kl > cfg.max_kl:
@@ -183,7 +183,11 @@ def main():
     ap.add_argument("--no-memory", action="store_true", help="mask new known-zone inputs for a control run")
     ap.add_argument("--defense-entropy", type=float, default=0.0, help="additional entropy coefficient in defensive delve windows")
     ap.add_argument("--scratch", action="store_true", help="start without a checkpoint")
+    ap.add_argument("--dim", type=int, default=384, help="scratch policy width")
+    ap.add_argument("--blocks", type=int, default=4, help="scratch policy depth")
+    ap.add_argument("--threads", type=int, default=4)
     cfg = ap.parse_args()
+    torch.set_num_threads(cfg.threads)
     if cfg.seed is None:
         cfg.seed = int(time.time()) % 100000
     torch.manual_seed(cfg.seed)
@@ -198,7 +202,7 @@ def main():
         print(f"resumed at iteration {it}", flush=True)
     else:
         if cfg.scratch and not cfg.init:
-            net = M.HubNet(oracle=True, slots=True)
+            net = M.HubNet(dim=cfg.dim, blocks=cfg.blocks, oracle=True, slots=True)
             it, elapsed, games = 0, 0.0, 0
         elif cfg.init and not cfg.scratch:
             net, ck = M.load(cfg.init)
@@ -245,5 +249,4 @@ def main():
 
 
 if __name__ == "__main__":
-    torch.set_num_threads(4)
     main()

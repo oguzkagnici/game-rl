@@ -52,11 +52,14 @@ class HubNet(nn.Module):
             nv += NSLOT
         self.v1, self.v2, self.v3 = nn.Linear(nv, 192), nn.Linear(192, 96), nn.Linear(96, 2)   # who wins; margin in agents / 3
 
-    def forward(self, idx, val):
+    def policy_logits(self, idx, val):
         x = self.table(idx.masked_fill(idx >= NXP, 0), per_sample_weights=val) + self.bias
         for b in self.blocks:
             x = b(x)
-        x = self.norm(x)
+        return self.policy(self.norm(x))
+
+    def forward(self, idx, val):
+        logits = self.policy_logits(idx, val)
         plain = F.embedding_bag(idx, self.sel, per_sample_weights=val, mode="sum", padding_idx=0)
         if self.oracle:
             w = torch.zeros(NX, NZ, ZD, dtype=val.dtype, device=val.device)
@@ -65,7 +68,7 @@ class HubNet(nn.Module):
         if self.slots:
             plain = torch.cat([plain, F.embedding_bag(idx, self.ssel, per_sample_weights=val, mode="sum", padding_idx=0)], 1)
         out = torch.tanh(self.v3(F.gelu(self.v2(F.gelu(self.v1(plain))))))
-        return self.policy(x), out[:, 0], out[:, 1]
+        return logits, out[:, 0], out[:, 1]
 
 
 class NetEvaluator:
