@@ -244,6 +244,8 @@ def main():
     it, elapsed = 0, 0.0
     if os.path.exists(ck_path):
         net, ck = M.load(ck_path)
+        if ck.get("_legacy_inputs"):
+            raise ValueError("Old replay/optimizer layout. Start a fresh --run with --init " + ck_path)
         it, elapsed = ck["iteration"], ck["elapsed"]
         if os.path.exists(buf_path):
             replay.load(buf_path)

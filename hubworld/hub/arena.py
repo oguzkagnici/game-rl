@@ -9,9 +9,9 @@ import numpy as np
 from .engine import DECKS, Pool, _lib
 
 
-def play_match(a, b, games, seed=0, decks=None):
+def play_match(a, b, games, seed=0, decks=None, *, scores=None):
     """Player a against b.  Returns (wins, losses, draws) of a, and a 4x4 table [a's deck][b's deck] of
-    (score of a, games).  Decks and who starts rotate evenly."""
+    (score of a, games).  Optional scores receives one score per game in reset order."""
     decks = decks or DECKS
     nd = len(decks)
     pool = Pool(games, seed=seed + 17)
@@ -57,6 +57,8 @@ def play_match(a, b, games, seed=0, decks=None):
                 continue
             k = 2 if w == 2 else int(w != seat[g])
             res[k] += 1
+            if scores is not None:
+                scores[g] = (1.0, 0.0, 0.5)[k]
             table[da[g], db[g]] += ((1.0, 0.0, 0.5)[k], 1)
         alive = still
     return tuple(res), table

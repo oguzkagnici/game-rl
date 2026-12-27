@@ -20,7 +20,7 @@ import torch
 import torch.nn.functional as F
 
 from hub import model as M
-from hub.engine import NA, XK, Pool, sample_deck
+from hub.engine import KINDS, NC, NXP, Pool, _xg, _xk, sample_deck
 
 
 class Play:
@@ -77,6 +77,10 @@ class Play:
         while len(self.out) < n_positions:
             who = [pool.info(i)["player"] for i in range(self.n)]
             feats = [pool.features(i) for i in range(self.n)]
+            if self.cfg.no_memory:
+                for ids, weights in feats:
+                    mask = (ids >= NXP - 3 * NC) & (ids < NXP)
+                    ids[mask], weights[mask] = 0, 0
             legal = np.stack([pool.legal(i) > 0 for i in range(self.n)])
             idx = torch.from_numpy(np.stack([f[0] for f in feats]).astype(np.int64))
             val = torch.from_numpy(np.stack([f[1] for f in feats]))
@@ -114,6 +118,8 @@ def update(net, opt, samples, cfg, rng):
     ret = torch.tensor([s[6] for s in samples]).clamp(-1, 1)
     z = torch.tensor([s[7] for s in samples])
     adv = (adv - adv.mean()) / (adv.std() + 1e-6)
+    # D_WINDOW with an active delve and a different attacker (search.h).
+    defense = (idx[:, 0] == _xk + KINDS.index("instant window")) & (idx == _xg + 4).any(1)
     n = len(samples)
     net.train()
     st = {"p": 0.0, "v": 0.0, "ent": 0.0, "kl": 0.0, "clip": 0.0, "k": 0}
@@ -127,11 +133,14 @@ def update(net, opt, samples, cfg, rng):
             la = lp.gather(1, act[j][:, None])[:, 0]
             ratio = (la - logp0[j]).exp()
             p_loss = -torch.min(ratio * adv[j], ratio.clamp(1 - cfg.clip, 1 + cfg.clip) * adv[j]).mean()
-            ent = -(lp.exp() * lp.masked_fill(~legal[j], 0)).sum(1).mean()
+            entropy = -(lp.exp() * lp.masked_fill(~legal[j], 0)).sum(1)
+            ent = entropy.mean()
+            # Encourage exploration only here, without rewarding playing a card.
+            bonus = cfg.defense_entropy * (entropy * defense[j]).mean()
             v_loss = F.mse_loss(v, ret[j])
             m_loss = F.mse_loss(m, z[j])                 # the second output: here simply the result, a steadier companion
             opt.zero_grad()
-            (p_loss + cfg.v_coef * (v_loss + 0.25 * m_loss) - cfg.ent_coef * ent).backward()
+            (p_loss + cfg.v_coef * (v_loss + 0.25 * m_loss) - cfg.ent_coef * ent - bonus).backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
             kl = float((logp0[j] - la).mean())
@@ -144,7 +153,11 @@ def update(net, opt, samples, cfg, rng):
             break
     net.eval()
     k = max(st.pop("k"), 1)
-    return {a: round(b / k, 4) for a, b in st.items()}, float(1 - ((ret - torch.tensor([s[6] - s[5] for s in samples])) ** 2).mean() / ret.var())
+    metrics = {a: round(b / k, 4) for a, b in st.items()}
+    metrics["defense_windows"] = int(defense.sum())
+    if metrics["defense_windows"]:
+        metrics["defense_pass"] = round(float((act[defense] == 0).float().mean()), 4)
+    return metrics, float(1 - ((ret - torch.tensor([s[6] - s[5] for s in samples])) ** 2).mean() / ret.var())
 
 
 def main():
@@ -165,22 +178,41 @@ def main():
     ap.add_argument("--p-league", type=float, default=0.3, help="share of games against an earlier snapshot")
     ap.add_argument("--league-size", type=int, default=8)
     ap.add_argument("--save-every", type=int, default=10)
+    ap.add_argument("--seed", type=int, default=None)
+    ap.add_argument("--updates", type=int, help="fixed update budget instead of --hours")
+    ap.add_argument("--no-memory", action="store_true", help="mask new known-zone inputs for a control run")
+    ap.add_argument("--defense-entropy", type=float, default=0.0, help="additional entropy coefficient in defensive delve windows")
+    ap.add_argument("--scratch", action="store_true", help="start without a checkpoint")
     cfg = ap.parse_args()
+    if cfg.seed is None:
+        cfg.seed = int(time.time()) % 100000
+    torch.manual_seed(cfg.seed)
 
     os.makedirs(cfg.run, exist_ok=True)
     ck_path, log_path = f"{cfg.run}/latest.pt", f"{cfg.run}/log.jsonl"
     if os.path.exists(ck_path):
         net, ck = M.load(ck_path)
+        if cfg.no_memory != ck.get("no_memory", False):
+            ap.error("Changing --no-memory requires a new --run with --init")
         it, elapsed, games = ck["iteration"], ck["elapsed"], ck.get("ppo_games", 0)
         print(f"resumed at iteration {it}", flush=True)
     else:
-        net, ck = M.load(cfg.init)
-        it, elapsed, games = ck["iteration"], ck["elapsed"], 0
+        if cfg.scratch and not cfg.init:
+            net = M.HubNet(oracle=True, slots=True)
+            it, elapsed, games = 0, 0.0, 0
+        elif cfg.init and not cfg.scratch:
+            net, ck = M.load(cfg.init)
+            it, elapsed, games = ck["iteration"], ck["elapsed"], 0
+        else:
+            ap.error("choose --init CHECKPOINT or --scratch for a new run")
+        if cfg.no_memory:
+            with torch.no_grad():
+                net.table.weight[NXP - 3 * NC:].zero_()
         M.save(net, f"{cfg.run}/iter{it:04d}.pt", iteration=it, elapsed=elapsed)
     opt = torch.optim.Adam(net.parameters(), lr=cfg.lr)
     net.eval()
-    rng = np.random.default_rng(int(time.time()))
-    play = Play(cfg.games, cfg, seed=int(time.time()) % 100000)
+    rng = np.random.default_rng(cfg.seed)
+    play = Play(cfg.games, cfg, seed=cfg.seed)
 
     def load_league():
         paths = sorted(glob.glob(f"{cfg.run}/iter*.pt"))
@@ -188,7 +220,8 @@ def main():
         play.snapshots = [M.load(p)[0].eval() for p in pick]
     load_league()
     deadline = time.time() + cfg.hours * 3600
-    while time.time() < deadline:
+    end = it + cfg.updates if cfg.updates is not None else None
+    while (it < end if end is not None else time.time() < deadline):
         t0 = time.time()
         samples = play.play(net, cfg.iter_positions)
         t1 = time.time()
@@ -197,11 +230,11 @@ def main():
         elapsed += time.time() - t0
         s = play.pop_stats()
         games += s["games"]
-        rec = {"iter": it, "hours": round(elapsed / 3600, 3), "ppo_games": games, "games": s["games"], "positions": len(samples),
+        rec = {"seed": cfg.seed, "memory": not cfg.no_memory, "defense_entropy": cfg.defense_entropy, "iter": it, "hours": round(elapsed / 3600, 3), "ppo_games": games, "games": s["games"], "positions": len(samples),
                "avg_choices": round(s["choices"] / max(s["games"], 1), 1),
                "vs_snapshots": round(s["league_score"] / max(s["league_games"], 1), 3), "explained": round(ev, 3), **st,
                "play_s": round(t1 - t0), "train_s": round(time.time() - t1)}
-        M.save(net, ck_path, iteration=it, elapsed=elapsed, ppo_games=games)
+        M.save(net, ck_path, iteration=it, elapsed=elapsed, ppo_games=games, no_memory=cfg.no_memory)
         if it % cfg.save_every == 0:
             M.save(net, f"{cfg.run}/iter{it:04d}.pt", iteration=it, elapsed=elapsed)
             load_league()

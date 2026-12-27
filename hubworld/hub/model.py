@@ -28,6 +28,8 @@ class HubNet(nn.Module):
         self.dim, self.n_blocks, self.oracle, self.slots = dim, blocks, oracle, slots
         self.table = nn.EmbeddingBag(NXP, dim, mode="sum", padding_idx=0)
         nn.init.normal_(self.table.weight, std=0.1)
+        with torch.no_grad():
+            self.table.weight[NXP - 3 * NC:].zero_()
         self.bias = nn.Parameter(torch.zeros(dim))
         self.blocks = nn.ModuleList(Block(dim) for _ in range(blocks))
         self.norm = nn.LayerNorm(dim)
@@ -87,6 +89,13 @@ def save(net, path, **extra):
 def load(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
     net = HubNet(ck["dim"], ck["blocks"], ck.get("oracle", False), ck.get("slots", False))
+    table = ck["state"]["table.weight"]
+    if table.shape[0] == NXP - 3 * NC:
+        # Old checkpoints lack known Archives, Network and top-card rows.
+        ck["state"]["table.weight"] = F.pad(table, (0, 0, 0, 3 * NC))
+        # The old replay's oracle indices now fall inside the policy table.
+        # Use these weights as --init, never resume with old replay or Adam slots.
+        ck["_legacy_inputs"] = True
     net.load_state_dict(ck["state"])
     net.eval()
     return net, ck

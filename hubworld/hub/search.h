@@ -17,7 +17,9 @@ enum {
     XP_SCAL = 0, XP_SEEKER = 12, XP_GRID = XP_SEEKER + 9, XG = NC + 8, XP_SIZE = XP_GRID + 9 * XG,
     X_BAGS = X_PLAYER + 2 * XP_SIZE,    // counts per card
     B_HAND = 0, B_ARCH, B_SCRAP, B_NET, B_LOST, B_OSCRAP, B_OLOST, B_OKNOWN, B_OHIDDEN, NBAG,
-    NXP = X_BAGS + NBAG * NC,           // up to here: what the player asked can see (all the policy gets)
+    X_MEMORY = X_BAGS + NBAG * NC,
+    X_KARCH = X_MEMORY, X_KNET = X_KARCH + NC, X_KTOP = X_KNET + NC,
+    NXP = X_KTOP + NC,           // up to here: what the player asked can see (all the policy gets)
     // After that, every card where it really is, hidden or not.  Only the value may read these: in a search every
     // position is one complete deal, so the judgement of who is winning can use all of it (as in perfect-information
     // distillation); the policy has to play from what the player sees.
@@ -93,6 +95,21 @@ static void features(const State& s, u16* idx, float* val) {
         }
     }
     for (int b = 0; b < NBAG; b++) for (int c = 1; c < NC; c++) if (bag[b][c]) fput(f, X_BAGS + b * NC + c, bag[b][c] * 0.5f);
+    // Preserve the pooled known cards for old policies. The residual after subtracting
+    // Archives and Network is Council/aside. Never use the oracle to fill these rows.
+    if (!g_forget_arch) {
+        const Player& R = s.pl[1 - me];
+        for (int i = 0; i < R.narch; i++) {
+            int inst = R.arch[i];
+            if (R.vis[inst]) fput(f, X_KARCH + R.deck[inst]);
+        }
+        for (int i = 0; i < R.nnet; i++) {
+            int inst = R.net[i];
+            if (!R.vis[inst]) continue;
+            fput(f, X_KNET + R.deck[inst]);
+            if (i == R.nnet - 1) fput(f, X_KTOP + R.deck[inst]);
+        }
+    }
     float zone[NZ][NC];
     for (int z = 0; z < NZ; z++) for (int c = 0; c < NC; c++) zone[z][c] = 0;
     for (int k = 0; k < 2; k++) {

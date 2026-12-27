@@ -18,7 +18,7 @@ def export_net(ckpt):
     table that some position in the replay buffer used are kept (the rest belong to cards outside these decks)."""
     net, ck = M.load(ckpt)
     buf = os.path.join(os.path.dirname(ckpt), "replay.npz")
-    rows = np.unique(np.load(buf)["idx"]) if os.path.exists(buf) else np.arange(NX)
+    rows = np.unique(np.load(buf)["idx"]) if os.path.exists(buf) and not ck.get("_legacy_inputs") else np.arange(NX)
     rows = rows[(rows > 0) & (rows < NXP)].astype(np.int64)
     parts = []
     lin = lambda l: parts.extend([l.weight.reshape(-1), l.bias])

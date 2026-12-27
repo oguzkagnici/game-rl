@@ -8,6 +8,53 @@ brings their own 37-card deck.
 tournament and community decks; training continues.**
 `web/` builds a page to play against it.
 
+## Experimental PPO training
+
+The original policy receives one pooled list of known rival cards. The search keeps
+known cards in their locations, but the policy cannot distinguish a known Archives
+card from a known Network card with the same identity. The new inputs add counts
+for those two locations and flag a known top card. They use only the engine's
+visibility flags. The original pooled inputs remain. Older weights load with zero
+contribution from the new rows. Start a fresh training directory with `--init`
+because the indices used by the critic in old search replay files have moved.
+
+Run from `hubworld/` with NumPy, PyTorch and g++ installed.
+
+```bash
+python tests/test_engine.py
+g++ -std=c++17 tests/memory.cpp -o /tmp/hub-memory && /tmp/hub-memory
+python tests/test_memory.py
+```
+
+For a controlled experiment, use three empty output directories and the same
+starting checkpoint. Substitute your local path to round 1167. Checkpoints under
+`runs/*/latest.pt` and `runs/*/iter*.pt` are ignored by Git. With no local
+checkpoint, replace `--init "$base"` in each training command with `--scratch`.
+That tests learning from random weights and does not measure progress over 1167.
+
+```bash
+base=runs/ppo/latest.pt
+python ppo.py --init "$base" --run runs/control --seed 42 --updates 50 --no-memory
+python ppo.py --init "$base" --run runs/memory --seed 42 --updates 50
+python ppo.py --init "$base" --run runs/defense --seed 42 --updates 50 --defense-entropy 0.01
+python paired.py runs/memory/latest.pt runs/control/latest.pt
+python paired.py runs/defense/latest.pt runs/memory/latest.pt
+python paired.py runs/defense/latest.pt "$base" --seed 1831
+```
+
+The control continues PPO without the new inputs. The second run isolates location
+information. The third adds 0.01 to the default 0.005 entropy coefficient during
+defender instant windows in delves. This encourages trying alternatives without
+assuming passing is a mistake. The log's `defense_pass` counts learner passes
+among all such windows, including forge and collect opportunities. It is a
+different measure from the card/ability usage statistic below.
+
+The paired evaluation swaps models on each initial deal and reports starter and
+community results separately. Repeat promising comparisons on fresh seeds and
+with `--sims 250 --pairs 64` to check search play. Check against the original
+checkpoint as well as equal-budget controls. A drop in passes alone is insufficient
+evidence of improvement. No match results for this experiment are recorded yet.
+
 ## Results so far
 
 After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):
