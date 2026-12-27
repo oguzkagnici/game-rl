@@ -53,7 +53,47 @@ The paired evaluation swaps models on each initial deal and reports starter and
 community results separately. Repeat promising comparisons on fresh seeds and
 with `--sims 250 --pairs 64` to check search play. Check against the original
 checkpoint as well as equal-budget controls. A drop in passes alone is insufficient
-evidence of improvement. No match results for this experiment are recorded yet.
+evidence of improvement. The small experiment below uses a separate starting point.
+
+### Compact CPU experiment
+
+The repository did not include a round 1167 checkpoint. These runs started from
+the same random weights with a 96-wide, two-block policy and the oracle/slot
+critic. Each trained for 50 updates on one seed. This tests early training only.
+The results cannot establish an improvement over the deployed bot.
+
+Reproduce from `hubworld/` using fresh run directories, Python 3.12 and CPU
+PyTorch 2.16. All matches use first choices. Each pair uses one initial deal
+twice with models exchanged. Draws count half.
+
+```bash
+args=(--scratch --dim 96 --blocks 2 --threads 2 --seed 42 --games 32
+      --iter-positions 4096 --batch 1024 --lr 0.0003 --updates 50 --save-every 25)
+python ppo.py "${args[@]}" --run runs/control --no-memory
+python ppo.py "${args[@]}" --run runs/memory
+python ppo.py "${args[@]}" --run runs/defense --defense-entropy 0.01
+python paired.py runs/control/iter0050.pt runs/control/iter0000.pt --pairs 64 --seed 1831
+python paired.py runs/memory/iter0050.pt runs/control/iter0050.pt --pairs 128 --seed 917
+python paired.py runs/defense/iter0050.pt runs/memory/iter0050.pt --pairs 128 --seed 917
+python paired.py runs/defense/iter0050.pt runs/control/iter0050.pt --pairs 128 --seed 917
+```
+
+| First policy vs second | Starter W/L/D | Community W/L/D | Combined score |
+|---|---|---|---|
+| Control vs initial | 93/35/0 | 81/45/2 | 68.4% |
+| Memory vs control | 129/125/2 | 122/134/0 | 49.2% |
+| Defense vs memory | 136/120/0 | 109/147/0 | 47.9% |
+| Defense vs control | 131/123/2 | 122/131/3 | 49.9% |
+| Memory vs same model with memory rows zeroed | 119/135/2 | 128/128/0 | 48.4% |
+
+The last match repeated seed 917 and 128 pairs per deck group after setting
+the baseline copy's final `3 * NC` policy embedding rows to zero at inference.
+The three runs completed 889, 930 and 884 games respectively. Across updates
+41–50 the learner passed in 45.9%, 40.6% and 40.7% of defensive windows.
+Neither change showed a convincing overall gain. Keep the original model for
+play. For the next experiment, collect defensive windows and compare passing
+against each legal response on matched continuations. Measure how often a pass
+misses a better outcome before changing exploration again.
 
 ## Results so far
 
