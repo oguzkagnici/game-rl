@@ -28,6 +28,7 @@ _f32 = np.ctypeslib.ndpointer(np.float32, flags="C_CONTIGUOUS")
 _vp, _i, _f = ctypes.c_void_p, ctypes.c_int, ctypes.c_float
 for name, res, args in [
     ("hw_sizes", None, [_i32]), ("hw_new", _vp, [_i, ctypes.c_uint]), ("hw_free", None, [_vp]),
+    ("hw_copy_game", None, [_vp, _i, _vp, _i]),
     ("hw_reset", None, [_vp, _i, _u8, _u8, _i, ctypes.c_uint]), ("hw_step", _i, [_vp, _i, _i]),
     ("hw_legal", _i, [_vp, _i, _u8]), ("hw_info", None, [_vp, _i, _i32]),
     ("hw_view", None, [_vp, _i, _i32]), ("hw_put", _i, [_vp, _i, _i, _i, _i, _i, _i]), ("hw_setv", None, [_vp, _i, _i, _i, _i]),
@@ -186,6 +187,12 @@ class Pool:
         if getattr(self, "_p", None):
             _lib.hw_free(self._p)
             self._p = None
+
+    def copy_game(self, j, source, i):
+        """Copy a game between inactive search slots, including game randomness."""
+        if not (0 <= i < source.n and 0 <= j < self.n):
+            raise IndexError("invalid game slot")
+        _lib.hw_copy_game(self._p, j, source._p, i)
 
     def reset(self, i, deck0, deck1, first, seed):
         _lib.hw_reset(self._p, i, np.ascontiguousarray(deck0, np.uint8), np.ascontiguousarray(deck1, np.uint8), int(first), int(seed))

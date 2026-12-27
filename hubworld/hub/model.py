@@ -71,6 +71,15 @@ class HubNet(nn.Module):
         return logits, out[:, 0], out[:, 1]
 
 
+def greedy_player(net):
+    # No critic needed for first-choice matches.
+    @torch.inference_mode()
+    def evaluate(idx, val):
+        logits = net.policy_logits(torch.from_numpy(idx.astype(np.int64)), torch.from_numpy(val))
+        return logits.numpy(), None
+    return dict(kind="policy", evaluator=evaluate)
+
+
 class NetEvaluator:
     """For the search: a position is worth mostly the chance to win, partly the expected margin in agents
     (a steadier signal than the bare result, and it tells a close game from a lost one)."""

@@ -5,16 +5,7 @@ import torch
 
 from hub.arena import play_match
 from hub.engine import COMMUNITY_DECKS, DECKS
-from hub.model import NetEvaluator, load
-
-
-def greedy_player(net):
-    # No critic needed for first-choice matches.
-    @torch.inference_mode()
-    def evaluate(idx, val):
-        logits = net.policy_logits(torch.from_numpy(idx.astype(np.int64)), torch.from_numpy(val))
-        return logits.numpy(), None
-    return dict(kind="policy", evaluator=evaluate)
+from hub.model import NetEvaluator, greedy_player, load
 
 
 def compare(candidate, baseline, decks, pairs, seed, *, game_scores=None):
@@ -35,7 +26,10 @@ def main():
     ap.add_argument("--pairs", type=int, default=256, help="deals per deck group")
     ap.add_argument("--seed", type=int, default=917)
     ap.add_argument("--sims", type=int, default=0, help="0 for greedy policy, otherwise one deal per search")
+    ap.add_argument("--defense-bias", help="counterfactual JSON for candidate only (greedy)")
     args = ap.parse_args()
+    if args.defense_bias and args.sims:
+        ap.error("defensive adaptation currently supports greedy matches only")
     if args.pairs < 2:
         ap.error("need at least two pairs")
 
@@ -45,7 +39,14 @@ def main():
             return greedy_player(net)
         return dict(kind="mcts", sims=args.sims, evaluator=NetEvaluator(net))
 
-    a, b = player(args.candidate), player(args.baseline)
+    b = player(args.baseline)
+    if args.defense_bias:
+        import json
+        from counterfactual import adapted_player
+        with open(args.defense_bias) as f:
+            a = adapted_player(load(args.candidate)[0], json.load(f))
+    else:
+        a = player(args.candidate)
     for offset, (name, decks) in enumerate([("starter", DECKS), ("community", COMMUNITY_DECKS)]):
         games = np.empty((args.pairs, 2))
         scores = compare(a, b, decks, args.pairs, args.seed + offset, game_scores=games)

@@ -137,6 +137,10 @@ float hw_result(void* h, int i, float* visits, float* q) {
     if (q) for (int a = 0; a < NA; a++) q[a] = x.visits[a] > 0 ? x.qsum[a] / x.visits[a] : 0.0f;
     return x.vn > 0 ? x.vsum / x.vn : 0.0f;
 }
+// Copy the complete game (including its RNG), leaving search trees independent.
+void hw_copy_game(void* dst, int j, void* src, int i) {
+    ((PoolN*)dst)->g[j] = ((PoolN*)src)->g[i];
+}
 void hw_reset(void* h, int i, const u8* d0, const u8* d1, int first, unsigned seed) { new_game(((PoolN*)h)->g[i], d0, d1, first, seed); }
 int hw_step(void* h, int i, int a) { State& s = ((PoolN*)h)->g[i]; apply(s, a); return s.winner; }
 int hw_legal(void* h, int i, u8* mask) {

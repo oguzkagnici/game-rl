@@ -95,6 +95,59 @@ play. For the next experiment, collect defensive windows and compare passing
 against each legal response on matched continuations. Measure how often a pass
 misses a better outcome before changing exploration again.
 
+### Counterfactual defense experiment
+
+Starting with the compact control at update 50, play 384 more games with the
+usual deck mix. Sample moves from the policy at 25% of decisions and play
+greedily otherwise. Keep four random defensive delve windows per game.
+For each window, clone the full game and its RNG once per legal move, including
+pass. Force that move, then play both sides greedily to the end. The adapter
+sees only the public decision type and delve location and the acting player's
+legal moves. The hidden deal affects training outcomes only.
+
+The 1,536 windows produced 3,563 continuations. Fit on 288 source games and
+hold out every fourth game (96 games). For each family of responses, add
+`log((gains + 5) / (losses + 5))` to its policy logits in defensive windows.
+Gains and losses are summed changes in game score relative to passing, with
+a draw worth half. The five added to each side shrink rare responses toward
+zero. The [learned offsets](runs/counterfactual/bias.json) are specific to this
+control checkpoint. This is a Python greedy-play experiment only.
+
+On the 384 held-out windows the original policy passed 270 times. In 20 of
+those cases another move improved the realized score. Across all 384 windows,
+25 had a better alternative. The adapter changed 58 choices, with three better
+outcomes, three worse and 52 unchanged. These comparisons use a single hidden
+deal and continuation per action. They cannot identify the optimal play given
+the defender's information.
+
+Run from `hubworld/` with the compact checkpoints described above.
+
+```bash
+base=runs/control/iter0050.pt
+python counterfactual.py "$base" /tmp/defense.npz --games 384 --windows 4 --seed 3027
+for opponent in control memory defense; do
+    python paired.py "$base" "runs/$opponent/iter0050.pt" --defense-bias /tmp/defense.json --pairs 256 --seed 4231
+done
+for opponent in memory defense; do
+    python paired.py "$base" "runs/$opponent/iter0050.pt" --pairs 256 --seed 4231
+done
+```
+
+Each row uses 512 starter and 512 community games with exchanged seats.
+
+| Candidate | Opponent | Starter W/L/D | Community W/L/D | Score |
+|---|---|---|---|---|
+| Adjusted | control | 246/262/4 | 241/266/5 | 48.00% |
+| Adjusted | memory | 242/264/6 | 229/278/5 | 46.53% |
+| Adjusted | defense | 214/293/5 | 267/240/5 | 47.46% |
+| Original | memory | 236/272/4 | 236/272/4 | 46.48% |
+| Original | defense | 211/297/4 | 267/240/5 | 47.12% |
+
+The adapter did not improve overall performance. Leave it off by default.
+A better test would condition the response on the cards, threat and available
+shards, then average several plausible hidden deals per decision. These scores
+apply only to compact policies, with one training seed and no search.
+
 ## Results so far
 
 After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):
