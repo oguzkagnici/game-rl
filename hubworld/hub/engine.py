@@ -230,8 +230,9 @@ class Pool:
         return out
 
     def put(self, i, p, card, zone, slot=0, forged=0):
-        """zone: council, archives, scrap, top (of the Network) or grid."""
-        r = _lib.hw_put(self._p, i, p, card, ["council", "archives", "scrap", "top", "grid"].index(zone), slot, forged)
+        """Puzzle setup. Secured moves an agent to the rival score area."""
+        zones = ["council", "archives", "scrap", "top", "grid", "secured", "known_top", "known_archives"]
+        r = _lib.hw_put(self._p, i, p, card, zones.index(zone), slot, forged)
         assert r >= 0, f"player {p} has no free copy of card {card}"
 
     def setv(self, i, p, **kw):

@@ -27,7 +27,10 @@ def main():
     ap.add_argument("--seed", type=int, default=917)
     ap.add_argument("--sims", type=int, default=0, help="0 for greedy policy, otherwise one deal per search")
     ap.add_argument("--defense-bias", help="counterfactual JSON for candidate only (greedy)")
+    ap.add_argument("--tactics", help="tactical weights for the candidate only (greedy)")
     args = ap.parse_args()
+    if args.tactics and (args.sims or args.defense_bias):
+        ap.error("use --tactics alone for greedy play")
     if args.defense_bias and args.sims:
         ap.error("defensive adaptation currently supports greedy matches only")
     if args.pairs < 2:
@@ -40,7 +43,12 @@ def main():
         return dict(kind="mcts", sims=args.sims, evaluator=NetEvaluator(net))
 
     b = player(args.baseline)
-    if args.defense_bias:
+    if args.tactics:
+        import json
+        from tactics import player as tactical_player
+        with open(args.tactics) as f:
+            a = tactical_player(load(args.candidate)[0], json.load(f))
+    elif args.defense_bias:
         import json
         from counterfactual import adapted_player
         with open(args.defense_bias) as f:

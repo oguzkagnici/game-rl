@@ -148,6 +148,64 @@ A better test would condition the response on the cards, threat and available
 shards, then average several plausible hidden deals per decision. These scores
 apply only to compact policies, with one training seed and no search.
 
+### Tactical curriculum
+
+The [trainer](tactics.py) fits a small linear adjustment to the frozen compact
+control policy. The adjustment scores actions using visible agent locations,
+estimated shard costs and which slot is threatened. Only the active player's
+observations are used. The training loss is cross-entropy on the scripted
+decisions with L2 regularization. The [weights](runs/tactics/weights.json) are
+optional and currently apply to greedy Python matches only.
+
+Each puzzle starts with two agents already secured. The engine checks that
+the scripted attacker can win on the selected delve when the defender passes.
+In blocking puzzles it also checks that forging the obstacle prevents that
+win on this line. The trainer keeps 256 successful examples per category
+from starter decks. Evaluation uses 128 per category from community decks.
+The deck lists differ but share cards. The generator filters for solvable
+puzzles and both sets use the same templates.
+
+| All labeled moves matched | Control | Tactical |
+|---|---:|---:|
+| Agent on grid | 40/128 | 128/128 |
+| Known agent in Archives | 11/128 | 128/128 |
+| Known agent atop Network | 11/128 | 128/128 |
+| Agent behind barrier | 2/128 | 127/128 |
+| Forge to stop a winning delve | 52/128 | 128/128 |
+
+These counts measure agreement with a scripted line. They do not measure wins
+against an adaptive opponent. In full games, the same weights apply at all
+scores. Cost estimates omit hidden blockers, some abilities and cipher costs.
+The adjustment can favor a known target even when there is a better move.
+
+Run from `hubworld/` after the compact CPU experiment.
+
+```bash
+base=runs/control/iter0050.pt
+python tactics.py "$base" /tmp/tactics.json
+for opponent in control memory defense; do
+    python paired.py "$base" "runs/$opponent/iter0050.pt" --tactics /tmp/tactics.json --pairs 256 --seed 4231
+done
+python paired.py "$base" "$base" --tactics /tmp/tactics.json --pairs 256 --seed 8173
+```
+
+Each match swaps models on 256 deals per deck group. Each row contains 1,024
+games. Draws count half. The comparison with memory and defense uses the same
+deal schedule as the earlier counterfactual experiment.
+
+| Opponent | Seed | Starter W/L/D | Community W/L/D | Tactical score |
+|---|---:|---|---|---:|
+| control | 4231 | 272/236/4 | 276/231/5 | 53.96% |
+| memory | 4231 | 247/264/1 | 234/274/4 | 47.22% |
+| defense | 4231 | 220/292/0 | 277/230/5 | 48.78% |
+| control | 8173 | 256/250/6 | 268/237/7 | 51.81% |
+
+The tactical policy scored 52.88% over the two control matches combined.
+Against memory and defense it improved on the original control's 46.48% and
+47.12% on the same schedule, but still scored below half. Both evaluation
+seeds use the same trained model. No results here measure the round 1167
+model, human opponents or search play.
+
 ## Results so far
 
 After 5.6 hours on 4 CPU cores (273 rounds, about 46,000 self-play games):

@@ -159,7 +159,8 @@ void hw_set(void* h, int i, const void* in) { memcpy(&((PoolN*)h)->g[i], in, siz
 
 void hw_view(void* h, int i, int* o) { view(((PoolN*)h)->g[i], o); }      // layout: view.h
 // Test helpers: move one copy of `card` of player p to a zone (0 Council, 1 Archives, 2 Scrap, 3 top of the Network,
-// 4 grid slot `slot`), and set a counter (0 shards, 1 heat, 2 actions, 3 seeker exhausted, 4 has acted, 5 seed).
+// 4 grid, 5 secured by rival, 6 known top, 7 known Archives). Counters below are shards, heat, actions,
+// seeker exhausted, acted and seed.
 int hw_put(void* h, int i, int p, int card, int zone, int slot, int forged) {
     State& s = ((PoolN*)h)->g[i];
     Player& P = s.pl[p];
@@ -167,8 +168,20 @@ int hw_put(void* h, int i, int p, int card, int zone, int slot, int forged) {
     for (int k = P.nnet - 1; k >= 0 && inst < 0; k--) if (P.deck[P.net[k]] == card) inst = P.net[k];
     for (int k = 0; k < P.nhand && inst < 0; k++) if (P.deck[P.hand[k]] == card) inst = P.hand[k];
     if (inst < 0) return -1;
+    if (zone == 5) {
+        // Puzzle setup: this player's agent has already been secured by the rival.
+        if (ctype(card) != T_AGENT || s.pl[1 - p].nscore >= 2) return -1;
+        to_scrap(s, p, inst);
+        s.nev = 0;
+        return inst;
+    }
     detach(s, p, inst);
-    if (zone == 0) P.hand[P.nhand++] = (i8)inst;
+    if (zone == 6 || zone == 7) {
+        P.vis[inst] = 1;
+        if (zone == 6) P.net[P.nnet++] = (i8)inst;
+        else P.arch[P.narch++] = (i8)inst;
+    }
+    else if (zone == 0) P.hand[P.nhand++] = (i8)inst;
     else if (zone == 1) P.arch[P.narch++] = (i8)inst;
     else if (zone == 2) P.scrap[P.nscrap++] = (i8)inst;
     else if (zone == 3) P.net[P.nnet++] = (i8)inst;
