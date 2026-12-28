@@ -8,6 +8,72 @@ brings their own 37-card deck.
 tournament and community decks; training continues.**
 `web/` builds a page to play against it.
 
+## Rebuilding the historical round 1167 model
+
+[rebuild.py](rebuild.py) runs the historical source revisions from a full Git
+clone, including their original rules, feature tables, deck samplers and
+training defaults. It bypasses the experimental changes on this branch. The
+original seeds, commands, in-flight games, optimizer snapshots and replay
+contents are unavailable. The JSONL files are aggregate statistics. This
+reconstructs the procedure and yields a new model with different weights.
+
+Use Linux, Git with full history, tar, g++ with OpenMP, Python, NumPy and CPU
+PyTorch. Use a dedicated output directory on durable storage with several GB
+free. The original log reports 20.7 hours on four cores excluding discarded
+updates. Runtime varies with CPU and disk throughput.
+
+```bash
+cd hubworld
+python tests/smoke_rebuild.py
+python -u rebuild.py ../hubworld-rebuild
+```
+
+The smoke test runs one reduced update per revision with synthetic iteration
+counters. It checks checkpoint, replay and model compatibility only. The
+second command runs the full reconstruction. Key training settings follow.
+
+| Rounds | Revision | Source and transition |
+|---|---|---|
+| 1–145 | ad4a4ce | Four starters, 384-wide policy, four blocks. Full searches use two deals × 100 simulations and 12,000 retained positions per round. |
+| 146–400 | d8276fb | Resume optimizer and replay. Switch to one deal × 400 simulations on fewer choices and 4,000 retained positions per round. |
+| 271–410 | 9b92220 | Restore round 270 weights without Adam state, retain the round 400 replay and apply the card memory fix. |
+| 411–615 | d5b1edc | Initialize the oracle critic from round 410. |
+| 616–815 | 0c8a2b3 | Initialize from 615 and introduce all 164 cards and mixed decks. |
+| 816–910 | 84f127e | Initialize from 815 with oracle and TD mix 0.5. |
+| 911–1000 | f26b278 | Initialize from 910 and add slot features. Continuing TD mix 0.5 is an assumption because there is no slots log. |
+| 1001–1167 | 6146741 | Initialize PPO from round 1000 with its historical defaults, including 30% snapshot opponents. |
+
+The rollback matters. Round 400 in the main log ends at 2,757,309 cumulative
+positions. The fix log jumps from 2,235,249 at round 270 to 2,761,310 at
+round 271. This supports reusing the later replay buffer. The launcher runs
+1,297 updates in total. It uses round boundaries instead of timed cutoffs,
+two CPU threads by default and a new base seed of 116700 plus the stage index.
+It does not recreate incidental process restarts or evaluation timing.
+
+### Saving and resuming
+
+Re-run the same command with the same output directory, seed and thread
+count to resume. The last completed stage has a done marker. The current
+stage stores its log and rolling `latest.pt`. Search saves optimizer state
+and a separate replay file every two rounds (also on round 1 and stage exit).
+Earlier replay files are retired once their stage is no longer needed. PPO
+restores weights and the opponent league but starts a new optimizer on
+restart. Interruptions can lose recent replay data and reset the sampling
+streams. There is no guarantee of a bit-identical continuation.
+
+The completed model is `../hubworld-rebuild/ppo/latest.pt`. Earlier
+milestones remain under their respective stage directories. Keep a copy of
+the run outside any temporary machine. The following command creates a
+verified ZIP containing the recipe, logs, milestone weights, stage markers,
+latest checkpoints and remaining replay data. Choose a new ZIP name each
+time. If training changes files during the copy, retry after the next save.
+
+```bash
+python rebuild.py ../hubworld-rebuild --backup ../hubworld-backup.zip
+unzip ../hubworld-backup.zip -d ../hubworld-restored
+python -u rebuild.py ../hubworld-restored
+```
+
 ## Experimental PPO training
 
 The original policy receives one pooled list of known rival cards. The search keeps
