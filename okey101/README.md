@@ -1,0 +1,48 @@
+# 101 Okey
+
+A bot for 101 Okey, the Turkish tile game (four players, alone or in two teams), trained by self-play only.
+
+## Rules played
+
+Sources: [Pagat](https://pagat.com/rummy/okey101.html), [okey.gg](https://okey.gg/101/rules/),
+[Altinstar](https://altinstar.com/en/how-to-play-okey/okey-101-rules). Where they differ:
+
+| Question | Here |
+| --- | --- |
+| Opening threshold | 101 points or 5 pairs, and it rises: beat the highest opening so far (`FIXED` keeps it at 101 / 5) |
+| Teams (`TEAM`, eşli) | Seats 0+2 against 1+3. Beat only the other team's openings; once the partner is open the same way, 101 / 5 is enough. The finisher's partner scores nothing |
+| Taking the discard | Only if it is used in the same turn |
+| Joker on the table | Stays there |
+| Opened with pairs | May add pairs and lay off on runs and sets, never lay a new run or set. Opened with points: no pairs |
+| Finish | -101; doubled for a pairs hand or for opening and finishing in one turn on a fresh table, and again for throwing the joker last. The others' scores are multiplied alike |
+| Left in hand | Tile values (twice for pairs), 101 per joker, not doubled; never opened: 202 |
+| Penalties | 101 for throwing a playable tile or a joker, except as the finishing discard |
+| The stock runs out | Hands are scored as above without a finisher; nothing if nobody opened (`DEAD0`: only jokers count) |
+| All four open with pairs | The hand is void |
+
+Left out: pairing with the indicator, bonuses for very high openings, and the extra penalty when the next
+player opens with your discard.  One simplification: a player who opens or lays melds lays the best arrangement the solver finds
+(with the option to hold a joker back), so the choices are when, not which melds.
+
+## Files
+
+`solver.h` finds the best arrangement of a hand exactly (tested against brute force), `game.h` has the rules,
+`native.cpp` the network inputs and scripted bots, `engine.py` the Python side, `model.py` the networks,
+`train.py` the training, `arena.py` matches in which every deal is replayed with swapped seats.
+
+## Method
+
+Actor-critic (PPO) without tree search or human games. The policy sees only what a player sees; the value,
+used only in training, also sees the other hands and the next four tiles. The reward is points better than
+the table (solo) or than the other team. Half the tables are team tables; 25% of hands include earlier versions.
+
+## How much is luck
+
+Scripted bots on the same deals (4,000 solo or 2,000 team hands), points per hand:
+
+| | Solo | Teams |
+| --- | --- | --- |
+| Careful against careless | +91.5 ± 3.4 | +97.6 ± 5.0 |
+| Spread of a single hand | 145 | 171 |
+
+Skill matters a lot over a game of 11 hands, and little in one hand.

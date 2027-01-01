@@ -16,3 +16,8 @@ hubworld/runs/*/train.out
 hubworld/web/dist/
 hubworld/web/art/
 hubworld/web/art_raw/
+# 101 Okey: selected checkpoints are added by hand (git add -f) so that they survive the machine
+okey101/runs/*.out
+okey101/runs/*/iter*.pt
+okey101/runs/*/latest.pt
+okey101/runs/*/log.jsonl
