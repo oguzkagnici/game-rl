@@ -32,10 +32,10 @@ player opens with your discard.  One simplification: a player who opens or lays 
 
 ## Playing against it
 
-`python web/build.py` (needs `pip install ziglang`) writes `web/dist/okey101-standalone.html`, which opens from disk: you against three
+`python web/build.py` (needs `pip install ziglang`) writes `web/dist/okey101-standalone.html`, and `okey101-tr.html` (the same in Turkish, words in `web/tr.py`), which open from disk: you against three
 bots, alone or with a bot partner. The engine runs as WebAssembly (`web/wasm.cpp`), the network in JavaScript, and the
 look-ahead is the one measured below (6 ideas, 200 reshuffles). On the page you may also lay exactly the tiles you select.
-`node tests/browser_check.js <out dir> [team] [width]` plays three hands through the page's buttons.
+`node tests/browser_check.js <out dir> [team] [width] [en|tr]` plays three hands through the page's buttons.
 
 ## Method
 

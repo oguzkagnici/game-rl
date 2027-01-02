@@ -2,7 +2,8 @@
 
     python web/build.py [runs/expert/iter00810.pt]        (needs: pip install ziglang)
 
-Writes web/dist/index.html with bot.js beside it (to publish) and web/dist/okey101-standalone.html (one file, opens from disk).
+Writes web/dist/index.html with bot.js beside it (to publish) and web/dist/okey101-standalone.html (one file, opens from disk);
+index-tr.html and okey101-tr.html are the same in Turkish (tr.py).
 """
 import base64
 import json
@@ -17,6 +18,7 @@ import torch
 
 import engine as E
 import model as M
+from tr import turkish
 
 
 def main(ckpt):
@@ -37,8 +39,9 @@ def main(ckpt):
     js = f"window.OKEY = {json.dumps(data)};\n"
     page = open(f"{HERE}/template.html").read()
     open(f"{HERE}/dist/bot.js", "w").write(js)
-    open(f"{HERE}/dist/index.html", "w").write(page)
-    open(f"{HERE}/dist/okey101-standalone.html", "w").write(page.replace('<script src="bot.js"></script>', f"<script>{js}</script>"))
+    for end, text in (("", page), ("-tr", turkish(page))):
+        open(f"{HERE}/dist/index{end}.html", "w").write(text)
+        open(f"{HERE}/dist/okey101{end or '-standalone'}.html", "w").write(text.replace('<script src="bot.js"></script>', f"<script>{js}</script>"))
     print(f"built from {ckpt}: page {len(page) // 1024} KB, bot {len(js) // 1024} KB")
 
 
