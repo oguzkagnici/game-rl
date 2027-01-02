@@ -130,12 +130,24 @@ struct Pool { int n; std::vector<Game> g; std::vector<uint32_t> rng; };
 
 // Look-ahead: reshuffle what the player to move cannot see, try each candidate action in the same n worlds and play
 // them out with the scripted bot.  val[c] = mean points better than the table (or the other team); sd of the mean differences is left to the caller.
-static void redeal(Game& g, std::mt19937& r) {
+static void redeal(Game& g, std::mt19937& r, const float* bel) {
     int p = g.cur; std::vector<int8_t> pool;
     for (int q = 0; q < 4; q++) if (q != p) for (int t = 0; t < NK; t++) for (int k = 0; k < g.hand[q][t]; k++) pool.push_back((int8_t)t);
     for (int i = g.sp; i < g.nstock; i++) pool.push_back(g.stock[i]);
     for (int i = (int)pool.size() - 1; i > 0; i--) std::swap(pool[i], pool[r() % (i + 1)]);
     int k = 0;
+    if (bel) {                                         // bel[t][0..2]: how likely the next seats hold tile t, [3]: the stock, beyond the room they have
+        int room[4]; for (int s = 0; s < 3; s++) { int q = (p + 1 + s) & 3; room[s] = g.hn[q]; memset(g.hand[q], 0, NK); g.dirty[q] = true; }
+        room[3] = g.nstock - g.sp; int8_t rest[20]; int nr = 0;
+        for (int t : pool) {
+            float w[4], sum = 0; for (int s = 0; s < 4; s++) sum += w[s] = room[s] * bel[t * 4 + s];
+            float u = (r() >> 8) * (1.f / 16777216) * sum; int s = 0; while (s < 3 && (u >= w[s] || !room[s])) u -= w[s], s++;
+            while (!room[s]) s = (s + 1) & 3;
+            room[s]--; if (s < 3) g.hand[(p + 1 + s) & 3][t]++; else rest[nr++] = (int8_t)t;
+        }
+        for (int i = nr - 1; i > 0; i--) std::swap(rest[i], rest[r() % (i + 1)]);
+        memcpy(g.stock + g.sp, rest, nr); return;
+    }
     for (int q = 0; q < 4; q++) if (q != p) { memset(g.hand[q], 0, NK); for (int i = 0; i < g.hn[q]; i++) g.hand[q][pool[k++]]++; g.dirty[q] = true; }
     for (int i = g.sp; i < g.nstock; i++) g.stock[i] = pool[k++];
 }
@@ -144,13 +156,13 @@ static float worth(const Game& g, int p) {
     if (g.team()) return (s[(p + 1) & 3] + s[(p + 3) & 3] - s[p] - s[p ^ 2]) * .5f;
     return (s[0] + s[1] + s[2] + s[3] - s[p]) / 3.f - s[p];
 }
-extern "C" void ok_search(void* v, const int* ids, const int* cand, int k, int C, int n, uint32_t seed, int kind, float* val) {
+extern "C" void ok_search(void* v, const int* ids, const int* cand, int k, int C, int n, uint32_t seed, int kind, float* val, const float* bel) {
     auto* p = (Pool*)v;
     #pragma omp parallel for schedule(dynamic, 1) collapse(2)
     for (int j = 0; j < k; j++) for (int w = 0; w < n; w++) {
         const Game& g0 = p->g[ids[j]]; int me = g0.cur;
         std::mt19937 r(seed * 1000003u + j * 7919u + w);
-        Game g1 = g0; redeal(g1, r); uint32_t s0 = r() | 1;
+        Game g1 = g0; redeal(g1, r, bel ? bel + (size_t)j * NK * 4 : nullptr); uint32_t s0 = r() | 1;
         for (int c = 0; c < C; c++) { int a = cand[j * C + c]; if (a < 0) continue;
             Game g = g1; uint32_t rng = s0; g.step(a);
             while (!g.over) g.step(bot(g, kind, rng));
