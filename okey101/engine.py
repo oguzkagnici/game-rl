@@ -27,7 +27,8 @@ for name, res, args in [
     ("ok_step", None, [_vp, _i32, _i32, _i, _i32]), ("ok_obs", None, [_vp, _i32, _i, _f32, _u8]),
     ("ok_bot", None, [_vp, _i32, _i, _i, _i32]), ("ok_fuzz", _i, [_i, _u, _i, ctypes.c_char_p]),
     ("ok_solve", _i, [_i8, _i, _i8, _i32]), ("ok_view", None, [_vp, _i, _i8, _i32]),
-    ("ok_set", None, [_vp, _i, _i8, _i32, _i, _i]), ("ok_play", _i, [_vp, _i, _i]), ("ok_scores", None, [_vp, _i, _i32]),
+    ("ok_set", None, [_vp, _i, _i8, _i32, _i, _i]), ("ok_play", _i, [_vp, _i, _i]),
+    ("ok_search", None, [_vp, _i32, _i32, _i, _i, _i, _u, _i, _f32]), ("ok_scores", None, [_vp, _i, _i32]),
 ]:
     fn = getattr(_lib, name)
     fn.restype, fn.argtypes = res, args
@@ -77,6 +78,13 @@ class Pool:
         a = np.zeros(len(ids), np.int32)
         _lib.ok_bot(self._p, np.ascontiguousarray(ids, np.int32), len(ids), kind, a)
         return a
+
+    def search(self, ids, cand, n, seed=0, kind=2):
+        """Mean result of each candidate action (-1: none) over n reshuffles of the unseen tiles, played out by a scripted bot."""
+        val = np.zeros(cand.shape, np.float32)
+        _lib.ok_search(self._p, np.ascontiguousarray(ids, np.int32), np.ascontiguousarray(cand, np.int32), len(ids), cand.shape[1], n, seed, kind, val)
+        val[cand < 0] = -1e9
+        return val
 
     def view(self, i):
         h, v = np.zeros((4, NK), np.int8), np.zeros(11, np.int32)

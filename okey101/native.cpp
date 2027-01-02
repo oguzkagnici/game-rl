@@ -108,6 +108,38 @@ static int bot(Game& g, int kind, uint32_t& rng) {
 
 struct Pool { int n; std::vector<Game> g; std::vector<uint32_t> rng; };
 
+// Look-ahead: reshuffle what the player to move cannot see, try each candidate action in the same n worlds and play
+// them out with the scripted bot.  val[c] = mean points better than the table (or the other team); sd of the mean differences is left to the caller.
+static void redeal(Game& g, std::mt19937& r) {
+    int p = g.cur; std::vector<int8_t> pool;
+    for (int q = 0; q < 4; q++) if (q != p) for (int t = 0; t < NK; t++) for (int k = 0; k < g.hand[q][t]; k++) pool.push_back((int8_t)t);
+    for (int i = g.sp; i < g.nstock; i++) pool.push_back(g.stock[i]);
+    for (int i = (int)pool.size() - 1; i > 0; i--) std::swap(pool[i], pool[r() % (i + 1)]);
+    int k = 0;
+    for (int q = 0; q < 4; q++) if (q != p) { memset(g.hand[q], 0, NK); for (int i = 0; i < g.hn[q]; i++) g.hand[q][pool[k++]]++; g.dirty[q] = true; }
+    for (int i = g.sp; i < g.nstock; i++) g.stock[i] = pool[k++];
+}
+static float worth(const Game& g, int p) {
+    const int* s = g.score;
+    if (g.team()) return (s[(p + 1) & 3] + s[(p + 3) & 3] - s[p] - s[p ^ 2]) * .5f;
+    return (s[0] + s[1] + s[2] + s[3] - s[p]) / 3.f - s[p];
+}
+extern "C" void ok_search(void* v, const int* ids, const int* cand, int k, int C, int n, uint32_t seed, int kind, float* val) {
+    auto* p = (Pool*)v;
+    #pragma omp parallel for schedule(dynamic, 1) collapse(2)
+    for (int j = 0; j < k; j++) for (int w = 0; w < n; w++) {
+        const Game& g0 = p->g[ids[j]]; int me = g0.cur;
+        std::mt19937 r(seed * 1000003u + j * 7919u + w);
+        Game g1 = g0; redeal(g1, r); uint32_t s0 = r() | 1;
+        for (int c = 0; c < C; c++) { int a = cand[j * C + c]; if (a < 0) continue;
+            Game g = g1; uint32_t rng = s0; g.step(a);
+            while (!g.over) g.step(bot(g, kind, rng));
+            float x = worth(g, me) / n;
+            #pragma omp atomic
+            val[j * C + c] += x; }
+    }
+}
+
 static const char* check(const Game& g) {                // tiles are conserved and every meld is valid
     int cnt[NK] = {}; cnt[g.ind]++;
     for (int p = 0; p < 4; p++) { int n = 0; for (int t = 0; t < NK; t++) { if (g.hand[p][t] < 0) return "negative"; cnt[t] += g.hand[p][t]; n += g.hand[p][t]; } if (n != g.hn[p]) return "hand size"; }

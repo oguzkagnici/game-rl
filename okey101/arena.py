@@ -1,5 +1,6 @@
 """Matches on the same deals: every deal is replayed with the sides in swapped seats, which removes most card luck."""
 import numpy as np
+import torch
 
 import engine as E
 
@@ -10,6 +11,23 @@ class Bot:
 
     def act(self, pool, ids):
         return pool.bot(ids, self.kind)
+
+
+class Search:
+    """Look-ahead: the network's `top` best ideas, each played out in the same `worlds` by the careful bot."""
+
+    def __init__(self, net, worlds=64, top=6):
+        self.net, self.worlds, self.top, self.n = net, worlds, top, 0
+
+    def act(self, pool, ids):
+        x, legal = pool.obs(ids)
+        with torch.inference_mode():
+            l = self.net.policy(torch.from_numpy(x), torch.from_numpy(legal).bool()).numpy()
+        c = np.argsort(-l, 1)[:, :self.top].astype(np.int32)
+        c[~np.take_along_axis(legal.astype(bool), c.astype(np.int64), 1)] = -1
+        self.n += 1
+        v = pool.search(ids, c, self.worlds, self.n)
+        return c[np.arange(len(ids)), v.argmax(1)]
 
 
 def play(seats, seeds, rules, log=None):
