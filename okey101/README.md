@@ -28,13 +28,34 @@ player opens with your discard.  One simplification: a player who opens or lays 
 
 `solver.h` finds the best arrangement of a hand exactly (tested against brute force), `game.h` has the rules,
 `native.cpp` the network inputs and scripted bots, `engine.py` the Python side, `model.py` the networks,
-`train.py` the training, `arena.py` matches in which every deal is replayed with swapped seats.
+`train.py` the first training (actor-critic), `expert.py` the second (learning from look-ahead), `arena.py` matches in which every deal is replayed with swapped seats.
 
 ## Method
 
-Actor-critic (PPO) without tree search or human games. The policy sees only what a player sees; the value,
-used only in training, also sees the other hands and the next four tiles. The reward is points better than
-the table (solo) or than the other team. Half the tables are team tables; 25% of hands include earlier versions.
+No human games are used in either stage.
+
+1. `train.py`, 1.9 hours: actor-critic (PPO) self-play. The policy sees only what a player sees; the value,
+   used only in training, also sees the other hands and the next four tiles. The reward is points better than
+   the table (solo) or than the other team. Half the tables are team tables; 25% of hands include earlier versions.
+   It stalled level with the careful scripted bot: one result is too noisy to show which discard was better.
+2. `expert.py`, 1.85 hours: in each self-play position up to 8 actions are tried in the same 8 reshuffles of the
+   unseen tiles, played out by the careful bot, and the policy moves towards what did better.
+
+`arena.Search` uses the same look-ahead while playing (the network's 6 best ideas, 200 reshuffles).
+
+## Results
+
+Points per hand better than the opponent, every deal replayed with swapped seats, 95% intervals:
+
+| | Solo | Teams |
+| --- | --- | --- |
+| Stage 1 (`runs/main/iter00398.pt`) against careful | -0.4 ± 0.9 | +2.3 ± 1.6 |
+| Stage 2 (`runs/expert/iter00271.pt`) against careful | +3.4 ± 0.9 | +7.1 ± 1.6 |
+| Stage 2 against stage 1 | +3.5 ± 1.0 | +5.8 ± 1.5 |
+| Stage 2 with look-ahead against careful | +10.1 ± 2.7 | +19.6 ± 4.4 |
+| Stage 2 with look-ahead against stage 2 | +4.3 ± 2.7 | +7.3 ± 4.1 |
+
+Not measured against people.
 
 ## How much is luck
 
