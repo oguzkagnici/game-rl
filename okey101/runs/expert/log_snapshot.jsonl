@@ -1,0 +1,271 @@
+{"iter": 1, "hours": 0.008, "seen": 16128, "loss": -3.0875, "gain": 8.45, "start_gain": 8.43, "play_s": 25.5, "train_s": 2.9}
+{"iter": 2, "hours": 0.014, "seen": 32256, "loss": -3.4973, "gain": 10.7, "start_gain": 10.71, "play_s": 19.4, "train_s": 3.2}
+{"iter": 3, "hours": 0.02, "seen": 48384, "loss": -3.7066, "gain": 10.97, "start_gain": 10.89, "play_s": 17.6, "train_s": 2.7}
+{"iter": 4, "hours": 0.026, "seen": 64512, "loss": -3.6963, "gain": 10.04, "start_gain": 9.91, "play_s": 19.8, "train_s": 3.0}
+{"iter": 5, "hours": 0.032, "seen": 80640, "loss": -3.7088, "gain": 10.19, "start_gain": 10.09, "play_s": 18.9, "train_s": 2.6}
+{"iter": 6, "hours": 0.038, "seen": 96768, "loss": -3.7037, "gain": 10.15, "start_gain": 10.02, "play_s": 18.6, "train_s": 2.8}
+{"iter": 7, "hours": 0.044, "seen": 112896, "loss": -3.6907, "gain": 10.27, "start_gain": 10.13, "play_s": 19.3, "train_s": 2.9}
+{"iter": 8, "hours": 0.05, "seen": 129024, "loss": -3.6583, "gain": 10.14, "start_gain": 10.02, "play_s": 19.2, "train_s": 2.9}
+{"iter": 9, "hours": 0.056, "seen": 145152, "loss": -3.6772, "gain": 10.35, "start_gain": 10.25, "play_s": 18.1, "train_s": 2.9}
+{"iter": 10, "hours": 0.062, "seen": 161280, "loss": -3.6594, "gain": 10.24, "start_gain": 10.13, "play_s": 19.3, "train_s": 2.7, "careful_solo": 0.6, "careful_team": 2.3}
+{"iter": 11, "hours": 0.07, "seen": 177408, "loss": -3.6714, "gain": 10.03, "start_gain": 9.94, "play_s": 19.3, "train_s": 2.8}
+{"iter": 12, "hours": 0.076, "seen": 193536, "loss": -3.6807, "gain": 10.17, "start_gain": 9.98, "play_s": 18.4, "train_s": 2.7}
+{"iter": 13, "hours": 0.082, "seen": 209664, "loss": -3.6825, "gain": 10.11, "start_gain": 10.07, "play_s": 19.2, "train_s": 3.2}
+{"iter": 14, "hours": 0.088, "seen": 225792, "loss": -3.6622, "gain": 10.33, "start_gain": 10.2, "play_s": 18.8, "train_s": 2.8}
+{"iter": 15, "hours": 0.095, "seen": 241920, "loss": -3.6191, "gain": 10.33, "start_gain": 10.2, "play_s": 19.6, "train_s": 2.7}
+{"iter": 16, "hours": 0.101, "seen": 258048, "loss": -3.6525, "gain": 10.34, "start_gain": 10.12, "play_s": 19.5, "train_s": 2.7}
+{"iter": 17, "hours": 0.108, "seen": 274176, "loss": -3.6423, "gain": 10.47, "start_gain": 10.34, "play_s": 23.9, "train_s": 2.8}
+{"iter": 18, "hours": 0.115, "seen": 290304, "loss": -3.6292, "gain": 10.39, "start_gain": 10.18, "play_s": 20.0, "train_s": 3.7}
+{"iter": 19, "hours": 0.121, "seen": 306432, "loss": -3.6642, "gain": 10.05, "start_gain": 9.91, "play_s": 19.3, "train_s": 2.8}
+{"iter": 20, "hours": 0.127, "seen": 322560, "loss": -3.6154, "gain": 10.28, "start_gain": 10.09, "play_s": 19.2, "train_s": 2.8, "careful_solo": 1.1, "careful_team": 2.9}
+{"iter": 21, "hours": 0.135, "seen": 338688, "loss": -3.6521, "gain": 10.47, "start_gain": 10.23, "play_s": 18.9, "train_s": 2.8}
+{"iter": 22, "hours": 0.141, "seen": 354816, "loss": -3.6143, "gain": 10.38, "start_gain": 10.26, "play_s": 19.1, "train_s": 3.0}
+{"iter": 23, "hours": 0.147, "seen": 370944, "loss": -3.6561, "gain": 10.72, "start_gain": 10.54, "play_s": 18.6, "train_s": 2.9}
+{"iter": 24, "hours": 0.153, "seen": 387072, "loss": -3.6445, "gain": 10.32, "start_gain": 10.19, "play_s": 18.8, "train_s": 2.9}
+{"iter": 25, "hours": 0.159, "seen": 403200, "loss": -3.6303, "gain": 10.65, "start_gain": 10.51, "play_s": 19.2, "train_s": 2.9}
+{"iter": 26, "hours": 0.165, "seen": 419328, "loss": -3.6699, "gain": 10.48, "start_gain": 10.3, "play_s": 18.9, "train_s": 3.1}
+{"iter": 27, "hours": 0.171, "seen": 435456, "loss": -3.6236, "gain": 10.34, "start_gain": 10.18, "play_s": 19.0, "train_s": 3.0}
+{"iter": 28, "hours": 0.178, "seen": 451584, "loss": -3.618, "gain": 10.1, "start_gain": 9.89, "play_s": 20.9, "train_s": 2.9}
+{"iter": 29, "hours": 0.184, "seen": 467712, "loss": -3.6304, "gain": 10.58, "start_gain": 10.39, "play_s": 18.5, "train_s": 3.0}
+{"iter": 30, "hours": 0.19, "seen": 483840, "loss": -3.6632, "gain": 11.0, "start_gain": 10.84, "play_s": 20.1, "train_s": 2.9, "careful_solo": 0.7, "careful_team": 2.9}
+{"iter": 31, "hours": 0.198, "seen": 499968, "loss": -3.6051, "gain": 10.78, "start_gain": 10.53, "play_s": 18.6, "train_s": 2.8}
+{"iter": 32, "hours": 0.205, "seen": 516096, "loss": -3.6244, "gain": 10.34, "start_gain": 10.2, "play_s": 21.5, "train_s": 2.9}
+{"iter": 33, "hours": 0.212, "seen": 532224, "loss": -3.6283, "gain": 9.92, "start_gain": 9.72, "play_s": 19.6, "train_s": 4.8}
+{"iter": 34, "hours": 0.218, "seen": 548352, "loss": -3.6146, "gain": 9.9, "start_gain": 9.65, "play_s": 20.3, "train_s": 2.8}
+{"iter": 35, "hours": 0.225, "seen": 564480, "loss": -3.5866, "gain": 10.2, "start_gain": 9.91, "play_s": 21.3, "train_s": 3.0}
+{"iter": 36, "hours": 0.231, "seen": 580608, "loss": -3.6313, "gain": 10.18, "start_gain": 9.93, "play_s": 18.3, "train_s": 2.8}
+{"iter": 37, "hours": 0.238, "seen": 596736, "loss": -3.6295, "gain": 10.11, "start_gain": 9.84, "play_s": 21.9, "train_s": 3.4}
+{"iter": 38, "hours": 0.245, "seen": 612864, "loss": -3.6232, "gain": 10.67, "start_gain": 10.44, "play_s": 22.8, "train_s": 3.0}
+{"iter": 39, "hours": 0.251, "seen": 628992, "loss": -3.6067, "gain": 10.25, "start_gain": 9.98, "play_s": 20.1, "train_s": 2.9}
+{"iter": 40, "hours": 0.259, "seen": 645120, "loss": -3.6195, "gain": 10.61, "start_gain": 10.43, "play_s": 23.5, "train_s": 2.8, "careful_solo": 0.6, "careful_team": 3.2}
+{"iter": 41, "hours": 0.267, "seen": 661248, "loss": -3.592, "gain": 10.54, "start_gain": 10.28, "play_s": 19.9, "train_s": 3.0}
+{"iter": 42, "hours": 0.273, "seen": 677376, "loss": -3.5811, "gain": 10.74, "start_gain": 10.42, "play_s": 19.9, "train_s": 3.1}
+{"iter": 43, "hours": 0.281, "seen": 693504, "loss": -3.5735, "gain": 10.49, "start_gain": 10.31, "play_s": 23.9, "train_s": 4.8}
+{"iter": 44, "hours": 0.289, "seen": 709632, "loss": -3.6042, "gain": 10.52, "start_gain": 10.26, "play_s": 22.8, "train_s": 2.9}
+{"iter": 45, "hours": 0.295, "seen": 725760, "loss": -3.5841, "gain": 10.73, "start_gain": 10.43, "play_s": 21.1, "train_s": 3.1}
+{"iter": 46, "hours": 0.302, "seen": 741888, "loss": -3.5995, "gain": 10.39, "start_gain": 10.19, "play_s": 21.0, "train_s": 2.7}
+{"iter": 47, "hours": 0.308, "seen": 758016, "loss": -3.6213, "gain": 10.43, "start_gain": 10.19, "play_s": 19.3, "train_s": 3.0}
+{"iter": 48, "hours": 0.314, "seen": 774144, "loss": -3.5827, "gain": 10.83, "start_gain": 10.47, "play_s": 19.6, "train_s": 2.9}
+{"iter": 49, "hours": 0.322, "seen": 790272, "loss": -3.6113, "gain": 10.35, "start_gain": 10.07, "play_s": 21.1, "train_s": 5.1}
+{"iter": 50, "hours": 0.329, "seen": 806400, "loss": -3.6326, "gain": 10.34, "start_gain": 10.03, "play_s": 22.9, "train_s": 3.2, "careful_solo": 0.5, "careful_team": 4.2}
+{"iter": 51, "hours": 0.34, "seen": 822528, "loss": -3.5935, "gain": 10.53, "start_gain": 10.21, "play_s": 27.1, "train_s": 3.0}
+{"iter": 52, "hours": 0.347, "seen": 838656, "loss": -3.607, "gain": 10.57, "start_gain": 10.4, "play_s": 22.8, "train_s": 3.0}
+{"iter": 53, "hours": 0.355, "seen": 854784, "loss": -3.6056, "gain": 10.69, "start_gain": 10.44, "play_s": 23.4, "train_s": 4.8}
+{"iter": 54, "hours": 0.364, "seen": 870912, "loss": -3.6244, "gain": 10.39, "start_gain": 10.19, "play_s": 27.5, "train_s": 5.2}
+{"iter": 55, "hours": 0.372, "seen": 887040, "loss": -3.5397, "gain": 10.31, "start_gain": 10.1, "play_s": 27.6, "train_s": 3.1}
+{"iter": 56, "hours": 0.382, "seen": 903168, "loss": -3.5716, "gain": 10.62, "start_gain": 10.44, "play_s": 30.4, "train_s": 4.1}
+{"iter": 57, "hours": 0.389, "seen": 919296, "loss": -3.6302, "gain": 10.3, "start_gain": 10.07, "play_s": 21.1, "train_s": 5.2}
+{"iter": 58, "hours": 0.398, "seen": 935424, "loss": -3.574, "gain": 10.41, "start_gain": 10.25, "play_s": 27.1, "train_s": 3.4}
+{"iter": 59, "hours": 0.406, "seen": 951552, "loss": -3.5535, "gain": 10.69, "start_gain": 10.45, "play_s": 24.5, "train_s": 4.9}
+{"iter": 60, "hours": 0.414, "seen": 967680, "loss": -3.5377, "gain": 10.43, "start_gain": 10.13, "play_s": 25.5, "train_s": 3.1, "careful_solo": 2.1, "careful_team": 4.6}
+{"iter": 61, "hours": 0.424, "seen": 983808, "loss": -3.5418, "gain": 9.97, "start_gain": 9.76, "play_s": 22.6, "train_s": 5.0}
+{"iter": 62, "hours": 0.433, "seen": 999936, "loss": -3.5366, "gain": 9.97, "start_gain": 9.68, "play_s": 26.9, "train_s": 5.1}
+{"iter": 63, "hours": 0.441, "seen": 1016064, "loss": -3.5399, "gain": 9.89, "start_gain": 9.63, "play_s": 27.1, "train_s": 2.8}
+{"iter": 64, "hours": 0.448, "seen": 1032192, "loss": -3.5291, "gain": 10.64, "start_gain": 10.39, "play_s": 21.3, "train_s": 3.0}
+{"iter": 65, "hours": 0.455, "seen": 1048320, "loss": -3.5008, "gain": 10.31, "start_gain": 10.06, "play_s": 21.8, "train_s": 4.9}
+{"iter": 66, "hours": 0.462, "seen": 1064448, "loss": -3.519, "gain": 10.3, "start_gain": 10.06, "play_s": 20.6, "train_s": 4.0}
+{"iter": 67, "hours": 0.468, "seen": 1080576, "loss": -3.5178, "gain": 10.42, "start_gain": 10.11, "play_s": 19.3, "train_s": 3.0}
+{"iter": 68, "hours": 0.475, "seen": 1096704, "loss": -3.528, "gain": 10.76, "start_gain": 10.4, "play_s": 20.9, "train_s": 3.7}
+{"iter": 69, "hours": 0.482, "seen": 1112832, "loss": -3.5515, "gain": 10.62, "start_gain": 10.3, "play_s": 19.8, "train_s": 3.8}
+{"iter": 70, "hours": 0.488, "seen": 1128960, "loss": -3.5159, "gain": 10.41, "start_gain": 10.19, "play_s": 20.4, "train_s": 3.5, "careful_solo": 2.4, "careful_team": 6.1}
+{"iter": 71, "hours": 0.498, "seen": 1145088, "loss": -3.5147, "gain": 10.78, "start_gain": 10.45, "play_s": 23.3, "train_s": 4.4}
+{"iter": 72, "hours": 0.505, "seen": 1161216, "loss": -3.5263, "gain": 10.68, "start_gain": 10.32, "play_s": 21.1, "train_s": 3.0}
+{"iter": 73, "hours": 0.513, "seen": 1177344, "loss": -3.5019, "gain": 10.39, "start_gain": 10.06, "play_s": 27.9, "train_s": 3.0}
+{"iter": 74, "hours": 0.52, "seen": 1193472, "loss": -3.5019, "gain": 10.36, "start_gain": 10.04, "play_s": 21.5, "train_s": 2.9}
+{"iter": 75, "hours": 0.528, "seen": 1209600, "loss": -3.4899, "gain": 10.47, "start_gain": 10.13, "play_s": 22.9, "train_s": 4.9}
+{"iter": 76, "hours": 0.536, "seen": 1225728, "loss": -3.4732, "gain": 10.1, "start_gain": 9.78, "play_s": 24.1, "train_s": 4.2}
+{"iter": 77, "hours": 0.543, "seen": 1241856, "loss": -3.5266, "gain": 10.23, "start_gain": 9.99, "play_s": 19.5, "train_s": 4.9}
+{"iter": 78, "hours": 0.55, "seen": 1257984, "loss": -3.4962, "gain": 10.61, "start_gain": 10.31, "play_s": 22.1, "train_s": 4.3}
+{"iter": 79, "hours": 0.557, "seen": 1274112, "loss": -3.5027, "gain": 10.51, "start_gain": 10.13, "play_s": 22.6, "train_s": 3.2}
+{"iter": 80, "hours": 0.564, "seen": 1290240, "loss": -3.4711, "gain": 10.76, "start_gain": 10.45, "play_s": 22.0, "train_s": 2.9, "careful_solo": 3.1, "careful_team": 7.4}
+{"iter": 81, "hours": 0.574, "seen": 1306368, "loss": -3.5107, "gain": 10.47, "start_gain": 10.15, "play_s": 24.8, "train_s": 5.0}
+{"iter": 82, "hours": 0.58, "seen": 1322496, "loss": -3.5071, "gain": 9.88, "start_gain": 9.59, "play_s": 20.3, "train_s": 3.1}
+{"iter": 83, "hours": 0.588, "seen": 1338624, "loss": -3.4593, "gain": 10.36, "start_gain": 10.09, "play_s": 20.5, "train_s": 4.9}
+{"iter": 84, "hours": 0.594, "seen": 1354752, "loss": -3.4996, "gain": 10.75, "start_gain": 10.46, "play_s": 21.3, "train_s": 3.2}
+{"iter": 85, "hours": 0.601, "seen": 1370880, "loss": -3.4606, "gain": 10.39, "start_gain": 10.11, "play_s": 19.6, "train_s": 3.1}
+{"iter": 86, "hours": 0.607, "seen": 1387008, "loss": -3.474, "gain": 10.45, "start_gain": 10.13, "play_s": 20.0, "train_s": 3.1}
+{"iter": 87, "hours": 0.613, "seen": 1403136, "loss": -3.5121, "gain": 10.31, "start_gain": 9.88, "play_s": 18.3, "train_s": 3.0}
+{"iter": 88, "hours": 0.619, "seen": 1419264, "loss": -3.487, "gain": 10.55, "start_gain": 10.22, "play_s": 18.6, "train_s": 3.0}
+{"iter": 89, "hours": 0.625, "seen": 1435392, "loss": -3.4982, "gain": 10.43, "start_gain": 10.09, "play_s": 19.8, "train_s": 3.0}
+{"iter": 90, "hours": 0.631, "seen": 1451520, "loss": -3.4877, "gain": 10.88, "start_gain": 10.55, "play_s": 18.6, "train_s": 3.2, "careful_solo": 4.0, "careful_team": 5.5}
+{"iter": 91, "hours": 0.639, "seen": 1467648, "loss": -3.5119, "gain": 10.62, "start_gain": 10.27, "play_s": 19.3, "train_s": 3.3}
+{"iter": 92, "hours": 0.646, "seen": 1483776, "loss": -3.5101, "gain": 10.55, "start_gain": 10.28, "play_s": 19.2, "train_s": 3.1}
+{"iter": 93, "hours": 0.652, "seen": 1499904, "loss": -3.4743, "gain": 10.45, "start_gain": 10.19, "play_s": 19.6, "train_s": 3.0}
+{"iter": 94, "hours": 0.659, "seen": 1516032, "loss": -3.4946, "gain": 10.22, "start_gain": 9.99, "play_s": 21.4, "train_s": 3.1}
+{"iter": 95, "hours": 0.665, "seen": 1532160, "loss": -3.5133, "gain": 10.29, "start_gain": 9.98, "play_s": 19.7, "train_s": 3.2}
+{"iter": 96, "hours": 0.671, "seen": 1548288, "loss": -3.5228, "gain": 10.32, "start_gain": 9.95, "play_s": 19.1, "train_s": 3.0}
+{"iter": 97, "hours": 0.677, "seen": 1564416, "loss": -3.5044, "gain": 10.19, "start_gain": 9.89, "play_s": 19.4, "train_s": 3.0}
+{"iter": 98, "hours": 0.684, "seen": 1580544, "loss": -3.5242, "gain": 10.29, "start_gain": 9.95, "play_s": 19.4, "train_s": 3.0}
+{"iter": 99, "hours": 0.69, "seen": 1596672, "loss": -3.5033, "gain": 10.37, "start_gain": 10.0, "play_s": 19.0, "train_s": 3.1}
+{"iter": 100, "hours": 0.696, "seen": 1612800, "loss": -3.4811, "gain": 10.48, "start_gain": 10.17, "play_s": 19.4, "train_s": 2.9, "careful_solo": 3.9, "careful_team": 5.2}
+{"iter": 101, "hours": 0.704, "seen": 1628928, "loss": -3.5055, "gain": 10.55, "start_gain": 10.2, "play_s": 19.1, "train_s": 3.0}
+{"iter": 102, "hours": 0.71, "seen": 1645056, "loss": -3.4823, "gain": 10.44, "start_gain": 10.09, "play_s": 18.9, "train_s": 3.1}
+{"iter": 103, "hours": 0.716, "seen": 1661184, "loss": -3.5085, "gain": 10.39, "start_gain": 10.0, "play_s": 19.4, "train_s": 3.0}
+{"iter": 104, "hours": 0.723, "seen": 1677312, "loss": -3.5162, "gain": 10.36, "start_gain": 10.05, "play_s": 19.9, "train_s": 3.0}
+{"iter": 105, "hours": 0.73, "seen": 1693440, "loss": -3.4852, "gain": 10.2, "start_gain": 9.86, "play_s": 23.1, "train_s": 3.1}
+{"iter": 106, "hours": 0.736, "seen": 1709568, "loss": -3.4772, "gain": 10.2, "start_gain": 9.79, "play_s": 19.4, "train_s": 3.0}
+{"iter": 107, "hours": 0.742, "seen": 1725696, "loss": -3.5179, "gain": 10.69, "start_gain": 10.38, "play_s": 19.0, "train_s": 3.1}
+{"iter": 108, "hours": 0.749, "seen": 1741824, "loss": -3.4977, "gain": 10.36, "start_gain": 9.98, "play_s": 19.0, "train_s": 3.0}
+{"iter": 109, "hours": 0.756, "seen": 1757952, "loss": -3.5041, "gain": 10.64, "start_gain": 10.26, "play_s": 21.8, "train_s": 3.1}
+{"iter": 110, "hours": 0.762, "seen": 1774080, "loss": -3.5048, "gain": 10.77, "start_gain": 10.47, "play_s": 21.0, "train_s": 3.0, "careful_solo": 3.3, "careful_team": 8.0}
+{"iter": 111, "hours": 0.771, "seen": 1790208, "loss": -3.4242, "gain": 10.67, "start_gain": 10.37, "play_s": 20.8, "train_s": 3.2}
+{"iter": 112, "hours": 0.778, "seen": 1806336, "loss": -3.533, "gain": 10.86, "start_gain": 10.5, "play_s": 19.9, "train_s": 3.1}
+{"iter": 113, "hours": 0.784, "seen": 1822464, "loss": -3.4769, "gain": 10.48, "start_gain": 10.14, "play_s": 20.4, "train_s": 3.2}
+{"iter": 114, "hours": 0.79, "seen": 1838592, "loss": -3.508, "gain": 10.59, "start_gain": 10.22, "play_s": 19.3, "train_s": 3.3}
+{"iter": 115, "hours": 0.797, "seen": 1854720, "loss": -3.4996, "gain": 10.9, "start_gain": 10.59, "play_s": 19.6, "train_s": 3.1}
+{"iter": 116, "hours": 0.803, "seen": 1870848, "loss": -3.5069, "gain": 10.36, "start_gain": 9.91, "play_s": 21.0, "train_s": 3.3}
+{"iter": 117, "hours": 0.81, "seen": 1886976, "loss": -3.4945, "gain": 10.74, "start_gain": 10.37, "play_s": 20.8, "train_s": 3.0}
+{"iter": 118, "hours": 0.816, "seen": 1903104, "loss": -3.4878, "gain": 10.53, "start_gain": 10.28, "play_s": 18.5, "train_s": 3.1}
+{"iter": 119, "hours": 0.822, "seen": 1919232, "loss": -3.4866, "gain": 10.91, "start_gain": 10.51, "play_s": 19.5, "train_s": 2.9}
+{"iter": 120, "hours": 0.829, "seen": 1935360, "loss": -3.5019, "gain": 10.99, "start_gain": 10.63, "play_s": 19.7, "train_s": 2.9, "careful_solo": 4.2, "careful_team": 5.7}
+{"iter": 121, "hours": 0.836, "seen": 1951488, "loss": -3.5119, "gain": 10.57, "start_gain": 10.22, "play_s": 18.8, "train_s": 3.2}
+{"iter": 122, "hours": 0.843, "seen": 1967616, "loss": -3.4817, "gain": 10.19, "start_gain": 9.82, "play_s": 19.5, "train_s": 3.2}
+{"iter": 123, "hours": 0.85, "seen": 1983744, "loss": -3.5019, "gain": 10.24, "start_gain": 9.85, "play_s": 24.5, "train_s": 3.1}
+{"iter": 124, "hours": 0.857, "seen": 1999872, "loss": -3.4787, "gain": 10.45, "start_gain": 10.13, "play_s": 19.6, "train_s": 3.1}
+{"iter": 125, "hours": 0.863, "seen": 2016000, "loss": -3.5173, "gain": 10.31, "start_gain": 9.97, "play_s": 19.6, "train_s": 3.1}
+{"iter": 126, "hours": 0.87, "seen": 2032128, "loss": -3.4914, "gain": 10.78, "start_gain": 10.38, "play_s": 21.6, "train_s": 4.6}
+{"iter": 127, "hours": 0.877, "seen": 2048256, "loss": -3.5098, "gain": 10.33, "start_gain": 9.97, "play_s": 21.9, "train_s": 3.1}
+{"iter": 128, "hours": 0.884, "seen": 2064384, "loss": -3.5013, "gain": 10.06, "start_gain": 9.71, "play_s": 21.8, "train_s": 3.0}
+{"iter": 129, "hours": 0.891, "seen": 2080512, "loss": -3.4934, "gain": 10.6, "start_gain": 10.34, "play_s": 20.4, "train_s": 5.1}
+{"iter": 130, "hours": 0.898, "seen": 2096640, "loss": -3.5442, "gain": 10.81, "start_gain": 10.53, "play_s": 21.1, "train_s": 3.1, "careful_solo": 2.9, "careful_team": 6.1}
+{"iter": 131, "hours": 0.906, "seen": 2112768, "loss": -3.4948, "gain": 10.82, "start_gain": 10.47, "play_s": 19.9, "train_s": 3.4}
+{"iter": 132, "hours": 0.913, "seen": 2128896, "loss": -3.4811, "gain": 10.74, "start_gain": 10.43, "play_s": 20.8, "train_s": 4.0}
+{"iter": 133, "hours": 0.921, "seen": 2145024, "loss": -3.4831, "gain": 10.37, "start_gain": 10.03, "play_s": 25.1, "train_s": 3.8}
+{"iter": 134, "hours": 0.929, "seen": 2161152, "loss": -3.5168, "gain": 10.45, "start_gain": 10.06, "play_s": 23.8, "train_s": 4.1}
+{"iter": 135, "hours": 0.936, "seen": 2177280, "loss": -3.5107, "gain": 10.31, "start_gain": 10.04, "play_s": 22.4, "train_s": 5.1}
+{"iter": 136, "hours": 0.944, "seen": 2193408, "loss": -3.519, "gain": 10.57, "start_gain": 10.09, "play_s": 25.0, "train_s": 3.0}
+{"iter": 137, "hours": 0.952, "seen": 2209536, "loss": -3.5156, "gain": 10.18, "start_gain": 9.83, "play_s": 24.1, "train_s": 3.2}
+{"iter": 138, "hours": 0.961, "seen": 2225664, "loss": -3.5118, "gain": 10.45, "start_gain": 10.1, "play_s": 27.0, "train_s": 5.2}
+{"iter": 139, "hours": 0.969, "seen": 2241792, "loss": -3.5149, "gain": 10.38, "start_gain": 10.11, "play_s": 23.5, "train_s": 5.3}
+{"iter": 140, "hours": 0.978, "seen": 2257920, "loss": -3.5106, "gain": 10.31, "start_gain": 9.96, "play_s": 29.1, "train_s": 4.8, "careful_solo": 2.8, "careful_team": 5.2}
+{"iter": 141, "hours": 0.989, "seen": 2274048, "loss": -3.5195, "gain": 10.33, "start_gain": 9.95, "play_s": 27.6, "train_s": 3.1}
+{"iter": 142, "hours": 0.998, "seen": 2290176, "loss": -3.518, "gain": 10.86, "start_gain": 10.35, "play_s": 26.1, "train_s": 4.6}
+{"iter": 143, "hours": 1.006, "seen": 2306304, "loss": -3.5021, "gain": 10.44, "start_gain": 10.06, "play_s": 26.9, "train_s": 3.5}
+{"iter": 144, "hours": 1.014, "seen": 2322432, "loss": -3.4733, "gain": 10.48, "start_gain": 10.05, "play_s": 24.9, "train_s": 5.2}
+{"iter": 145, "hours": 1.021, "seen": 2338560, "loss": -3.5145, "gain": 10.65, "start_gain": 10.29, "play_s": 22.1, "train_s": 3.1}
+{"iter": 146, "hours": 1.028, "seen": 2354688, "loss": -3.4829, "gain": 10.56, "start_gain": 10.18, "play_s": 19.1, "train_s": 4.4}
+{"iter": 147, "hours": 1.036, "seen": 2370816, "loss": -3.4798, "gain": 10.24, "start_gain": 9.86, "play_s": 26.6, "train_s": 4.2}
+{"iter": 148, "hours": 1.044, "seen": 2386944, "loss": -3.4895, "gain": 10.69, "start_gain": 10.29, "play_s": 24.6, "train_s": 3.1}
+{"iter": 149, "hours": 1.051, "seen": 2403072, "loss": -3.5023, "gain": 10.16, "start_gain": 9.89, "play_s": 20.3, "train_s": 3.4}
+{"iter": 150, "hours": 1.058, "seen": 2419200, "loss": -3.5164, "gain": 10.6, "start_gain": 10.17, "play_s": 21.8, "train_s": 3.1, "careful_solo": 2.8, "careful_team": 9.2}
+{"iter": 151, "hours": 1.067, "seen": 2435328, "loss": -3.5278, "gain": 10.61, "start_gain": 10.22, "play_s": 22.6, "train_s": 3.0}
+{"iter": 152, "hours": 1.075, "seen": 2451456, "loss": -3.4861, "gain": 10.57, "start_gain": 10.18, "play_s": 25.6, "train_s": 4.2}
+{"iter": 153, "hours": 1.085, "seen": 2467584, "loss": -3.5275, "gain": 10.6, "start_gain": 10.24, "play_s": 30.0, "train_s": 5.1}
+{"iter": 154, "hours": 1.092, "seen": 2483712, "loss": -3.5041, "gain": 10.49, "start_gain": 10.17, "play_s": 22.2, "train_s": 3.7}
+{"iter": 155, "hours": 1.1, "seen": 2499840, "loss": -3.4737, "gain": 10.09, "start_gain": 9.7, "play_s": 25.0, "train_s": 3.2}
+{"iter": 156, "hours": 1.106, "seen": 2515968, "loss": -3.5503, "gain": 10.42, "start_gain": 10.13, "play_s": 19.0, "train_s": 3.1}
+{"iter": 157, "hours": 1.113, "seen": 2532096, "loss": -3.5115, "gain": 10.69, "start_gain": 10.3, "play_s": 19.8, "train_s": 3.1}
+{"iter": 158, "hours": 1.119, "seen": 2548224, "loss": -3.4865, "gain": 10.92, "start_gain": 10.46, "play_s": 19.5, "train_s": 3.2}
+{"iter": 159, "hours": 1.126, "seen": 2564352, "loss": -3.5081, "gain": 10.82, "start_gain": 10.42, "play_s": 20.9, "train_s": 4.5}
+{"iter": 160, "hours": 1.132, "seen": 2580480, "loss": -3.494, "gain": 10.41, "start_gain": 9.99, "play_s": 19.0, "train_s": 3.0, "careful_solo": 3.5, "careful_team": 9.5}
+{"iter": 161, "hours": 1.14, "seen": 2596608, "loss": -3.5058, "gain": 10.41, "start_gain": 9.98, "play_s": 19.1, "train_s": 3.0}
+{"iter": 162, "hours": 1.146, "seen": 2612736, "loss": -3.5059, "gain": 10.67, "start_gain": 10.29, "play_s": 18.8, "train_s": 3.0}
+{"iter": 163, "hours": 1.152, "seen": 2628864, "loss": -3.4738, "gain": 10.46, "start_gain": 10.02, "play_s": 19.5, "train_s": 3.0}
+{"iter": 164, "hours": 1.159, "seen": 2644992, "loss": -3.546, "gain": 10.3, "start_gain": 9.91, "play_s": 19.2, "train_s": 3.0}
+{"iter": 165, "hours": 1.165, "seen": 2661120, "loss": -3.5006, "gain": 10.56, "start_gain": 10.2, "play_s": 19.1, "train_s": 3.1}
+{"iter": 166, "hours": 1.171, "seen": 2677248, "loss": -3.5225, "gain": 10.29, "start_gain": 9.96, "play_s": 19.7, "train_s": 3.0}
+{"iter": 167, "hours": 1.178, "seen": 2693376, "loss": -3.5083, "gain": 10.25, "start_gain": 9.95, "play_s": 20.6, "train_s": 3.0}
+{"iter": 168, "hours": 1.184, "seen": 2709504, "loss": -3.47, "gain": 10.38, "start_gain": 10.01, "play_s": 19.3, "train_s": 3.3}
+{"iter": 169, "hours": 1.19, "seen": 2725632, "loss": -3.5118, "gain": 10.5, "start_gain": 10.04, "play_s": 20.1, "train_s": 3.0}
+{"iter": 170, "hours": 1.197, "seen": 2741760, "loss": -3.4659, "gain": 10.65, "start_gain": 10.27, "play_s": 19.1, "train_s": 2.9, "careful_solo": 3.1, "careful_team": 4.6}
+{"iter": 171, "hours": 1.204, "seen": 2757888, "loss": -3.4936, "gain": 10.75, "start_gain": 10.44, "play_s": 18.9, "train_s": 3.0}
+{"iter": 172, "hours": 1.211, "seen": 2774016, "loss": -3.4914, "gain": 10.95, "start_gain": 10.58, "play_s": 19.5, "train_s": 3.1}
+{"iter": 173, "hours": 1.217, "seen": 2790144, "loss": -3.4921, "gain": 10.29, "start_gain": 9.98, "play_s": 18.7, "train_s": 3.1}
+{"iter": 174, "hours": 1.223, "seen": 2806272, "loss": -3.4937, "gain": 10.32, "start_gain": 9.96, "play_s": 19.1, "train_s": 3.1}
+{"iter": 175, "hours": 1.229, "seen": 2822400, "loss": -3.4825, "gain": 10.42, "start_gain": 10.01, "play_s": 19.8, "train_s": 3.2}
+{"iter": 176, "hours": 1.236, "seen": 2838528, "loss": -3.5021, "gain": 10.57, "start_gain": 10.12, "play_s": 20.3, "train_s": 3.3}
+{"iter": 177, "hours": 1.243, "seen": 2854656, "loss": -3.5341, "gain": 10.24, "start_gain": 9.82, "play_s": 21.7, "train_s": 5.6}
+{"iter": 178, "hours": 1.252, "seen": 2870784, "loss": -3.4944, "gain": 10.24, "start_gain": 9.75, "play_s": 26.6, "train_s": 5.1}
+{"iter": 179, "hours": 1.262, "seen": 2886912, "loss": -3.468, "gain": 10.42, "start_gain": 9.97, "play_s": 29.0, "train_s": 5.1}
+{"iter": 180, "hours": 1.271, "seen": 2903040, "loss": -3.5097, "gain": 10.48, "start_gain": 10.08, "play_s": 29.7, "train_s": 5.0, "careful_solo": 3.0, "careful_team": 6.5}
+{"iter": 181, "hours": 1.283, "seen": 2919168, "loss": -3.5147, "gain": 10.72, "start_gain": 10.36, "play_s": 27.4, "train_s": 4.7}
+{"iter": 182, "hours": 1.292, "seen": 2935296, "loss": -3.4952, "gain": 10.95, "start_gain": 10.46, "play_s": 26.6, "train_s": 5.3}
+{"iter": 183, "hours": 1.298, "seen": 2951424, "loss": -3.4843, "gain": 10.76, "start_gain": 10.39, "play_s": 21.3, "train_s": 3.0}
+{"iter": 184, "hours": 1.305, "seen": 2967552, "loss": -3.5134, "gain": 10.54, "start_gain": 10.16, "play_s": 19.4, "train_s": 3.1}
+{"iter": 185, "hours": 1.311, "seen": 2983680, "loss": -3.4736, "gain": 10.29, "start_gain": 9.93, "play_s": 19.8, "train_s": 3.1}
+{"iter": 186, "hours": 1.317, "seen": 2999808, "loss": -3.5122, "gain": 10.34, "start_gain": 9.95, "play_s": 18.9, "train_s": 3.0}
+{"iter": 187, "hours": 1.323, "seen": 3015936, "loss": -3.4935, "gain": 10.39, "start_gain": 10.04, "play_s": 19.5, "train_s": 3.0}
+{"iter": 188, "hours": 1.33, "seen": 3032064, "loss": -3.4936, "gain": 10.77, "start_gain": 10.35, "play_s": 19.7, "train_s": 3.0}
+{"iter": 189, "hours": 1.336, "seen": 3048192, "loss": -3.5281, "gain": 10.59, "start_gain": 10.2, "play_s": 19.2, "train_s": 3.0}
+{"iter": 190, "hours": 1.342, "seen": 3064320, "loss": -3.4976, "gain": 10.19, "start_gain": 9.83, "play_s": 18.8, "train_s": 2.9, "careful_solo": 2.7, "careful_team": 7.9}
+{"iter": 191, "hours": 1.35, "seen": 3080448, "loss": -3.5252, "gain": 10.31, "start_gain": 10.01, "play_s": 18.6, "train_s": 3.0}
+{"iter": 192, "hours": 1.356, "seen": 3096576, "loss": -3.522, "gain": 10.57, "start_gain": 10.08, "play_s": 19.9, "train_s": 2.9}
+{"iter": 193, "hours": 1.362, "seen": 3112704, "loss": -3.5201, "gain": 10.36, "start_gain": 9.95, "play_s": 20.5, "train_s": 3.0}
+{"iter": 194, "hours": 1.368, "seen": 3128832, "loss": -3.5082, "gain": 10.59, "start_gain": 10.2, "play_s": 18.9, "train_s": 3.1}
+{"iter": 195, "hours": 1.375, "seen": 3144960, "loss": -3.4824, "gain": 10.66, "start_gain": 10.26, "play_s": 19.7, "train_s": 3.0}
+{"iter": 196, "hours": 1.381, "seen": 3161088, "loss": -3.4723, "gain": 10.92, "start_gain": 10.49, "play_s": 18.7, "train_s": 3.1}
+{"iter": 197, "hours": 1.387, "seen": 3177216, "loss": -3.4885, "gain": 10.24, "start_gain": 9.79, "play_s": 20.2, "train_s": 3.0}
+{"iter": 198, "hours": 1.394, "seen": 3193344, "loss": -3.4576, "gain": 10.2, "start_gain": 9.82, "play_s": 20.0, "train_s": 3.0}
+{"iter": 199, "hours": 1.4, "seen": 3209472, "loss": -3.4971, "gain": 10.32, "start_gain": 9.92, "play_s": 19.1, "train_s": 3.0}
+{"iter": 200, "hours": 1.406, "seen": 3225600, "loss": -3.5129, "gain": 10.29, "start_gain": 9.84, "play_s": 18.7, "train_s": 2.9, "careful_solo": 4.2, "careful_team": 8.8}
+{"iter": 201, "hours": 1.414, "seen": 3241728, "loss": -3.4871, "gain": 10.71, "start_gain": 10.29, "play_s": 19.4, "train_s": 3.0}
+{"iter": 202, "hours": 1.42, "seen": 3257856, "loss": -3.4945, "gain": 10.85, "start_gain": 10.41, "play_s": 19.5, "train_s": 3.9}
+{"iter": 203, "hours": 1.426, "seen": 3273984, "loss": -3.4825, "gain": 10.69, "start_gain": 10.18, "play_s": 19.0, "train_s": 3.0}
+{"iter": 204, "hours": 1.433, "seen": 3290112, "loss": -3.498, "gain": 10.27, "start_gain": 9.86, "play_s": 19.6, "train_s": 3.0}
+{"iter": 205, "hours": 1.439, "seen": 3306240, "loss": -3.4933, "gain": 10.25, "start_gain": 9.81, "play_s": 19.7, "train_s": 3.0}
+{"iter": 206, "hours": 1.445, "seen": 3322368, "loss": -3.4869, "gain": 10.66, "start_gain": 10.2, "play_s": 20.2, "train_s": 3.0}
+{"iter": 207, "hours": 1.452, "seen": 3338496, "loss": -3.5552, "gain": 10.63, "start_gain": 10.23, "play_s": 19.1, "train_s": 3.0}
+{"iter": 208, "hours": 1.458, "seen": 3354624, "loss": -3.5045, "gain": 10.43, "start_gain": 10.06, "play_s": 19.0, "train_s": 3.1}
+{"iter": 209, "hours": 1.464, "seen": 3370752, "loss": -3.5136, "gain": 10.54, "start_gain": 10.16, "play_s": 19.4, "train_s": 3.1}
+{"iter": 210, "hours": 1.47, "seen": 3386880, "loss": -3.5166, "gain": 10.5, "start_gain": 10.03, "play_s": 18.7, "train_s": 3.0, "careful_solo": 3.9, "careful_team": 10.0}
+{"iter": 211, "hours": 1.478, "seen": 3403008, "loss": -3.4847, "gain": 10.32, "start_gain": 9.9, "play_s": 19.9, "train_s": 3.0}
+{"iter": 212, "hours": 1.484, "seen": 3419136, "loss": -3.5375, "gain": 10.57, "start_gain": 10.2, "play_s": 18.9, "train_s": 3.0}
+{"iter": 213, "hours": 1.49, "seen": 3435264, "loss": -3.5252, "gain": 10.43, "start_gain": 10.03, "play_s": 19.3, "train_s": 3.0}
+{"iter": 214, "hours": 1.497, "seen": 3451392, "loss": -3.5011, "gain": 10.69, "start_gain": 10.28, "play_s": 19.0, "train_s": 3.0}
+{"iter": 215, "hours": 1.503, "seen": 3467520, "loss": -3.5, "gain": 10.57, "start_gain": 10.26, "play_s": 18.6, "train_s": 3.1}
+{"iter": 216, "hours": 1.509, "seen": 3483648, "loss": -3.4772, "gain": 11.02, "start_gain": 10.56, "play_s": 19.6, "train_s": 3.2}
+{"iter": 217, "hours": 1.515, "seen": 3499776, "loss": -3.4881, "gain": 10.59, "start_gain": 10.27, "play_s": 18.9, "train_s": 3.0}
+{"iter": 218, "hours": 1.521, "seen": 3515904, "loss": -3.4962, "gain": 10.44, "start_gain": 10.11, "play_s": 19.0, "train_s": 3.0}
+{"iter": 219, "hours": 1.527, "seen": 3532032, "loss": -3.4904, "gain": 10.23, "start_gain": 9.76, "play_s": 19.5, "train_s": 2.9}
+{"iter": 220, "hours": 1.533, "seen": 3548160, "loss": -3.4922, "gain": 10.3, "start_gain": 9.91, "play_s": 18.9, "train_s": 3.0, "careful_solo": 4.1, "careful_team": 9.9}
+{"iter": 221, "hours": 1.541, "seen": 3564288, "loss": -3.5009, "gain": 10.76, "start_gain": 10.38, "play_s": 19.1, "train_s": 3.0}
+{"iter": 222, "hours": 1.547, "seen": 3580416, "loss": -3.4656, "gain": 10.59, "start_gain": 10.18, "play_s": 19.1, "train_s": 3.0}
+{"iter": 223, "hours": 1.553, "seen": 3596544, "loss": -3.4871, "gain": 10.91, "start_gain": 10.56, "play_s": 18.8, "train_s": 2.9}
+{"iter": 224, "hours": 1.559, "seen": 3612672, "loss": -3.4951, "gain": 10.22, "start_gain": 9.8, "play_s": 19.0, "train_s": 3.0}
+{"iter": 225, "hours": 1.566, "seen": 3628800, "loss": -3.4977, "gain": 10.41, "start_gain": 9.97, "play_s": 19.5, "train_s": 3.0}
+{"iter": 226, "hours": 1.572, "seen": 3644928, "loss": -3.4959, "gain": 10.6, "start_gain": 10.23, "play_s": 18.5, "train_s": 2.9}
+{"iter": 227, "hours": 1.578, "seen": 3661056, "loss": -3.4838, "gain": 10.51, "start_gain": 10.16, "play_s": 19.1, "train_s": 2.9}
+{"iter": 228, "hours": 1.584, "seen": 3677184, "loss": -3.5258, "gain": 10.27, "start_gain": 9.78, "play_s": 19.9, "train_s": 3.0}
+{"iter": 229, "hours": 1.59, "seen": 3693312, "loss": -3.4945, "gain": 10.94, "start_gain": 10.49, "play_s": 19.7, "train_s": 3.0}
+{"iter": 230, "hours": 1.597, "seen": 3709440, "loss": -3.4791, "gain": 10.54, "start_gain": 10.24, "play_s": 19.6, "train_s": 3.1, "careful_solo": 4.3, "careful_team": 9.4}
+{"iter": 231, "hours": 1.605, "seen": 3725568, "loss": -3.4898, "gain": 10.41, "start_gain": 10.02, "play_s": 18.8, "train_s": 3.2}
+{"iter": 232, "hours": 1.611, "seen": 3741696, "loss": -3.492, "gain": 10.38, "start_gain": 10.03, "play_s": 19.3, "train_s": 3.0}
+{"iter": 233, "hours": 1.617, "seen": 3757824, "loss": -3.4988, "gain": 10.58, "start_gain": 10.21, "play_s": 18.7, "train_s": 3.0}
+{"iter": 234, "hours": 1.623, "seen": 3773952, "loss": -3.4661, "gain": 10.44, "start_gain": 9.96, "play_s": 18.7, "train_s": 3.0}
+{"iter": 235, "hours": 1.629, "seen": 3790080, "loss": -3.5123, "gain": 10.87, "start_gain": 10.37, "play_s": 18.9, "train_s": 3.2}
+{"iter": 236, "hours": 1.635, "seen": 3806208, "loss": -3.5122, "gain": 10.6, "start_gain": 10.14, "play_s": 19.1, "train_s": 2.9}
+{"iter": 237, "hours": 1.641, "seen": 3822336, "loss": -3.5177, "gain": 10.74, "start_gain": 10.37, "play_s": 19.2, "train_s": 3.2}
+{"iter": 238, "hours": 1.647, "seen": 3838464, "loss": -3.5048, "gain": 10.57, "start_gain": 10.11, "play_s": 18.4, "train_s": 2.9}
+{"iter": 239, "hours": 1.653, "seen": 3854592, "loss": -3.5143, "gain": 10.71, "start_gain": 10.3, "play_s": 18.8, "train_s": 3.0}
+{"iter": 240, "hours": 1.659, "seen": 3870720, "loss": -3.4842, "gain": 10.55, "start_gain": 10.14, "play_s": 19.1, "train_s": 2.9, "careful_solo": 3.9, "careful_team": 9.1}
+{"iter": 241, "hours": 1.667, "seen": 3886848, "loss": -3.452, "gain": 10.72, "start_gain": 10.33, "play_s": 18.8, "train_s": 3.0}
+{"iter": 242, "hours": 1.673, "seen": 3902976, "loss": -3.5144, "gain": 10.51, "start_gain": 10.17, "play_s": 18.7, "train_s": 3.0}
+{"iter": 243, "hours": 1.679, "seen": 3919104, "loss": -3.4628, "gain": 10.43, "start_gain": 10.05, "play_s": 18.5, "train_s": 2.9}
+{"iter": 244, "hours": 1.685, "seen": 3935232, "loss": -3.4774, "gain": 10.34, "start_gain": 9.96, "play_s": 19.2, "train_s": 3.0}
+{"iter": 245, "hours": 1.691, "seen": 3951360, "loss": -3.4826, "gain": 10.41, "start_gain": 10.04, "play_s": 19.1, "train_s": 2.9}
+{"iter": 246, "hours": 1.697, "seen": 3967488, "loss": -3.4919, "gain": 10.48, "start_gain": 10.06, "play_s": 18.7, "train_s": 2.9}
+{"iter": 247, "hours": 1.703, "seen": 3983616, "loss": -3.4964, "gain": 10.48, "start_gain": 10.05, "play_s": 18.8, "train_s": 2.9}
+{"iter": 248, "hours": 1.71, "seen": 3999744, "loss": -3.5148, "gain": 10.18, "start_gain": 9.72, "play_s": 19.3, "train_s": 3.0}
+{"iter": 249, "hours": 1.716, "seen": 4015872, "loss": -3.4685, "gain": 10.29, "start_gain": 9.86, "play_s": 19.3, "train_s": 2.9}
+{"iter": 250, "hours": 1.722, "seen": 4032000, "loss": -3.5034, "gain": 10.68, "start_gain": 10.15, "play_s": 19.2, "train_s": 3.0, "careful_solo": 4.9, "careful_team": 9.6}
+{"iter": 251, "hours": 1.73, "seen": 4048128, "loss": -3.4954, "gain": 10.46, "start_gain": 9.98, "play_s": 19.5, "train_s": 3.0}
+{"iter": 252, "hours": 1.736, "seen": 4064256, "loss": -3.509, "gain": 10.45, "start_gain": 9.99, "play_s": 19.3, "train_s": 2.9}
+{"iter": 253, "hours": 1.742, "seen": 4080384, "loss": -3.4862, "gain": 10.31, "start_gain": 9.96, "play_s": 19.2, "train_s": 2.9}
+{"iter": 254, "hours": 1.748, "seen": 4096512, "loss": -3.484, "gain": 10.52, "start_gain": 10.07, "play_s": 18.8, "train_s": 2.8}
+{"iter": 255, "hours": 1.754, "seen": 4112640, "loss": -3.5137, "gain": 10.61, "start_gain": 10.22, "play_s": 19.2, "train_s": 3.0}
+{"iter": 256, "hours": 1.761, "seen": 4128768, "loss": -3.5016, "gain": 10.59, "start_gain": 10.22, "play_s": 19.1, "train_s": 3.2}
+{"iter": 257, "hours": 1.767, "seen": 4144896, "loss": -3.5325, "gain": 10.44, "start_gain": 9.97, "play_s": 18.7, "train_s": 3.0}
+{"iter": 258, "hours": 1.773, "seen": 4161024, "loss": -3.5107, "gain": 10.54, "start_gain": 10.07, "play_s": 18.3, "train_s": 3.1}
+{"iter": 259, "hours": 1.779, "seen": 4177152, "loss": -3.4974, "gain": 10.35, "start_gain": 9.91, "play_s": 18.7, "train_s": 3.2}
+{"iter": 260, "hours": 1.785, "seen": 4193280, "loss": -3.4954, "gain": 10.51, "start_gain": 10.1, "play_s": 18.9, "train_s": 3.1, "careful_solo": 4.4, "careful_team": 8.6}
+{"iter": 261, "hours": 1.792, "seen": 4209408, "loss": -3.4745, "gain": 10.76, "start_gain": 10.32, "play_s": 18.7, "train_s": 3.0}
+{"iter": 262, "hours": 1.798, "seen": 4225536, "loss": -3.5094, "gain": 10.39, "start_gain": 10.0, "play_s": 18.6, "train_s": 2.9}
+{"iter": 263, "hours": 1.805, "seen": 4241664, "loss": -3.5193, "gain": 10.17, "start_gain": 9.78, "play_s": 19.2, "train_s": 3.1}
+{"iter": 264, "hours": 1.811, "seen": 4257792, "loss": -3.5144, "gain": 10.38, "start_gain": 9.9, "play_s": 20.4, "train_s": 3.0}
+{"iter": 265, "hours": 1.818, "seen": 4273920, "loss": -3.5202, "gain": 10.63, "start_gain": 10.2, "play_s": 21.5, "train_s": 3.0}
+{"iter": 266, "hours": 1.824, "seen": 4290048, "loss": -3.5112, "gain": 10.77, "start_gain": 10.28, "play_s": 18.2, "train_s": 3.0}
+{"iter": 267, "hours": 1.83, "seen": 4306176, "loss": -3.4697, "gain": 10.32, "start_gain": 9.86, "play_s": 19.0, "train_s": 3.0}
+{"iter": 268, "hours": 1.836, "seen": 4322304, "loss": -3.4853, "gain": 10.28, "start_gain": 9.86, "play_s": 19.2, "train_s": 3.0}
+{"iter": 269, "hours": 1.842, "seen": 4338432, "loss": -3.494, "gain": 10.8, "start_gain": 10.38, "play_s": 19.0, "train_s": 3.0}
+{"iter": 270, "hours": 1.848, "seen": 4354560, "loss": -3.5148, "gain": 10.87, "start_gain": 10.44, "play_s": 19.0, "train_s": 2.9, "careful_solo": 3.6, "careful_team": 6.7}
+{"iter": 271, "hours": 1.856, "seen": 4370688, "loss": -3.5024, "gain": 10.57, "start_gain": 10.23, "play_s": 19.1, "train_s": 2.9}
