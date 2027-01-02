@@ -30,6 +30,13 @@ player opens with your discard.  One simplification: a player who opens or lays 
 `native.cpp` the network inputs and scripted bots, `engine.py` the Python side, `model.py` the networks,
 `train.py` the first training (actor-critic), `expert.py` the second (learning from look-ahead), `arena.py` matches in which every deal is replayed with swapped seats.
 
+## Playing against it
+
+`python web/build.py` (needs `pip install ziglang`) writes `web/dist/okey101-standalone.html`, which opens from disk: you against three
+bots, alone or with a bot partner. The engine runs as WebAssembly (`web/wasm.cpp`), the network in JavaScript, and the
+look-ahead is the one measured below (6 ideas, 200 reshuffles). On the page you may also lay exactly the tiles you select.
+`node tests/browser_check.js <out dir> [team] [width]` plays three hands through the page's buttons.
+
 ## Method
 
 No human games are used in either stage.

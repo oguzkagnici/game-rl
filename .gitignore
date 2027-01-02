@@ -22,3 +22,4 @@ okey101/runs/*/iter*.pt
 okey101/runs/*/latest.pt
 okey101/runs/*/log.jsonl
 okey101/runs/*/belief.pt
+okey101/web/dist/

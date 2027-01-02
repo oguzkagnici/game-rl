@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>101 Okey table</title>
+<meta name="claude:search" content="A playable table of 101 Okey, the Turkish rummy tile game. One person plays against three bots, alone or with a bot partner in teams, over 1 to 11 hands. Ivory tiles on a wooden rack and a blue-green table, with scores, hints and the rules. Also called Okey 101 or Yüzbir; similar to Rummikub.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--felt:#0f5261;--deep:#0a3a46;--edge:#1c6c7d;--ink:#fdf6e6;--soft:#b9d6da;--ivory:#fbf2dc;--tea:#e5452f;--wood:#8a5129;--wood2:#6a3a1a;--gold:#ffcf5c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:auto;padding-inline:16px}
+header .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:12px}
+h1{font-size:30px;line-height:1.05;font-weight:800;margin:0}
+h2{font-size:22px;line-height:1.15;margin:0 0 10px}
+#info{flex:1;color:var(--soft);font-size:15px;min-width:180px}
+button{font:500 16px Rubik,system-ui,sans-serif;color:var(--ink);background:var(--edge);border:0;border-radius:10px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{filter:brightness(1.12)}button:disabled{opacity:.45;cursor:default;filter:none}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.go{background:var(--ivory);color:#3a2110;font-weight:700}
+button.hot{background:var(--tea);color:#fff}
+#table{background:radial-gradient(ellipse at 50% 30%,#17687a,var(--felt) 65%);border-block:6px solid var(--wood2)}
+#table .wrap{padding-block:14px}
+#seats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.seat{background:#0a3a4699;border-radius:12px;padding:8px 10px;border:2px solid transparent;font-size:14px;line-height:1.35}
+.seat.on{border-color:var(--gold)}
+.seat b{font-size:16px}.seat .r{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.seat i{font-style:normal;color:var(--soft)}
+.say{min-height:19px;color:var(--gold)}
+.disc{display:flex;flex-wrap:wrap;gap:3px;min-height:33px;margin-top:4px;align-items:end}
+.t{--w:24px;position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:var(--w);height:calc(var(--w)*1.36);border-radius:calc(var(--w)*.15);background:linear-gradient(#fffaf0,var(--ivory) 60%,#ead9b4);box-shadow:0 2px 0 #b99c68,0 3px 4px #0005;font-weight:800;font-size:calc(var(--w)*.58);line-height:1;letter-spacing:-.04em;user-select:none;padding:0;min-height:0;border:0;flex:none}
+.t svg{width:36%;height:auto;display:block}
+.c0{color:#d0231b}.c1{color:#b87900}.c2{color:#1459c7}.c3{color:#1b1b1b}
+.t.joker{background:linear-gradient(#fff3c0,#ffd667 70%,#e6ae2e)}
+.t.fake::after{content:"";position:absolute;inset:2px;border:1.5px dashed currentColor;border-radius:inherit;opacity:.65}
+.t.gone{opacity:.35}
+.t.back{background:linear-gradient(#d9b277,#b98243);color:#6a3a1a}
+#mid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:12px;align-items:stretch}
+#melds{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px 12px;min-height:150px;background:#0a3a4655;border-radius:12px;padding:12px}
+#melds p{margin:auto;color:var(--soft);text-align:center;max-width:34ch}
+.meld{display:flex;gap:1px}.meld.new .t{box-shadow:0 0 0 2px var(--gold),0 3px 4px #0005}
+#deck{display:grid;gap:8px;align-content:start;justify-items:center;width:118px;font-size:14px;text-align:center;color:var(--soft)}
+#deck .pair{display:flex;gap:12px}#deck .pair span{display:grid;justify-items:center;gap:4px}
+#deck .t{--w:34px}
+#deck button.pile{background:none;padding:4px;display:grid;justify-items:center;gap:6px;width:100%;color:var(--ink);font-size:14px;border-radius:10px;min-height:0}
+#deck button.pile:not(:disabled){outline:2px solid var(--gold)}
+#deck button.pile:disabled{opacity:1}
+#me{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:12px;font-size:15px}
+#me .disc{margin:0;flex:1;min-width:150px}
+#say{flex:1 1 100%;font-size:17px;font-weight:500;min-height:26px}
+#rack{--n:15;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:12px 3px;margin-top:8px;padding:14px 12px 16px;border-radius:12px;background:repeating-linear-gradient(transparent 0 calc(50% - 4px),#0003 calc(50% - 4px) 50%),linear-gradient(#a3652f,var(--wood) 30%,var(--wood2));box-shadow:inset 0 2px 0 #c98a4f,0 8px 16px #0006}
+.slot{container-type:inline-size;aspect-ratio:1/1.36;border-radius:6px;background:#0000001c}
+.slot .t{--w:100cqw;touch-action:none;cursor:grab}
+.slot .t.sel{transform:translateY(-14%);box-shadow:0 0 0 3px var(--gold),0 7px 8px #0006}
+.slot .t.fresh{box-shadow:0 0 0 2px #fff,0 3px 4px #0005}
+#fly{position:fixed;pointer-events:none;z-index:9;transform:translate(-50%,-60%) rotate(3deg)}
+#acts,#tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;min-height:44px}
+#tools{margin-top:14px;padding-bottom:6px}
+.band{padding-block:28px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 44px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:7px 6px;text-align:right;border-bottom:1px solid var(--edge);font-weight:400}
+td:first-child,th:first-child{text-align:left}th{color:var(--soft)}tfoot td{font-weight:700;font-size:18px;border:0}
+.rules{padding-left:20px;margin:0}.rules li{margin-bottom:7px;max-width:68ch}
+.note{color:var(--soft);font-size:15px;max-width:68ch}
+dialog{border:0;border-radius:16px;background:var(--felt);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px}
+dialog::backdrop{background:#04191fcc}
+fieldset{border:0;padding:0;margin:0 0 16px}legend{font-weight:700;padding:0;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0}.opts span{display:block;padding:10px 16px;border-radius:10px;background:var(--deep);border:2px solid transparent}
+.opts input:checked+span{border-color:var(--gold);background:var(--edge)}.opts input:focus-visible+span{outline:3px solid var(--gold)}
+.hand{display:flex;flex-wrap:wrap;gap:3px;margin:3px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:620px){#rack{--n:10;gap:9px 3px;padding:12px 8px 14px;background:linear-gradient(#a3652f,var(--wood) 30%,var(--wood2))}.seat{padding:6px 7px;font-size:13px}#seats{gap:6px}.seat .t{--w:20px}h1{font-size:26px}#mid{gap:8px;grid-template-columns:minmax(0,1fr)}#deck{width:auto;order:-1;display:flex;justify-content:space-between;align-items:end;font-size:13px}#deck .pile.pile{width:auto;min-width:76px}#melds{min-height:96px}#me{margin-top:8px}header .wrap{padding-block:8px;flex-wrap:nowrap}header button{flex:none}#table .wrap{padding-block:10px}#info{font-size:14px;line-height:1.3;min-width:120px;flex:1 1 0}#melds{padding:8px;gap:7px 9px}#melds .t{--w:21px}#deck .pair{gap:8px}td,th{padding:6px 3px;font-size:14px}.wrap{padding-inline:max(16px,env(safe-area-inset-left,0px))}}
+@media(prefers-reduced-motion:no-preference){.slot .t{transition:transform .12s}.meld.in{animation:in .35s ease-out}@keyframes in{from{transform:translateY(10px);opacity:0}}}
+</style></head><body>
+<header><div class="wrap"><h1>101 Okey</h1><div id="info">Setting up the table…</div><button id="new">New game</button></div></header>
+<main>
+<section id="table" aria-label="Table"><div class="wrap">
+  <div id="seats"></div>
+  <div id="mid"><div id="melds" data-drop="table"></div><div id="deck"></div></div>
+  <div id="me"></div>
+  <div id="acts"></div>
+  <div id="rack" aria-label="Your rack"></div>
+  <div id="tools"><button id="runs">Arrange runs and sets</button><button id="pairs">Arrange pairs</button><button id="hint">What would the bot do?</button><button id="fast">Faster bots</button></div>
+</div></section>
+<section class="band"><div class="wrap two">
+  <div><h2>Scores</h2><div id="scores"></div><p class="note" id="stats"></p>
+    <div class="row"><button id="copy">Copy game record</button></div><p class="note" id="copied">The record holds every tile and move of this game, so odd bot moves can be looked at later.</p></div>
+  <div><h2>How to play here</h2><ul class="rules">
+    <li>The lowest total wins. Tap tiles to select them, or drag them to sort your rack, to the table, or to your throwing pile.</li>
+    <li>On your turn, draw a tile, or take the last thrown tile if you can use it at once. Finish the turn by throwing a tile.</li>
+    <li>Your first meld must be worth 101 points in runs and sets, or be five pairs. Once someone has opened, you must beat their opening. In teams, only the other team's opening counts, and if your partner has opened the same way, 101 or five pairs is enough.</li>
+    <li>The tile one above the indicator is the joker (gold). The two false jokers (dashed edge) stand for that tile's normal value.</li>
+    <li>After opening you can add tiles to any meld. If you opened with pairs, you can add pairs but not new runs or sets.</li>
+    <li>Going out scores −101, doubled with pairs, when you open and go out in one turn on an empty table, and again if the joker is your last tile. The others' scores grow alike.</li>
+    <li>Left in hand: the tile values (double with pairs), 101 for each joker. Never opened: 202. Throwing a joker or a tile that fits on the table costs 101.</li>
+    <li>If the stock runs out, hands are scored as they are. If nobody opened, only penalties count.</li></ul></div>
+</div></section>
+</main>
+<dialog id="setup" aria-labelledby="st"><form method="dialog"><h2 id="st">New game</h2>
+  <fieldset><legend>Table</legend><div class="opts"><label><input type="radio" name="team" id="t0" value="0" checked><span>Solo (tekli)</span></label><label><input type="radio" name="team" id="t1" value="1"><span>Teams (eşli), with a bot partner</span></label></div></fieldset>
+  <fieldset><legend>Hands</legend><div class="opts"><label><input type="radio" name="hands" id="h1" value="1"><span>1</span></label><label><input type="radio" name="hands" id="h3" value="3"><span>3</span></label><label><input type="radio" name="hands" id="h5" value="5" checked><span>5</span></label><label><input type="radio" name="hands" id="h11" value="11"><span>11</span></label></div></fieldset>
+  <fieldset><legend>Opening</legend><div class="opts"><label><input type="radio" name="fixed" id="f0" value="0" checked><span>Rising (katlamalı)</span></label><label><input type="radio" name="fixed" id="f1" value="1"><span>Always 101 or 5 pairs</span></label></div></fieldset>
+  <fieldset><legend>Bots</legend><div class="opts"><label><input type="radio" name="level" id="l1" value="1" checked><span>Full strength, looks ahead</span></label><label><input type="radio" name="level" id="l0" value="0"><span>Weaker, plays at once</span></label></div></fieldset>
+  <div class="row"><button class="go" id="deal" value="deal">Deal</button><button value="no">Keep playing</button></div></form></dialog>
+<dialog id="end" aria-labelledby="et"><h2 id="et"></h2><div id="endbody"></div><div class="row"><button class="go" id="next"></button><button id="look">Look at the table</button></div></dialog>
+<div id="fly" hidden></div>
+<script src="bot.js"></script>
+<script>{
+const $ = i => document.getElementById(i), W = 52, NK = 53, NA = 113, OFF = 7, DISC = 60, SLOTS = 30;
+const NAMES = ['You', 'Deniz', 'Kemal', 'Ayşe'], MARK = ['M8 1 15 15H1Z', 'M8 0 16 8 8 16 0 8Z', 'M8 0a8 8 0 1 0 .01 0Z', 'M1 1h14v14H1Z'];
+const COL = ['red', 'yellow', 'blue', 'black'];
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const store = { get(k) { try { return JSON.parse(localStorage.getItem('okey101_' + k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem('okey101_' + k, JSON.stringify(v)); } catch {} } };
+
+// ---------------------------------------------------------------- engine (WebAssembly) and network
+let X, net;
+const ints = n => new Int32Array(X.memory.buffer, X.w_ints(), n || 2048);
+async function boot() {
+  const D = window.OKEY, mod = await WebAssembly.compile(b64(D.wasm)), imp = {};
+  for (const i of WebAssembly.Module.imports(mod)) (imp[i.module] ??= {})[i.name] = () => 0;
+  X = (await WebAssembly.instantiate(mod, imp)).exports;
+  X._initialize();
+  const h = new Uint16Array(b64(D.net).buffer), w = new Float32Array(h.length);
+  for (let i = 0; i < h.length; i++) { const s = h[i] >> 15 ? -1 : 1, e = h[i] >> 10 & 31, f = h[i] & 1023; w[i] = s * (e ? 2 ** (e - 15) * (1 + f / 1024) : f * 2 ** -24); }
+  let p = 0; const take = n => w.subarray(p, p += n), lin = (a, b) => ({ a, b, w: take(a * b), c: take(b) }), norm = n => ({ w: take(n), c: take(n) }), d = D.dim;
+  net = { d, P: D.P, G: D.G, c: lin(13 * D.P, d), g: lin(D.G, d), blocks: Array.from({ length: D.blocks }, () => ({ n: norm(d), f1: lin(2 * d, 2 * d), f2: lin(2 * d, d) })), n: norm(d), tile: lin(d, 26), rest: lin(d, 9) };
+}
+function mul(l, x) { const y = new Float32Array(l.b); for (let j = 0, k = 0; j < l.b; j++) { let s = l.c[j]; for (let i = 0; i < l.a; i++) s += l.w[k++] * x[i]; y[j] = s; } return y; }
+function ln(n, x) { const k = x.length; let m = 0, v = 0; for (const a of x) m += a; m /= k; for (const a of x) v += (a - m) ** 2; v = Math.sqrt(v / k + 1e-5); return x.map((a, i) => (a - m) / v * n.w[i] + n.c[i]); }
+const mean = hs => hs[0].map((_, i) => (hs[0][i] + hs[1][i] + hs[2][i] + hs[3][i]) / 4);
+function policy(x) {
+  const { d, P } = net, g = mul(net.g, x.subarray(52 * P, 52 * P + net.G));
+  let h = [0, 1, 2, 3].map(c => mul(net.c, x.subarray(c * 13 * P, (c + 1) * 13 * P)).map((v, i) => v + g[i]));
+  for (const b of net.blocks) {
+    const z = h.map(v => ln(b.n, v)), m = mean(z);
+    h = h.map((v, c) => { const q = new Float32Array(2 * d); q.set(z[c]); q.set(m, d); const o = mul(b.f2, mul(b.f1, q).map(a => a > 0 ? a : 0)); return v.map((a, i) => a + o[i]); });
+  }
+  h = h.map(v => ln(net.n, v));
+  const t = h.map(v => mul(net.tile, v)), r = mul(net.rest, mean(h)), o = new Float32Array(NA);
+  for (let i = 0; i < 7; i++) o[i] = r[i];
+  for (let c = 0; c < 4; c++) for (let n = 0; n < 13; n++) o[OFF + c * 13 + n] = t[c][n], o[DISC + c * 13 + n] = t[c][13 + n];
+  o[OFF + W] = r[7]; o[DISC + W] = r[8];
+  return o;
+}
+const pause = ms => new Promise(r => setTimeout(r, ms));
+async function think(full, alive) {                         // the move for the player to act, from what that player can see
+  const one = X.w_only();
+  if (one >= 0) return one;
+  X.w_features(); X.w_legal();
+  const legal = ints(NA).slice(), o = policy(new Float32Array(X.memory.buffer, X.w_x(), 52 * net.P + net.G).slice());
+  const c = [...legal.keys()].filter(a => legal[a]).sort((a, b) => o[b] - o[a]).slice(0, 6);
+  if (!full) return c[0];
+  const seed = Math.random() * 2 ** 32 >>> 0;
+  X.w_clear();
+  for (let i = 0; i < 25; i++) { ints().set(c); X.w_search(c.length, 8, seed + i >>> 0); await pause(0); if (!alive()) return -1; }
+  const v = new Float32Array(X.memory.buffer, X.w_val(), c.length);
+  return c[v.indexOf(Math.max(...v))];
+}
+
+// ---------------------------------------------------------------- the match
+// Display seats: 0 you, 1 right, 2 across, 3 left (the order of play).  The engine's seat 0 is whoever starts the hand.
+let M = null, S = null, gen = 0, busy = false, rack = [], sel = new Set(), fresh = -1, says = ['', '', '', ''], newMelds = new Set(), fast = !!store.get('fast'), tip = '', entering = new Set();
+const starter = () => (M.first + M.hand) % 4, eng = d => (d - starter()) & 3, disp = e => (e + starter()) & 3;
+function state() {
+  X.w_state(eng(0));
+  const b = ints(); let k = 0; const nx = () => b[k++], s = {};
+  for (const f of 'cur phase must okey ind stock over winner mult need needp best open openk pairs lay layk take'.split(' ')) s[f] = nx();
+  s.p = [[], [], [], []];
+  const P = [0, 1, 2, 3].map(() => ({ n: nx(), open: nx(), val: nx(), score: nx(), pen: nx() }));
+  const H = [0, 1, 2, 3].map(() => Array.from({ length: NK }, nx));
+  for (let e = 0; e < 4; e++) s.p[disp(e)] = { ...P[e], hand: H[e] };
+  s.legal = Array.from({ length: NA }, nx); s.fits = Array.from({ length: NK }, nx);
+  const melds = () => Array.from({ length: nx() }, () => ({ kind: nx(), c: nx(), lo: nx(), hi: nx(), mask: nx(), n: nx(), wild: nx(), wpos: nx() }));
+  s.arr = melds();
+  s.disc = Array.from({ length: nx() }, () => ({ t: nx(), d: disp(nx()), taken: nx() }));
+  s.melds = melds();
+  s.cur = disp(s.cur); if (s.winner >= 0) s.winner = disp(s.winner);
+  return s;
+}
+const svg = c => `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="${MARK[c]}"/></svg>`;
+const num = t => t % 13 + 1, col = t => t / 13 | 0;
+function name(t) { return t === W ? 'joker' : `${COL[col(t)]} ${num(t)}`; }
+function inner(t) { const q = t === W ? S.okey : t; return num(q) + svg(col(q)); }
+function cls(t) { const q = t === W ? S.okey : t; return `t c${col(q)}${t === W ? ' joker' : t === S.okey ? ' fake' : ''}`; }
+const tile = (t, x = '') => `<span class="${cls(t)} ${x}" title="${name(t)}${t === S.okey ? ' (false joker)' : ''}">${inner(t)}</span>`;
+function meldTiles(m) {
+  const out = [], J = () => W;
+  if (m.kind === 0) for (let k = m.lo; k <= m.hi; k++) out.push(m.wpos >> k & 1 ? J() : m.c * 13 + k - 1);
+  else if (m.kind === 1) { for (let c = 0; c < 4; c++) if (m.mask >> c & 1) out.push(c * 13 + m.lo - 1); for (let i = 0; i < m.wild; i++) out.push(W); }
+  else { for (let i = 0; i < 2 - m.wild; i++) out.push(m.c * 13 + m.lo - 1); for (let i = 0; i < m.wild; i++) out.push(W); }
+  return out;
+}
+const who = d => d === 2 && M.team ? 'Kemal (partner)' : NAMES[d];
+const meldKey = m => JSON.stringify(m);
+
+function play(m) {                                           // m: an action, or {s: tiles} to lay exactly those
+  if (typeof m === 'number') { if (!X.w_step(m)) return false; }
+  else { const q = new Int8Array(X.memory.buffer, X.w_sel(), NK); q.fill(0); for (const t of m.s) q[t]++; if (!X.w_custom(1, 0)) return false; }
+  return true;
+}
+function act(m, quiet) {
+  const a = S, old = new Set(a.melds.map(meldKey)), last = a.disc.at(-1);
+  if (!play(m)) return false;
+  M.moves.push(m);
+  S = state();
+  const d = a.cur, me = d === 0, p = S.p[d];
+  if (a.phase === 0) { says[d] = m === 1 ? `took ${name(last.t)}` : S.over ? '' : 'drew a tile'; newMelds = new Set(); }
+  else if (m >= DISC) says[d] = `${says[d].startsWith('took') || says[d].startsWith('opened') ? says[d] + ', ' : ''}threw ${name(m - DISC)}${p.pen > a.p[d].pen ? ': 101 penalty' : ''}`;
+  else if (!a.p[d].open && p.open) says[d] = p.open === 2 ? `opened with ${p.val} pairs` : `opened with ${p.val}`;
+  else says[d] = m >= OFF && m < DISC ? `added ${name(m - OFF)}` : 'laid more tiles';
+  S.melds.forEach((x, i) => { if (!old.has(meldKey(x))) newMelds.add(i), entering.add(i); });
+  sync(me && a.phase === 0);
+  if (!quiet) { tip = ''; if (S.over) close(); save(); render(); }
+  return true;
+}
+function sync(mark) {                                        // keep the rack in step with the hand
+  const left = S.p[0].hand.slice(); fresh = -1; sel = new Set();
+  rack = rack.map(t => t >= 0 && left[t] > 0 ? (left[t]--, t) : -1);
+  for (let t = 0; t < NK; t++) while (left[t]-- > 0) { let i = rack.lastIndexOf(-1); while (i > 0 && rack[i - 1] < 0) i--; rack[i] = t; if (mark) fresh = i; }
+}
+function arrange(pairs) {
+  const h = S.p[0].hand.slice(), groups = [], rest = [];
+  if (pairs || S.p[0].open === 2) { for (let t = 0; t < NK; t++) if (h[t] === 2) groups.push([t, t]), h[t] = 0; }
+  else for (const m of S.arr) { const g = meldTiles(m); g.forEach(t => h[t]--); groups.push(g); }
+  for (let t = 0; t < NK; t++) while (h[t]-- > 0) rest.push(t);
+  let gaps = SLOTS - S.p[0].n; const out = [];
+  if (pairs && groups.length) { groups.forEach(g => out.push(...g)); if (gaps) out.push(-1); }
+  else groups.forEach(g => { out.push(...g); if (gaps-- > 0) out.push(-1); });
+  rack = [...out, ...rest]; while (rack.length < SLOTS) rack.push(-1);
+  rack.length = SLOTS; fresh = -1; sel = new Set();
+}
+function deal() {
+  X.w_new(M.seeds[M.hand], (M.team ? 1 : 0) | (M.fixed ? 2 : 0));
+  says = ['', '', '', '']; newMelds = new Set(); rack = Array(SLOTS).fill(-1); tip = '';
+  S = state(); arrange(false);
+}
+function start(o) {
+  gen++;
+  const seeds = Array.from(crypto.getRandomValues(new Uint32Array(+o.hands)));
+  M = { v: 1, bot: window.OKEY.round, team: +o.team, fixed: +o.fixed, level: +o.level, hands: +o.hands, first: Math.random() * 4 | 0, hand: 0, seeds, moves: [], past: [], results: [], closed: false };
+  deal(); save(); render(); run();
+}
+function resume(m) {
+  M = m; const mv = M.moves; M.moves = [];
+  deal();
+  for (const x of mv) if (!act(x, true)) throw Error('record');
+  arrange(false);
+}
+const save = () => store.set('game', M);
+function close() {                                           // the hand is over: book it once
+  if (M.closed) return;
+  M.closed = true;
+  M.results.push(S.p.map(p => p.score));
+  const s = S.p.map(p => p.score), diff = M.team ? (s[1] + s[3] - s[0] - s[2]) / 2 : (s[1] + s[2] + s[3]) / 3 - s[0];
+  if (M.level) { const all = store.get('stats') || { solo: [], team: [] }; all[M.team ? 'team' : 'solo'].push(Math.round(diff * 10) / 10); store.set('stats', all); }
+}
+async function run() {
+  if (busy) return;
+  busy = true;
+  try {
+    while (M && !S.over && S.cur !== 0 && !$('setup').open) {
+      const g = gen, t0 = performance.now(), alive = () => g === gen;
+      await pause(30);
+      const a = alive() ? await think(M.level, alive) : -1;
+      const min = fast ? 120 : a >= DISC ? 750 : 550;
+      await pause(Math.max(0, min - (performance.now() - t0)));
+      if (!alive() || a < 0) continue;
+      if (!act(a)) throw Error('illegal move');
+    }
+  } finally { busy = false; }
+  if (S.over && !$('setup').open) finish();
+}
+function mine(m) { if (busy || S.over || S.cur !== 0) return; if (act(m)) S.over ? finish() : run(); }
+const totals = () => [0, 1, 2, 3].map(d => M.results.reduce((s, r) => s + r[d], 0));
+
+// ---------------------------------------------------------------- drawing
+const picked = () => [...sel].map(i => rack[i]);
+function laySel(look) { const q = new Int8Array(X.memory.buffer, X.w_sel(), NK); q.fill(0); for (const t of picked()) q[t]++; return X.w_custom(0, look); }
+function render() {
+  const you = S.p[0], my = S.cur === 0 && !S.over, tot = totals();
+  $('info').textContent = `${M.team ? 'Teams: you and Kemal against Ayşe and Deniz' : 'Solo'}. Hand ${M.hand + 1} of ${M.hands}.`;
+  $('seats').innerHTML = [3, 2, 1].map(d => { const p = S.p[d];
+    return `<div class="seat ${S.cur === d && !S.over ? 'on' : ''}"><div class="r"><b>${who(d)}</b><i>${tot[d]} points</i></div><div>${p.n} tiles, ${p.open ? p.open === 2 ? `opened with ${p.val} pairs` : `opened with ${p.val}` : 'not open'}</div><div class="say">${says[d]}</div><div class="disc">${S.disc.filter(x => x.d === d).map(x => tile(x.t, x.taken ? 'gone' : '')).join('')}</div></div>`; }).join('');
+  $('melds').innerHTML = S.melds.length ? S.melds.map((m, i) => `<div class="meld ${newMelds.has(i) ? 'new' : ''} ${entering.has(i) ? 'in' : ''}">${meldTiles(m).map(t => tile(t)).join('')}</div>`).join('') : '<p>Nobody has opened yet. Melds appear here.</p>';
+  entering = new Set();
+  const top = S.disc.at(-1), canDraw = my && S.phase === 0, canTake = canDraw && S.take;
+  $('deck').innerHTML = `<div class="pair"><span>${tile(S.ind)}Indicator</span><span>${tile(W)}Joker</span></div>
+    <button class="pile" id="draw" ${canDraw ? '' : 'disabled'}><span class="t back" style="font-size:15px">${S.stock}</span>${canDraw ? S.stock ? 'Draw' : 'End the hand' : 'Stock'}</button>
+    <button class="pile" id="take" ${canTake ? '' : 'disabled'}>${top && !top.taken ? tile(top.t) : '<span class="t gone"></span>'}${canTake ? 'Take' : 'Last thrown'}</button>`;
+  $('draw').onclick = () => mine(0); $('take').onclick = () => mine(1);
+  let msg;
+  if (S.over) msg = 'The hand is over.';
+  else if (!my) msg = `${NAMES[S.cur]} is playing…`;
+  else if (S.phase === 0) msg = S.stock ? S.take ? `Draw a tile, or take the ${name(top.t)}.` : 'Draw a tile.' : 'The stock is empty.';
+  else if (S.must >= 0) msg = `You took the ${name(S.must)}: use it on the table this turn.`;
+  else if (!you.open) msg = S.best >= S.need ? `You can open with ${S.best} points, or wait. Throw a tile to end your turn.` : `Your melds make ${S.best}. You need ${S.need}, or ${S.needp} pairs. Select a tile to throw.`;
+  else msg = 'Lay or add tiles if you can, then throw one.';
+  $('me').innerHTML = `<div id="say" role="status"></div><div><b>You</b> ${tot[0]} points${you.open ? `, opened with ${you.val}${you.open === 2 ? ' pairs' : ''}` : ''}${you.pen ? `, ${you.pen} in penalties` : ''}</div><div class="disc" data-drop="throw">${S.disc.filter(x => x.d === 0).map(x => tile(x.t, x.taken ? 'gone' : '')).join('') || '<span style="color:var(--soft)">Your thrown tiles</span>'}</div>`;
+  $('say').textContent = tip || msg;
+  $('rack').innerHTML = rack.map((t, i) => `<div class="slot" data-i="${i}">${t < 0 ? '' : `<button class="${cls(t)} ${sel.has(i) ? 'sel' : ''} ${i === fresh ? 'fresh' : ''}" data-i="${i}" aria-pressed="${sel.has(i)}" aria-label="${name(t)}${t === S.okey ? ', false joker' : ''}">${inner(t)}</button>`}</div>`).join('');
+  const B = [];
+  if (my && S.phase === 1) {
+    const s = picked();
+    if (s.length === 1 && S.legal[DISC + s[0]]) { const bad = S.fits[s[0]] && you.n > 1; B.push([you.n === 1 ? 'Throw it and go out' : bad ? `Throw ${name(s[0])} (costs 101)` : `Throw ${name(s[0])}`, DISC + s[0], bad ? 'hot' : 'go']); }
+    if (s.length && s.length < you.n && s.every(t => S.legal[OFF + t])) B.push([s.length === 1 ? `Add ${name(s[0])} to a meld` : `Add ${s.length} tiles to melds`, { off: s }, 'go']);
+    if (s.length > 1) { const v = laySel(0), l = v || laySel(1);
+      if (v) B.push([v < 0 ? `${you.open ? 'Lay' : 'Open with'} these ${-v} pairs` : you.open ? 'Lay these tiles' : `Open with these: ${v}`, { s }, 'go']);
+      else if (l) B.push([l < 0 ? `Selected: ${-l} pairs` : `Selected: ${l} points`, null, '']); }
+    if (S.open) B.push([`Open with ${S.open}`, 2, s.length ? '' : 'go']);
+    if (S.openk) B.push([`Open with ${S.openk}, keep a joker`, 3, '']);
+    if (S.pairs) B.push([`Open with ${S.pairs} pairs`, 4, '']);
+    if (S.lay) B.push([`Lay ${S.lay} more tiles`, 5, '']);
+    if (S.layk) B.push([`Lay ${S.layk}, keep a joker`, 6, '']);
+  }
+  if (S.over) B.push(['Show the result', 'end', 'go']);
+  $('acts').innerHTML = B.map(([l, a, c], i) => `<button class="${c}" data-k="${i}" ${a === null ? 'disabled' : ''}>${l}</button>`).join('');
+  $('acts').querySelectorAll('button').forEach((b, i) => b.onclick = () => { const a = B[i][1]; if (a === 'end') finish(); else if (a?.off) lay(a.off); else mine(a); });
+  $('hint').disabled = !my; $('fast').textContent = fast ? 'Slower bots' : 'Faster bots';
+  scores();
+}
+function lay(ts) { for (const t of ts) if (S.cur === 0 && !S.over && S.legal[OFF + t]) act(OFF + t); if (S.over) finish(); }
+function scores() {
+  const tot = totals(), cols = [0, 1, 2, 3];
+  $('scores').innerHTML = `<table><thead><tr><th>Hand</th>${cols.map(d => `<th>${NAMES[d]}</th>`).join('')}</tr></thead><tbody>${M.results.map((r, i) => `<tr><td>${i + 1}</td>${cols.map(d => `<td>${r[d]}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="5">No finished hands yet.</td></tr>'}</tbody><tfoot><tr><td>Total</td>${cols.map(d => `<td>${tot[d]}</td>`).join('')}</tr></tfoot></table>${M.team ? `<p>You and Kemal: <b>${tot[0] + tot[2]}</b>. Ayşe and Deniz: <b>${tot[1] + tot[3]}</b>.</p>` : ''}`;
+  const all = store.get('stats') || { solo: [], team: [] };
+  $('stats').textContent = ['solo', 'team'].filter(k => all[k].length).map(k => { const v = all[k], n = v.length, m = v.reduce((a, b) => a + b, 0) / n, sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, n - 1));
+    return `${k === 'solo' ? 'Solo' : 'Teams'}, ${n} hand${n > 1 ? 's' : ''} against full-strength bots: ${k === 'solo' ? 'you score' : 'your team scores'} ${Math.abs(m).toFixed(0)} points a hand ${m >= 0 ? 'better' : 'worse'} than the ${k === 'solo' ? 'bots' : 'other team, per player'}${n > 4 ? ` (± ${(1.96 * sd / Math.sqrt(n)).toFixed(0)})` : ''}.`; }).join(' ') || 'Your average against the bots is kept here, in this browser. One hand is mostly luck, so it takes many to mean something.';
+}
+function finish() {
+  const last = M.hand + 1 >= M.hands, tot = totals(), w = S.winner;
+  let t = w === 0 ? 'You went out' : w > 0 ? `${NAMES[w]} went out` : S.p.some(p => p.open) ? S.p.every(p => p.open === 2) ? 'Everyone opened with pairs, so the hand is void' : 'The stock ran out' : 'The stock ran out and nobody opened';
+  if (last) { const side = M.team ? [tot[0] + tot[2], tot[1] + tot[3]] : tot, best = Math.min(...side), i = side.indexOf(best), tie = side.filter(x => x === best).length > 1;
+    t += tie ? '. The game is a draw' : M.team ? i ? '. Ayşe and Deniz win the game' : '. You and Kemal win the game' : i ? `. ${NAMES[i]} wins the game` : '. You win the game'; }
+  $('et').textContent = t + '.';
+  $('endbody').innerHTML = `<table><thead><tr><th>Player</th><th>This hand</th><th>Total</th></tr></thead><tbody>${[0, 1, 2, 3].map(d => `<tr><td>${who(d)}</td><td>${S.p[d].score}</td><td>${tot[d]}</td></tr>`).join('')}</tbody></table><h2 style="margin-top:18px">Tiles left</h2>${[0, 1, 2, 3].map(d => { const h = []; S.p[d].hand.forEach((n, t) => { while (n-- > 0) h.push(t); }); return `<div>${who(d)}${S.p[d].open ? '' : ', never opened'}</div><div class="hand">${h.map(t => tile(t)).join('') || 'none'}</div>`; }).join('')}`;
+  $('next').textContent = last ? 'New game' : 'Next hand';
+  render();
+  if (!$('end').open) $('end').showModal();
+}
+$('next').onclick = () => {
+  $('end').close();
+  if (M.hand + 1 >= M.hands) return $('setup').showModal();
+  gen++; M.past.push(M.moves); M.moves = []; M.hand++; M.closed = false; deal(); save(); render(); run();
+};
+$('look').onclick = () => $('end').close();
+$('new').onclick = () => $('setup').showModal();
+$('setup').addEventListener('close', () => { if ($('setup').returnValue === 'deal') { const f = new FormData($('setup').querySelector('form')), o = Object.fromEntries(f); store.set('opts', o); start(o); } else run(); $('setup').returnValue = ''; });
+$('runs').onclick = () => { arrange(false); render(); };
+$('pairs').onclick = () => { arrange(true); render(); };
+$('fast').onclick = () => { fast = !fast; store.set('fast', fast); render(); };
+$('hint').onclick = async () => {
+  if (busy || S.cur !== 0 || S.over) return;
+  busy = true; $('say').textContent = 'Thinking…'; $('hint').disabled = true;
+  const g = gen, a = await think(1, () => g === gen); busy = false;
+  if (g !== gen) return run();
+  const K = ['Draw a tile', S.disc.length ? `Take the ${name(S.disc.at(-1).t)}` : '', `Open with ${S.open}`, `Open with ${S.openk} and keep a joker`, `Open with ${S.pairs} pairs`, `Lay ${S.lay} more tiles`, `Lay ${S.layk} tiles and keep a joker`];
+  tip = 'The bot would: ' + (a < OFF ? K[a].toLowerCase() : a < DISC ? `add the ${name(a - OFF)} to a meld` : `throw the ${name(a - DISC)}`) + '.';
+  if (a >= OFF) { const i = rack.indexOf(a < DISC ? a - OFF : a - DISC); if (i >= 0) sel = new Set([i]); }
+  render();
+};
+$('copy').onclick = async () => {
+  const r = JSON.stringify(M);
+  try { await navigator.clipboard.writeText(r); $('copied').textContent = 'Copied. Paste it into the chat with Claude.'; }
+  catch { $('copied').innerHTML = '<textarea id="rec" readonly style="width:100%;height:90px;font-size:16px"></textarea>'; $('rec').value = r; $('rec').select(); }
+};
+
+// ---------------------------------------------------------------- tapping and dragging tiles
+let drag = null;
+$('rack').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b && e.button === 0) drag = { i: +b.dataset.i, x: e.clientX, y: e.clientY, w: b.offsetWidth, on: false }; });
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.on && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 7) { drag.on = true; $('fly').innerHTML = `<span class="${cls(rack[drag.i])}" style="--w:${drag.w * 1.1}px">${inner(rack[drag.i])}</span>`; $('fly').hidden = false; }
+  if (drag.on) { $('fly').style.left = e.clientX + 'px'; $('fly').style.top = e.clientY + 'px'; }
+});
+addEventListener('pointercancel', () => { drag = null; $('fly').hidden = true; });
+addEventListener('pointerup', e => {
+  if (!drag) return;
+  const { i, on } = drag; drag = null; $('fly').hidden = true;
+  if (!on) return;
+  skip = performance.now();
+  const t = rack[i], at = document.elementFromPoint(e.clientX, e.clientY), slot = at?.closest('.slot'), drop = at?.closest('[data-drop]')?.dataset.drop;
+  if (t < 0 || t === undefined) return;
+  if (slot) { move(i, +slot.dataset.i); render(); }
+  else if (drop && S.cur === 0 && S.phase === 1 && !busy) {
+    if (drop === 'table' && S.legal[OFF + t]) return mine(OFF + t);
+    if (drop === 'throw' && S.legal[DISC + t] && !(S.fits[t] && S.p[0].n > 1)) return mine(DISC + t);
+    sel = new Set([i]); tip = drop === 'throw' ? S.must >= 0 ? '' : `The ${name(t)} fits on the table: throwing it costs 101. Use the red button if you mean it.` : `The ${name(t)} can't be added to a meld.`; render();
+  }
+});
+let skip = -1e9;
+$('rack').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || performance.now() - skip < 60) return; const i = +b.dataset.i; sel.has(i) ? sel.delete(i) : sel.add(i); tip = ''; render(); $('rack').querySelector(`button[data-i="${i}"]`)?.focus({ preventScroll: true }); });
+function move(a, b) {
+  if (a === b) return;
+  const t = rack[a]; rack[a] = -1; sel = new Set(); fresh = -1;
+  if (rack[b] >= 0) { let r = b, l = b; while (r < SLOTS && rack[r] >= 0) r++; while (l >= 0 && rack[l] >= 0) l--;
+    if (r < SLOTS && (l < 0 || r - b <= b - l)) for (let k = r; k > b; k--) rack[k] = rack[k - 1]; else for (let k = l; k < b; k++) rack[k] = rack[k + 1]; }
+  rack[b] = t;
+}
+
+boot().then(() => {
+  const o = store.get('opts') || { team: 0, hands: 5, fixed: 0, level: 1 };
+  for (const [k, v] of Object.entries(o)) { const r = document.querySelector(`input[name="${k}"][value="${+v}"]`); if (r) r.checked = true; }
+  const m = store.get('game');
+  try { if (m?.v === 1) { resume(m); render(); S.over ? finish() : run(); } } catch { M = null; }
+  if (!M) { $('setup').showModal(); start(o); }
+  window.okeyDebug = { get S() { return S; }, get M() { return M; }, get busy() { return busy; }, think, policy, mine, start, X };
+}).catch(e => { $('info').textContent = 'The bot could not load in this browser: ' + e.message; });
+}</script>
+</body></html>

@@ -1,6 +1,8 @@
 // C interface: many hands at once, features for the network, scripted bots, rule checks.
 #include "game.h"
+#ifdef _OPENMP
 #include <omp.h>
+#endif
 
 constexpr int P = 23, Q = 7, G = 64, H = 24, NX = 52 * P + G + 52 * Q + H;
 
