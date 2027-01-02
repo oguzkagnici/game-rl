@@ -38,7 +38,7 @@ No human games are used in either stage.
    used only in training, also sees the other hands and the next four tiles. The reward is points better than
    the table (solo) or than the other team. Half the tables are team tables; 25% of hands include earlier versions.
    It stalled level with the careful scripted bot: one result is too noisy to show which discard was better.
-2. `expert.py`, 3.7 hours in two blocks: in each self-play position up to 8 actions are tried in the same 8 reshuffles of the
+2. `expert.py`, 5.6 hours in three blocks: in each self-play position up to 8 actions are tried in the same 8 reshuffles of the
    unseen tiles, played out by the careful bot, and the policy moves towards what did better.
 
 `arena.Search` uses the same look-ahead while playing (the network's 6 best ideas, 200 reshuffles).
@@ -57,8 +57,13 @@ Points per hand better than the opponent, every deal replayed with swapped seats
 | Stage 2, second block (`runs/expert/iter00549.pt`) against careful | +5.1 ± 0.8 | +9.7 ± 1.3 |
 | Second block against `iter00271.pt` | +1.6 ± 0.7 | +1.9 ± 1.2 |
 | Second block with look-ahead against careful | +11.4 ± 2.3 | not measured |
+| Third block (`runs/expert/iter00810.pt`, current) against careful | +6.4 ± 0.8 | +10.4 ± 1.4 |
+| Third block against `iter00549.pt` | +0.8 ± 0.7 | +0.5 ± 1.2 |
+| **Current with look-ahead against careful** | **+11.7 ± 2.3** | **+20.3 ± 3.7** |
+| Current with look-ahead against careless | +92.0 ± 7.2 | +108.5 ± 11.3 |
+| Current with look-ahead against the network alone | +5.1 ± 2.3 | +7.1 ± 3.9 |
 
-Not measured against people.
+Not measured against people. This kind of training has levelled off.
 
 Tried without success: `belief.py` estimates where each unseen tile is (held-out error 1.212 against 1.266 for knowing
 nothing). Dealing the look-ahead's reshuffles by it changed nothing measurable: -1.3 ± 2.0 solo and +0.5 ± 3.4 in teams
