@@ -90,13 +90,13 @@ struct Game {
         return !a.m.empty();
     }
     // Arrangement for opening (table = false) or for laying more melds (tiles the table takes anyway count little).
-    bool arrange(int p, int keep, bool table, int must_, Arr& a) {
+    bool arrange(int p, int keep, bool table, int must_, Arr& a, int need = 0) {
         int w[NT]; memcpy(w, plain_w(), sizeof w);
         if (table) for (int t = 0; t < NT; t++) if (hand[p][t] && playable(t)) w[t] = 1;
         for (int pass = 0; pass < 2; pass++) {
             if (pass) { if (must_ < 0) return false; w[must_] += 100000; }
             solver().solve(hand[p], w, 1600, 16, hand[p][WILD] - keep, &a);
-            if (a.m.empty() || !trim(a, hn[p])) return false;
+            if (a.points < need || a.m.empty() || !trim(a, hn[p])) return false;
             if (must_ < 0 || a.used[must_]) return true;
         }
         return false;
@@ -125,7 +125,7 @@ struct Game {
         if (open[p] && playable(t)) return hn[p] >= 1;
         hand[p][t]++; hn[p]++;
         Arr a;
-        if (open[p] == 0) ok = (arrange(p, 0, false, t, a) && a.points >= need_points(p)) || (pair_up(p, t, a) >= need_pairs(p) && a.used[t]);
+        if (open[p] == 0) ok = (arrange(p, 0, false, t, a, need_points(p)) && a.points >= need_points(p)) || (pair_up(p, t, a) >= need_pairs(p) && a.used[t]);
         else if (open[p] == 1) ok = arrange(p, 0, true, t, a);
         else ok = pair_up(p, t, a) > 0 && a.used[t];
         hand[p][t]--; hn[p]--;
@@ -139,8 +139,9 @@ struct Game {
         bool J = hand[p][WILD] > 0;
         if (open[p] == 0) {
             int np = need_points(p);
-            h_open = arrange(p, 0, false, must, a_open) && a_open.points >= np;
-            if (J) h_openk = arrange(p, 1, false, must, a_openk) && a_openk.points >= np;
+            refresh(p);                                       // cached; too few points means no opening
+            if (bestpts[p] >= np) h_open = arrange(p, 0, false, must, a_open) && a_open.points >= np;
+            if (J && bestpts[p] >= np) h_openk = arrange(p, 1, false, must, a_openk) && a_openk.points >= np;
             h_pairs = pair_up(p, must, a_pairs) >= need_pairs(p) && (must < 0 || a_pairs.used[must]);
         } else if (open[p] == 1) {
             h_lay = arrange(p, 0, true, must, a_lay);

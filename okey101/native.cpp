@@ -2,7 +2,7 @@
 #include "game.h"
 #include <omp.h>
 
-constexpr int P = 20, Q = 7, G = 64, H = 24, NX = 52 * P + G + 52 * Q + H;
+constexpr int P = 23, Q = 7, G = 64, H = 24, NX = 52 * P + G + 52 * Q + H;
 
 static void features(Game& g, float* x) {
     memset(x, 0, NX * sizeof(float));
@@ -31,7 +31,25 @@ static void features(Game& g, float* x) {
         int8_t h[NK]; memcpy(h, g.hand[p], NK);
         for (int t = 0; t < NT; t++) if (h[t] && b.used[t] == h[t]) { h[t]--; pl(t, 12) = (g.bestpts[p] - Game::best_points(h, h[WILD], nullptr)) / 30.f; h[t]++; }
     }
-    for (int r = 1; r < 4; r++) { int o = (p + r) & 3; (void)o; }
+    {   // 19: what drawing each tile adds to the melds; 20, 21: after throwing each tile, the mean gain and the chance to reach the threshold with the next draw
+        int8_t h[NK]; memcpy(h, g.hand[p], NK);
+        int left[NT], all = 0, need = g.open[p] ? 1 << 20 : g.need_points(p), got[NT];
+        for (int t = 0; t < NT; t++) all += left[t] = std::max(0, 2 - h[t] - seen[t]);
+        static thread_local int8_t use[NT][NK]; Arr ar;
+        for (int t = 0; t < NT; t++) { got[t] = 0; if (!left[t]) continue;
+            h[t]++; got[t] = Game::best_points(h, h[WILD], &ar); h[t]--; memcpy(use[t], ar.used, NK);
+            pl(t, 19) = (got[t] - g.bestpts[p]) / 30.f; }
+        if (g.phase == 1 && g.open[p] != 2 && g.stock_left() && all) for (int t = 0; t < NT; t++) if (h[t]) {
+            h[t]--; int base = b.used[t] <= h[t] ? g.bestpts[p] : Game::best_points(h, h[WILD], nullptr); float m = 0, r = 0;
+            if (base < g.bestpts[p]) m = all * (base - g.bestpts[p]), r = all * (base >= need);               // breaking a meld: no look ahead
+            else for (int d = 0; d < NT; d++) if (left[d] && d != t) {
+                int v = got[d];                                                                              // the same unless that arrangement needs the tile thrown
+                if (use[d][t] > h[t]) { h[d]++; v = Game::best_points(h, h[WILD], nullptr); h[d]--; }
+                m += left[d] * (v - g.bestpts[p]); r += left[d] * (v >= need); }
+            h[t]++; pl(t, 20) = m / all / 10.f; pl(t, 21) = r / all;
+        }
+        for (int t = 0; t < NT; t++) if (h[t]) pl(t, 22) = g.open[(p + 1) & 3] && g.playable(t);
+    }
     int k = 0;
     auto put = [&](float v) { gl[k++] = v; };
     put(g.phase == 0); put(g.phase == 1); put(g.team()); put((g.rules & R_FIXED) != 0);
@@ -77,7 +95,9 @@ static int bot(Game& g, int kind, uint32_t& rng) {
     int pairs = h[WILD]; for (int t = 0; t < NT; t++) pairs += h[t] == 2;
     bool go_pairs = kind == 2 && !g.open[p] && pairs + 1 >= g.need_pairs(p) && g.bestpts[p] < 75;
     int ba = -1; double bs = -1e9;
-    for (int t = 0; t < NT; t++) if (h[t]) {
+    bool lazy = kind == 2 && !g.open[p] && !go_pairs;        // tiles inside melds score -10 at best: looked at only if no loose tile beats that
+    for (int pass = 0; pass < (lazy ? 2 : 1); pass++) for (int t = 0; t < NT; t++) if (h[t]) {
+        if (lazy && ((b.used[t] >= h[t]) != (pass == 1) || (pass && bs > -10))) continue;
         int n = tnum(t), c = tcol(t); double s;
         if (kind == 1) s = (b.used[t] >= h[t] && g.hn[p] > 1 ? -100 : 0) + n + (rnd() % 8) * .1;
         else if (g.open[p]) s = n * (g.open[p] == 2 ? 2 : 1) + (g.open[p] == 2 && h[t] == 2 ? -30 : 0);

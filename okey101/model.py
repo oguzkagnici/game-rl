@@ -80,5 +80,12 @@ def save(net, path, **extra):
 def load(path):
     ck = torch.load(path, map_location="cpu", weights_only=True)
     net = Net(**ck["cfg"])
+    for k, extra in (("pi.c.weight", 0), ("v.c.weight", Q)):                  # checkpoints from before new tile features
+        w = ck["state"][k]
+        p = w.shape[1] // 13 - extra
+        if p < P:
+            w = w.view(len(w), 13, p + extra)
+            ck["state"][k] = torch.cat([w[..., :p], w.new_zeros(len(w), 13, P - p), w[..., p:]], 2).flatten(1)
+            ck.pop("opt", None)
     net.load_state_dict(ck["state"])
     return net.eval(), ck
